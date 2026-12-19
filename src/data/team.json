@@ -1,0 +1,481 @@
+[
+  {
+    "id": "mohamed-saeed",
+    "name": {
+      "en": "Mohamed Saeed",
+      "ar": "محمد سعيد"
+    },
+    "role": {
+      "en": "Founder & Lead Engineer",
+      "ar": "المؤسس والمهندس الرئيسي"
+    },
+    "discipline": "management",
+    "bio": {
+      "en": "Mechatronics, embedded systems and robotics engineer who founded MORVEX to put every engineering discipline of a product under one accountable team. He leads client engagements, system architecture and technical reviews across all MORVEX projects.",
+      "ar": "مهندس ميكاترونكس وأنظمة مدمجة وروبوتات، أسس MORVEX ليجمع كل التخصصات الهندسية للمنتج في فريق واحد مسؤول. يقود التواصل مع العملاء ومعمارية الأنظمة والمراجعات الفنية في كل مشاريع MORVEX."
+    },
+    "skills": [
+      "Mechatronics",
+      "Embedded Systems",
+      "Robotics",
+      "System Architecture",
+      "ESP32 / STM32",
+      "PCB Review",
+      "Product Development",
+      "Technical Leadership"
+    ],
+    "highlights": {
+      "en": [
+        "Founder of MORVEX",
+        "Founder of ROBOVANCE Academy — hands-on training in embedded systems, robotics and IoT",
+        "Leads system architecture and design reviews on every MORVEX project"
+      ],
+      "ar": [
+        "مؤسس MORVEX",
+        "مؤسس ROBOVANCE Academy — تدريب عملي في الأنظمة المدمجة والروبوتات وإنترنت الأشياء",
+        "يقود معمارية الأنظمة والمراجعات الهندسية في كل مشاريع MORVEX"
+      ]
+    },
+    "links": {}
+  },
+  {
+    "id": "esraa-ali-shawky",
+    "name": {
+      "en": "Esraa Ali Shawky",
+      "ar": "إسراء علي شوقي"
+    },
+    "role": {
+      "en": "Embedded Systems & PCB Design Engineer",
+      "ar": "مهندسة أنظمة مدمجة وتصميم PCB"
+    },
+    "discipline": "embedded-hardware",
+    "bio": {
+      "en": "Esraa designs multi-layer PCBs (2–8 layers) for 4G/5G routers, network switches and power modules, and runs pre-fabrication signal- and power-integrity verification with Cadence Sigrity, HyperLynx, SIwave and CST to catch design faults before manufacturing. She also writes embedded C firmware for ARM Cortex-M and AVR microcontrollers, including RTOS-based applications that follow MISRA C guidelines.",
+      "ar": "تصمم إسراء لوحات PCB متعددة الطبقات (من 2 إلى 8 طبقات) لراوترات 4G و5G وسويتشات الشبكات ووحدات التغذية، وتُجري تحقق سلامة الإشارة والقدرة (SI/PI) قبل التصنيع باستخدام Cadence Sigrity وHyperLynx وSIwave وCST لاكتشاف أخطاء التصميم مبكرًا. كما تطوّر برمجيات مدمجة بلغة C لمتحكمات ARM Cortex-M وAVR، بما في ذلك تطبيقات قائمة على RTOS وفق إرشادات MISRA C."
+    },
+    "skills": [
+      "Altium Designer",
+      "KiCad",
+      "Cadence Sigrity",
+      "Siemens HyperLynx",
+      "Ansys SIwave",
+      "CST Studio Suite",
+      "SI/PI Analysis",
+      "RF Layout (50Ω CPWG)",
+      "Embedded C / MISRA C",
+      "ARM Cortex-M & RTOS"
+    ],
+    "highlights": {
+      "en": [
+        "Full SI/PI pre-fabrication verification of a 4G LTE router PCB (7 interfaces, 8 reports), catching a critical PDN failure and USB termination errors before manufacturing",
+        "Multi-layer PCB layouts for 4G and 5G routers, a network switch and a power supply module",
+        "B.Sc. Electrical, Electronics & Communications Engineering, Al-Azhar University (2024)",
+        "Graduation project: ADAS collision-avoidance and self-parking system (grade: Excellent)"
+      ],
+      "ar": [
+        "تحقق كامل من SI/PI قبل التصنيع للوحة راوتر 4G LTE (7 واجهات و8 تقارير) كشف عطلًا حرجًا في شبكة توزيع القدرة وأخطاء في إنهاء خطوط USB قبل الإنتاج",
+        "تصميم لوحات PCB متعددة الطبقات لراوترات 4G و5G وسويتش شبكات ووحدة تغذية كهربائية",
+        "بكالوريوس هندسة الكهرباء والإلكترونيات والاتصالات – جامعة الأزهر (2024)",
+        "مشروع التخرج: نظام ADAS لتفادي التصادم والركن الذاتي (تقدير امتياز)"
+      ]
+    },
+    "education": {
+      "en": "B.Sc. Electrical, Electronics & Communications Engineering — Al-Azhar University, Cairo (2024)",
+      "ar": "بكالوريوس هندسة الكهرباء والإلكترونيات والاتصالات — جامعة الأزهر، القاهرة (2024)"
+    },
+    "links": {
+      "linkedin": "https://www.linkedin.com/in/esraashawky-24279b235",
+      "github": "https://github.com/esraashawky111"
+    }
+  },
+  {
+    "id": "mohamed-elgharbawy",
+    "name": {
+      "en": "Mohamed Ashraf Mohamed Elgharbawy",
+      "ar": "محمد أشرف محمد الغرباوي"
+    },
+    "role": {
+      "en": "PLC & Industrial Automation Engineer",
+      "ar": "مهندس PLC وأتمتة صناعية"
+    },
+    "discipline": "automation-plc",
+    "bio": {
+      "en": "Mohamed is a mechatronics engineer who programs Siemens PLCs in TIA Portal (LAD, FBD, STL, SCL) and builds WinCC SCADA/HMI systems over Modbus, Profibus, Profinet and OPC networks. He trained on port cargo-handling equipment at Damietta Container & Cargo Handling Co. and adds machine-learning skills in Python and TensorFlow to bring data-driven intelligence to automation projects.",
+      "ar": "محمد مهندس ميكاترونكس يبرمج متحكمات Siemens PLC على TIA Portal بلغات LAD وFBD وSTL وSCL، ويبني أنظمة SCADA/HMI على WinCC عبر شبكات Modbus وProfibus وProfinet وOPC. تدرّب على معدات مناولة الحاويات في شركة دمياط لتداول الحاويات والبضائع، ويضيف مهارات تعلّم الآلة باستخدام Python وTensorFlow لإدخال الذكاء القائم على البيانات في مشاريع الأتمتة."
+    },
+    "skills": [
+      "Siemens TIA Portal",
+      "WinCC SCADA/HMI",
+      "PLCSIM",
+      "LAD / FBD / STL / SCL",
+      "PID Control",
+      "Modbus / Profibus / Profinet / OPC",
+      "VFDs & Motor Drives",
+      "Control Panel Design",
+      "Python",
+      "TensorFlow / Scikit-learn"
+    ],
+    "highlights": {
+      "en": [
+        "Designed a PLC-controlled automatic bottle filling and capping machine (Siemens TIA Portal) with sensor integration and safety interlocks",
+        "Industrial maintenance & automation training at Damietta Container & Cargo Handling Co. (DCHC)",
+        "Basic and Advanced Industrial Automation diplomas covering PLC, SCADA/HMI, VFDs and control panels",
+        "B.Sc. Mechatronics Engineering, GPA 3.61/4.0 (2025); NTI–Huawei ETA Machine Learning program"
+      ],
+      "ar": [
+        "تصميم ماكينة أوتوماتيكية لتعبئة وغلق الزجاجات يتحكم فيها PLC (Siemens TIA Portal) مع حساسات وأقفال أمان",
+        "تدريب صيانة وأتمتة صناعية في شركة دمياط لتداول الحاويات والبضائع (DCHC)",
+        "دبلومتا الأتمتة الصناعية الأساسية والمتقدمة: PLC وSCADA/HMI والإنفرترات ولوحات التحكم",
+        "بكالوريوس هندسة الميكاترونكس بمعدل 3.61/4.0 (2025)، وبرنامج تعلّم الآلة من NTI–Huawei ETA"
+      ]
+    },
+    "education": {
+      "en": "B.Sc. Mechatronics Engineering — Mansoura, Egypt (2025), GPA 3.61/4.0",
+      "ar": "بكالوريوس هندسة الميكاترونكس — المنصورة (2025)، معدل 3.61/4.0"
+    },
+    "links": {}
+  },
+  {
+    "id": "mohamed-aboubakr",
+    "name": {
+      "en": "Mohamed Osama Aboubakr",
+      "ar": "محمد أسامة أبوبكر"
+    },
+    "role": {
+      "en": "Automation & Control Engineer (PLC / SCADA)",
+      "ar": "مهندس أتمتة وتحكم (PLC / SCADA)"
+    },
+    "discipline": "automation-plc",
+    "bio": {
+      "en": "Mohamed is a mechatronics engineer specializing in Siemens PLCs (S7-300/400/1200/1500), TIA Portal, WinCC SCADA/HMI, VFDs and industrial networks including Profinet, Profibus and Modbus. His project work spans a dual-PLC color-mixing line with Modbus-driven conveyor speed control, an S7-300 multi-floor elevator controller, and a CAN-based smart steering system with YOLOv7 vision.",
+      "ar": "محمد مهندس ميكاترونكس متخصص في متحكمات Siemens PLC (S7-300/400/1200/1500) وبيئة TIA Portal وأنظمة WinCC SCADA/HMI والإنفرترات والشبكات الصناعية مثل Profinet وProfibus وModbus. تشمل مشاريعه خط خلط ألوان بمتحكمين PLC مع تحكم في سرعة السير الناقل عبر Modbus، ونظام تحكم في مصعد متعدد الأدوار على S7-300، ونظام توجيه ذكي يعتمد على CAN ورؤية حاسوبية بـYOLOv7."
+    },
+    "skills": [
+      "Siemens TIA Portal (S7-1200/1500)",
+      "SIMATIC Manager (S7-300/400)",
+      "WinCC SCADA/HMI",
+      "LAD / STL / SCL",
+      "PID Tuning",
+      "Profinet / Profibus / Modbus RTU",
+      "VFDs & Encoders",
+      "ET200 Distributed I/O",
+      "AutoCAD Electrical",
+      "Factory I/O"
+    ],
+    "highlights": {
+      "en": [
+        "Color Mixing System: dual S7-1200 PLCs over Profinet with a Modbus RTU drive for closed-loop conveyor speed control",
+        "Commissioned 23 PLC programs and configured 5 AC drives over Modbus RTU during industrial automation training (HA Consulting Group)",
+        "Internship at Weld Systems Sdn. Bhd. (Malaysia) supporting commissioning of robotic arc-welding systems",
+        "B.Eng. (Hons) Mechatronics Engineering, UCSI University, Malaysia; NCEES Engineer in Training (E.I.T.)"
+      ],
+      "ar": [
+        "نظام خلط الألوان: متحكمان S7-1200 عبر Profinet مع إنفرتر على Modbus RTU للتحكم المغلق في سرعة السير الناقل",
+        "تنفيذ 23 برنامج PLC وضبط 5 إنفرترات عبر Modbus RTU خلال تدريب الأتمتة الصناعية (HA Consulting Group)",
+        "تدريب في Weld Systems Sdn. Bhd. بماليزيا لدعم تشغيل أنظمة اللحام الروبوتية",
+        "بكالوريوس هندسة الميكاترونكس مع مرتبة الشرف – جامعة UCSI بماليزيا، وشهادة Engineer in Training من NCEES"
+      ]
+    },
+    "education": {
+      "en": "B.Eng. (Hons) Mechatronics Engineering — UCSI University, Kuala Lumpur, Malaysia (2021)",
+      "ar": "بكالوريوس هندسة الميكاترونكس مع مرتبة الشرف — جامعة UCSI، كوالالمبور، ماليزيا (2021)"
+    },
+    "links": {
+      "linkedin": "https://www.linkedin.com/in/itsmoaboubakr"
+    }
+  },
+  {
+    "id": "omar-gohar",
+    "name": {
+      "en": "Omar Mohamed Gohar",
+      "ar": "عمر محمد جوهر"
+    },
+    "role": {
+      "en": "Robotics & IoT Engineer",
+      "ar": "مهندس روبوتات وإنترنت الأشياء"
+    },
+    "discipline": "robotics-mechatronics",
+    "bio": {
+      "en": "Omar is a mechatronics engineer who builds mobile robots, robotic arms and IoT automation platforms on ESP32, C++ and MQTT, with a focus on real-time control and sensor-driven systems. His graduation project, scored 100%, linked seven ESP32 controllers across a ground robot, a surveillance drone and a 6-DOF arm for precision farming and automated firefighting.",
+      "ar": "عمر مهندس ميكاترونكس يبني روبوتات متحركة وأذرعًا روبوتية ومنصات أتمتة بإنترنت الأشياء باستخدام ESP32 وC++ وMQTT، مع تركيز على التحكم اللحظي والأنظمة المعتمدة على الحساسات. ربط مشروع تخرجه الحاصل على 100% سبعة متحكمات ESP32 بين روبوت أرضي وطائرة استطلاع بدون طيار وذراع بست درجات حرية للزراعة الدقيقة والإطفاء الآلي."
+    },
+    "skills": [
+      "ESP32 & Embedded C++",
+      "MQTT / HiveMQ",
+      "FreeRTOS",
+      "Robotic Arms & Drones",
+      "Sensors & Feedback Control",
+      "Node-RED & Blynk",
+      "Modbus / PROFINET / OPC UA",
+      "SolidWorks & Autodesk Inventor",
+      "Python",
+      "Web Dashboards (HTML/CSS/JS)"
+    ],
+    "highlights": {
+      "en": [
+        "Advanced Smart Farming System (graduation project, 100%): 7 ESP32 controllers over MQTT running a ground robot, surveillance drone and 6-DOF robotic arm",
+        "1st place, Sumo Robot competition",
+        "Voice-enabled indoor service robot for medication and tool delivery in healthcare settings",
+        "B.Sc. Mechatronics Engineering, Mansoura University (2025); industrial training at Delta Fertilizers and Zahranco & Yyma Steel (CNC, CAD/CAM)"
+      ],
+      "ar": [
+        "نظام الزراعة الذكية المتقدم (مشروع تخرج بتقدير 100%): 7 متحكمات ESP32 عبر MQTT تدير روبوتًا أرضيًا وطائرة استطلاع وذراعًا روبوتية بست درجات حرية",
+        "المركز الأول في مسابقة روبوت السومو",
+        "روبوت خدمة داخلي يعمل بالأوامر الصوتية لتوصيل الأدوية والأدوات في المنشآت الصحية",
+        "بكالوريوس هندسة الميكاترونكس – جامعة المنصورة (2025)، وتدريب صناعي في شركة الدلتا للأسمدة وZahranco & Yyma Steel (CNC وCAD/CAM)"
+      ]
+    },
+    "education": {
+      "en": "B.Sc. Mechatronics Engineering — Mansoura University (2025), Very Good",
+      "ar": "بكالوريوس هندسة الميكاترونكس — جامعة المنصورة (2025)، تقدير جيد جدًا"
+    },
+    "links": {
+      "linkedin": "https://www.linkedin.com/in/omar-mohamed-42a342250"
+    }
+  },
+  {
+    "id": "rabie-yahia",
+    "name": {
+      "en": "Rabie Yahia Rabie",
+      "ar": "ربيع يحيى ربيع"
+    },
+    "role": {
+      "en": "Full Stack .NET Developer & Automation Engineer",
+      "ar": "مطور Full Stack (.NET) ومهندس أتمتة سير العمل"
+    },
+    "discipline": "software-web",
+    "bio": {
+      "en": "Rabie builds web applications with .NET 8, ASP.NET Core and Angular using Clean Architecture, DDD and CQRS, and automates business workflows with n8n. He has delivered a full-stack Smart Factory ERP with ML.NET demand forecasting and a RAG-based AI knowledge assistant built on Semantic Kernel.",
+      "ar": "يطوّر ربيع تطبيقات ويب باستخدام .NET 8 وASP.NET Core وAngular وفق مبادئ Clean Architecture وDDD وCQRS، ويؤتمت سير عمل الشركات باستخدام n8n. نفّذ نظام ERP متكاملًا للمصانع الذكية مع توقع الطلب عبر ML.NET، ومساعدًا ذكيًا للمعرفة يعتمد على تقنية RAG ومبنيًا على Semantic Kernel."
+    },
+    "skills": [
+      "C# / .NET 8",
+      "ASP.NET Core Web API",
+      "Angular 18",
+      "SQL Server & EF Core",
+      "Clean Architecture / DDD / CQRS",
+      "n8n Workflow Automation",
+      "Semantic Kernel & RAG",
+      "Redis & Hangfire",
+      "JWT / .NET Identity",
+      "Dynamics 365"
+    ],
+    "highlights": {
+      "en": [
+        "Smart Factory ERP: .NET 8 + Angular 18 system covering inventory, purchasing, sales and production, with ML.NET demand forecasting (~85% accuracy)",
+        "End-to-end n8n ETL pipeline that automates weekly social-media competitor analytics and PDF report delivery",
+        "GenAI knowledge assistant using Semantic Kernel and RAG, switchable between Azure OpenAI and local LLMs (Ollama)",
+        "ITI Intensive Code Camp – Full Stack .NET (2025); B.Sc. Information Systems, Thebes Academy"
+      ],
+      "ar": [
+        "نظام Smart Factory ERP: مبني بـ.NET 8 وAngular 18 ويغطي المخزون والمشتريات والمبيعات والإنتاج، مع توقع الطلب عبر ML.NET بدقة تقارب 85%",
+        "خط ETL متكامل على n8n يؤتمت تحليل منافسي السوشيال ميديا أسبوعيًا وإرسال تقارير PDF",
+        "مساعد معرفة بالذكاء الاصطناعي التوليدي يعتمد على Semantic Kernel وRAG، ويعمل مع Azure OpenAI أو نماذج محلية عبر Ollama",
+        "برنامج ITI المكثف لتطوير Full Stack .NET (2025)، وبكالوريوس نظم المعلومات – أكاديمية طيبة"
+      ]
+    },
+    "education": {
+      "en": "B.Sc. Information Systems — Thebes Academy (2022); Diploma in Computer Science — FSSR, Cairo University (2025)",
+      "ar": "بكالوريوس نظم المعلومات — أكاديمية طيبة (2022)؛ دبلومة علوم الحاسب — كلية الدراسات العليا للبحوث الإحصائية، جامعة القاهرة (2025)"
+    },
+    "links": {
+      "linkedin": "https://www.linkedin.com/in/rabie-yahia",
+      "github": "https://github.com/RabieYahia"
+    }
+  },
+  {
+    "id": "sadek-soliman",
+    "name": {
+      "en": "Sadek Soliman",
+      "ar": "صادق سليمان"
+    },
+    "role": {
+      "en": "Senior Frontend & React Native Developer",
+      "ar": "مطور Frontend وReact Native أول"
+    },
+    "discipline": "software-web",
+    "bio": {
+      "en": "Sadek is a frontend developer with 6+ years of experience building web and mobile products with React.js, Next.js, React Native and TypeScript for clients in Saudi Arabia, Jordan and Egypt. His work includes the JeelPay student installment-payment platform, Saudi Arabia's Qiyas digital-transformation measurement project, and e-learning platforms for several universities.",
+      "ar": "صادق مطور واجهات أمامية بخبرة تتجاوز 6 سنوات في بناء منتجات ويب وموبايل باستخدام React.js وNext.js وReact Native وTypeScript لعملاء في السعودية والأردن ومصر. من أعماله منصة JeelPay لتقسيط الرسوم الدراسية، ومشروع «قياس» لقياس التحول الرقمي في السعودية، ومنصات تعليم إلكتروني لعدة جامعات."
+    },
+    "skills": [
+      "React.js",
+      "Next.js",
+      "React Native",
+      "TypeScript",
+      "Redux Toolkit / Zustand",
+      "Tailwind CSS",
+      "React Query",
+      "REST API Integration (Laravel / .NET)",
+      "Turborepo Monorepos",
+      "Figma"
+    ],
+    "highlights": {
+      "en": [
+        "Built and deployed the JeelPay student installment-payment platform with Next.js (Saudi Arabia)",
+        "Worked on Saudi Arabia's Qiyas Digital Transformation Measurement project at TSG (React.js with .NET APIs)",
+        "E-learning and course-purchase platforms for multiple universities at Eduarabia (Jordan)",
+        "React Native apps including Juicey (e-commerce) and El3yada (healthcare, delivered in two months)"
+      ],
+      "ar": [
+        "بناء ونشر منصة JeelPay لتقسيط الرسوم الدراسية باستخدام Next.js (السعودية)",
+        "المشاركة في مشروع «قياس» لقياس التحول الرقمي في السعودية لدى TSG (React.js مع واجهات .NET)",
+        "منصات تعليم إلكتروني وشراء دورات لعدة جامعات لدى Eduarabia (الأردن)",
+        "تطبيقات React Native منها Juicey للتجارة الإلكترونية وEl3yada للرعاية الصحية (نُفّذ خلال شهرين)"
+      ]
+    },
+    "education": {
+      "en": "B.Sc. Computer Science and Programming — Ramses Academy (2013); Cisco CCNA (2018)",
+      "ar": "بكالوريوس علوم الحاسب والبرمجة — أكاديمية رمسيس (2013)؛ شهادة CCNA من Cisco (2018)"
+    },
+    "links": {
+      "linkedin": "https://www.linkedin.com/in/sadek-soliman-7a1a6316b"
+    }
+  },
+  {
+    "id": "shahd-amer",
+    "name": {
+      "en": "Shahd Amer",
+      "ar": "شهد عامر"
+    },
+    "role": {
+      "en": "Biomedical Engineer – Medical Devices & Calibration",
+      "ar": "مهندسة طبية حيوية – الأجهزة الطبية والمعايرة"
+    },
+    "discipline": "biomedical",
+    "bio": {
+      "en": "Shahd is a biomedical engineer who calibrates medical equipment such as ventilators, defibrillators, ECGs and patient monitors at a medical equipment calibration lab, backed by clinical-engineering internships at 57357 Children's Cancer Hospital and the Egyptian Liver Research Institute. She also brings research experience, including a co-authored published systematic review and meta-analysis and a first-place research poster in a worldwide neuroscience competition.",
+      "ar": "شهد مهندسة طبية حيوية تعمل في معايرة الأجهزة الطبية مثل أجهزة التنفس الصناعي ومزيلات الرجفان وأجهزة رسم القلب وشاشات مراقبة المرضى في معمل معايرة الأجهزة الطبية، مدعومة بتدريبات في الهندسة الإكلينيكية بمستشفى 57357 لسرطان الأطفال ومعهد ومستشفى الكبد المصري. كما تمتلك خبرة بحثية تشمل المشاركة في تأليف مراجعة منهجية وتحليل تلوي منشور، والفوز بالمركز الأول عالميًا بملصق بحثي في مسابقة لعلوم الأعصاب."
+    },
+    "skills": [
+      "Medical Device Calibration",
+      "Preventive & Corrective Maintenance",
+      "Clinical Chemistry Analyzers (MISPA)",
+      "Device Installation & User Training",
+      "SOP & Technical Documentation",
+      "Embedded Systems Basics",
+      "C / C++",
+      "R & SQL",
+      "Data Analysis",
+      "Scientific Research & Writing"
+    ],
+    "highlights": {
+      "en": [
+        "Calibration Engineer at the Medical Equipment Calibration Lab (MECL), Cairo",
+        "Clinical engineering internships at 57357 Children's Cancer Hospital, Mansoura University Oncology Center and the Egyptian Liver Research Institute",
+        "Installed and calibrated MISPA clinical chemistry analyzers across 5+ hospital labs",
+        "B.Sc. Biomedical Engineering, Mansoura University (2025), GPA 3.67/4.0; co-author of a published systematic review & meta-analysis"
+      ],
+      "ar": [
+        "مهندسة معايرة في معمل معايرة الأجهزة الطبية (MECL) بالقاهرة",
+        "تدريب في الهندسة الإكلينيكية بمستشفى 57357 لسرطان الأطفال ومركز الأورام بجامعة المنصورة ومعهد ومستشفى الكبد المصري",
+        "تركيب ومعايرة أجهزة التحاليل الكيميائية الإكلينيكية MISPA في أكثر من 5 معامل مستشفيات",
+        "بكالوريوس الهندسة الطبية الحيوية – جامعة المنصورة (2025) بمعدل 3.67/4.0، ومشاركة في تأليف مراجعة منهجية وتحليل تلوي منشور"
+      ]
+    },
+    "education": {
+      "en": "B.Sc. Biomedical Engineering (Medicine & Engineering) — Mansoura University (2025), GPA 3.67/4.0",
+      "ar": "بكالوريوس الهندسة الطبية الحيوية (طب وهندسة) — جامعة المنصورة (2025)، معدل 3.67/4.0"
+    },
+    "links": {
+      "linkedin": "https://www.linkedin.com/in/shahdemadamer"
+    }
+  },
+  {
+    "id": "tokka-bdreldin",
+    "name": {
+      "en": "Tokka Mohamed Bdreldin",
+      "ar": "تقى محمد بدر الدين"
+    },
+    "role": {
+      "en": "Robotics & Mechatronics Engineer (ROS)",
+      "ar": "مهندسة روبوتات وميكاترونكس (ROS)"
+    },
+    "discipline": "robotics-mechatronics",
+    "bio": {
+      "en": "Tokka is a mechatronics engineer whose graduation project, graded Excellent, was an autonomous ROS robot on Linux that avoids obstacles, navigates to target locations and builds 2D maps with LiDAR. She works across embedded systems, MATLAB, LabVIEW, Python and PLC/CNC programming, and has served as a teaching assistant at Misr University for Science and Technology.",
+      "ar": "تقى مهندسة ميكاترونكس، وكان مشروع تخرجها الحاصل على تقدير امتياز روبوتًا ذاتي الحركة يعمل بنظام ROS على Linux، يتفادى العوائق ويصل إلى الوجهة المطلوبة ويرسم خريطة ثنائية الأبعاد للمكان باستخدام LiDAR. تعمل في مجالات الأنظمة المدمجة وMATLAB وLabVIEW وPython وبرمجة PLC وCNC، وعملت معيدة بجامعة مصر للعلوم والتكنولوجيا."
+    },
+    "skills": [
+      "ROS & Linux",
+      "LiDAR Mapping & Navigation",
+      "Embedded Systems (AVR, UART/SPI)",
+      "C / C++",
+      "Python & Machine Learning",
+      "MATLAB",
+      "LabVIEW",
+      "PLC (TIA Portal / Step 7)",
+      "CNC",
+      "Proteus & Eagle"
+    ],
+    "highlights": {
+      "en": [
+        "Graduation project (Excellent): autonomous ROS robot with LiDAR-based 2D mapping and obstacle avoidance",
+        "B.Sc. Mechatronics Engineering, Misr University for Science and Technology (2024), Very Good (81%)",
+        "Teaching assistant at MUST and instructor for programming and robotics basics",
+        "Internships covering PLC and CNC (AOI), car assembly (Jeep) and motors & pumps (PMtech); Embedded Systems and AI diplomas"
+      ],
+      "ar": [
+        "مشروع التخرج (امتياز): روبوت ذاتي الحركة بنظام ROS يرسم خرائط ثنائية الأبعاد بـLiDAR ويتفادى العوائق",
+        "بكالوريوس هندسة الميكاترونكس – جامعة مصر للعلوم والتكنولوجيا (2024)، تقدير جيد جدًا (81%)",
+        "معيدة بجامعة مصر للعلوم والتكنولوجيا ومدربة لأساسيات البرمجة والروبوتات",
+        "تدريبات في PLC وCNC (الهيئة العربية للتصنيع)، وتجميع السيارات (Jeep)، والمحركات والطلمبات (PMtech)، ودبلومتا الأنظمة المدمجة والذكاء الاصطناعي"
+      ]
+    },
+    "education": {
+      "en": "B.Sc. Mechatronics Engineering — Misr University for Science and Technology (2024), Very Good",
+      "ar": "بكالوريوس هندسة الميكاترونكس — جامعة مصر للعلوم والتكنولوجيا (2024)، تقدير جيد جدًا"
+    },
+    "links": {}
+  },
+  {
+    "id": "mohamed-reda-ahmed",
+    "name": {
+      "en": "Mohamed Reda Ahmed",
+      "ar": "محمد رضا أحمد"
+    },
+    "role": {
+      "en": "Flutter Mobile Developer",
+      "ar": "مطور تطبيقات موبايل Flutter"
+    },
+    "discipline": "mobile",
+    "bio": {
+      "en": "Mohamed is a Flutter developer with 3+ years of experience shipping production apps for multi-vendor marketplaces, delivery systems and educational platforms using BLoC/Cubit and Clean Architecture. He built the ZCard app from the ground up at ZAHED Tech and founded HehiaServe, a multi-vendor ordering and delivery platform that launched with real restaurants and 400+ initial downloads.",
+      "ar": "محمد مطور Flutter بخبرة تتجاوز 3 سنوات في إطلاق تطبيقات إنتاجية للمتاجر متعددة البائعين وأنظمة التوصيل والمنصات التعليمية باستخدام BLoC/Cubit وClean Architecture. بنى تطبيق ZCard من الصفر في ZAHED Tech، وأسّس HehiaServe، منصة طلبات وتوصيل متعددة البائعين انطلقت مع مطاعم حقيقية وتجاوزت 400 عملية تحميل في بدايتها."
+    },
+    "skills": [
+      "Flutter & Dart",
+      "BLoC / Cubit",
+      "Clean Architecture & MVVM",
+      "REST API Integration",
+      "Firebase (Auth, FCM, App Distribution)",
+      "Fastlane CI/CD",
+      "Google Maps & Mapbox",
+      "Paymob Payments",
+      "NFC & Deep Linking",
+      "Laravel / Node.js"
+    ],
+    "highlights": {
+      "en": [
+        "Built the ZCard Flutter app from scratch at ZAHED Tech (Google Sign-In, NFC, wallet/top-up, deep linking)",
+        "Founder of HehiaServe: multi-vendor ordering and delivery apps with real-time tracking, 400+ initial downloads",
+        "Led an 8-developer team on DoctorMate, an AI-integrated healthcare platform (ONNX, Paymob)",
+        "B.Sc. Computer Science, El Shorouk Academy (2026)"
+      ],
+      "ar": [
+        "بناء تطبيق ZCard بـFlutter من الصفر في ZAHED Tech (تسجيل الدخول بـGoogle وNFC والمحفظة والشحن والروابط العميقة)",
+        "مؤسس HehiaServe: تطبيقات طلبات وتوصيل متعددة البائعين مع تتبع لحظي وأكثر من 400 تحميل في البداية",
+        "قيادة فريق من 8 مطورين في DoctorMate، منصة رعاية صحية مدعومة بالذكاء الاصطناعي (ONNX وPaymob)",
+        "بكالوريوس علوم الحاسب – أكاديمية الشروق (2026)"
+      ]
+    },
+    "education": {
+      "en": "B.Sc. Computer Science — El Shorouk Academy (2022–2026), Very Good",
+      "ar": "بكالوريوس علوم الحاسب — أكاديمية الشروق (2022–2026)، تقدير جيد جدًا"
+    },
+    "links": {
+      "linkedin": "https://www.linkedin.com/in/japal-m",
+      "github": "https://github.com/JAPAL-M"
+    }
+  }
+]

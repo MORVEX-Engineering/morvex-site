@@ -1,0 +1,9 @@
+node_modules
+dist
+dist-ssr
+.wrangler
+
+# private: confidential project notes and the image script that points at client files
+content/
+scripts/make-images.py
+.claude/

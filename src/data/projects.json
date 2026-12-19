@@ -1,0 +1,995 @@
+[
+  {
+    "id": "restaurant-paging-system",
+    "title": {
+      "en": "Restaurant Guest-Paging System",
+      "ar": "نظام بيجر استدعاء العملاء للمطاعم"
+    },
+    "category": "embedded-iot",
+    "industry": {
+      "en": "Hospitality / F&B",
+      "ar": "الضيافة / المطاعم والمقاهي"
+    },
+    "client": {
+      "en": "Restaurant-equipment distributor supplying multiple F&B brands, Egypt",
+      "ar": "موزّع معدات مطاعم يورّد لعدة علامات تجارية، مصر"
+    },
+    "status": "in-development",
+    "year": "2026",
+    "summary": {
+      "en": "A white-label guest-paging system for restaurants and cafés: the cashier types an order number on a keypad remote, and only that guest's pager lights its ring, vibrates and beeps. Returned pagers recharge simply by being stacked on the base, up to 15 high and in any orientation.",
+      "ar": "نظام نداء يحمل علامة العميل للمطاعم والمقاهي: يكتب الكاشير رقم الطلب على الريموت، فيضيء جهاز نداء ذلك العميل وحده ويهتز ويصدر صوتًا. وتُشحن الأجهزة المُعادة بمجرد رصّها فوق القاعدة، حتى 15 جهازًا وفي أي اتجاه."
+    },
+    "challenge": {
+      "en": "A distributor needed its own branded paging system to supply several restaurant brands, completely independent of any cashier or POS system. Only the called pager could ring, the cashier needed confirmation that it did, and neighbouring venues using the same numbers must never trigger each other. The design also had to scale from a two-pager pilot to thousands of units and resist cloning.",
+      "ar": "احتاج موزّع معدات إلى نظام نداء يحمل علامته ليورّده لعدة علامات مطاعم، ويعمل مستقلًا تمامًا عن أنظمة الكاشير ونقاط البيع. وكان المطلوب أن يرنّ الجهاز المُنادى وحده مع تأكيد ذلك لدى الكاشير، وألّا تتداخل المطاعم المتجاورة التي تستخدم الأرقام نفسها. كما وجب أن يتوسّع التصميم من نموذج تجريبي بجهازين إلى آلاف الوحدات وأن يصعب نسخه."
+    },
+    "solution": {
+      "en": "MORVEX engineered the full product family: a 100 mm square pager with a brandable logo panel, 12-LED light ring, 3-digit display, coin vibration motor and 90 dB sounder; a 12-key remote with a 2.8-inch colour display and USB-C charging; and a protected 12 V charging base. Power travels up the stack through gold contact posts and spring pins, and a bridge rectifier in every pager lets it charge in any of four orientations. Each venue gets its own system key with per-device AES-CMAC authentication and replay counters; the protocol and crypto core was verified with 20,261 automated tests. All three boards were routed in KiCad 9 with zero DRC/ERC violations, and the enclosures were rebuilt around them with 28 of 28 interference checks passing.",
+      "ar": "صمّمت MORVEX عائلة المنتج كاملة: جهاز نداء مربع بمقاس 100 مم بلوحة شعار قابلة للتخصيص، وحلقة إضاءة من 12 LED، وشاشة أرقام ثلاثية، ومحرك اهتزاز وصافرة بقوة 90 ديسيبل؛ وريموت بـ12 زرًا وشاشة ملوّنة 2.8 بوصة وشحن عبر USB-C؛ وقاعدة شحن 12 فولت محميّة. ينتقل التيار عبر العمود من خلال نقاط تلامس مطليّة بالذهب ودبابيس زنبركية، ومع قنطرة تقويم داخل كل جهاز يُشحن الجهاز في أيٍّ من الاتجاهات الأربعة. ولكل مطعم مفتاح نظام خاص مع مصادقة AES-CMAC لكل جهاز وعدّاد رسائل يمنع إعادة الإرسال، وقد اجتازت نواة البروتوكول والتشفير 20,261 اختبارًا آليًا. وصُمّمت اللوحات الثلاث بالكامل على KiCad 9 دون أي مخالفات DRC/ERC، وأُعيد بناء الأغلفة حولها مع نجاح 28 من 28 فحص تداخل."
+    },
+    "features": {
+      "en": [
+        "Calls only the selected pager and shows delivery confirmation and battery level on the remote",
+        "Per-venue keys and message counters: same-numbered venues never trigger each other",
+        "Stack-to-charge: up to 15 pagers on one 12 V base, in any of four orientations",
+        "Brandable logo panel and four shell colours for multi-brand distribution",
+        "Alert duration adjustable from 1 to 30 s, with an automatic stop",
+        "Read-out protection and per-device serial numbers against cloning"
+      ],
+      "ar": [
+        "ينادي الجهاز المطلوب فقط ويعرض تأكيد الاستلام ونسبة البطارية على الريموت",
+        "مفتاح وعدّاد رسائل لكل مطعم، فلا تتداخل المطاعم ذات الأرقام المتشابهة",
+        "شحن بالرصّ: حتى 15 جهازًا على قاعدة 12 فولت واحدة وفي أي من الاتجاهات الأربعة",
+        "لوحة شعار قابلة للتخصيص وأربعة ألوان للغلاف لخدمة علامات تجارية متعددة",
+        "مدة تنبيه قابلة للضبط من 1 إلى 30 ثانية مع توقف تلقائي",
+        "قفل قراءة الشريحة ورقم تسلسلي لكل جهاز للحماية من النسخ"
+      ]
+    },
+    "tech": [
+      "ESP32-C6",
+      "STM32",
+      "Sub-GHz / LoRa radio",
+      "AES-128 / AES-CMAC",
+      "KiCad 9",
+      "Li-Po charging",
+      "USB-C",
+      "CadQuery CAD",
+      "Blender",
+      "Three.js"
+    ],
+    "deliverables": {
+      "en": [
+        "KiCad schematics & routed PCBs for 3 boards (Gerber, BOM, placement files)",
+        "Parametric 3D enclosure CAD (STEP & STL) in four colourways",
+        "Dimension drawings (5 sheets) and design-review document",
+        "Photoreal renders and an interactive 3D web viewer",
+        "Validation reports (DRC, ERC, schematic parity, CAD interference)",
+        "Firmware: v1 release plus secure v3 protocol & crypto core with test suite"
+      ],
+      "ar": [
+        "مخططات ولوحات إلكترونية مُوجّهة على KiCad لثلاث لوحات (Gerber وقائمة مكونات وملفات تركيب)",
+        "تصميم ثلاثي الأبعاد بارامتري للأغلفة (STEP وSTL) بأربعة ألوان",
+        "رسومات أبعاد (5 لوحات) ووثيقة مراجعة التصميم",
+        "صور واقعية للمنتج وعارض ثلاثي الأبعاد تفاعلي على الويب",
+        "تقارير تحقق (DRC وERC وتطابق المخطط وفحص التداخل)",
+        "البرمجيات: إصدار v1 ونواة بروتوكول وتشفير آمنة (v3) مع حزمة اختبارات"
+      ]
+    },
+    "metrics": [
+      {
+        "value": "3",
+        "label": {
+          "en": "custom PCBs: pager, remote, charging base",
+          "ar": "لوحات إلكترونية مخصّصة: جهاز النداء والريموت وقاعدة الشحن"
+        }
+      },
+      {
+        "value": "15",
+        "label": {
+          "en": "pagers per charging stack (rated)",
+          "ar": "جهاز نداء في عمود الشحن الواحد (مُقنَّن)"
+        }
+      },
+      {
+        "value": "999",
+        "label": {
+          "en": "pager numbers per system",
+          "ar": "رقم نداء في النظام الواحد"
+        }
+      },
+      {
+        "value": "20,261",
+        "label": {
+          "en": "automated protocol & crypto tests passed",
+          "ar": "اختبارًا آليًا ناجحًا للبروتوكول والتشفير"
+        }
+      },
+      {
+        "value": "0",
+        "label": {
+          "en": "false alerts in a 10,000-call simulation of two same-numbered systems",
+          "ar": "تنبيه خاطئ في محاكاة 10,000 نداء بين نظامين بالأرقام نفسها"
+        }
+      },
+      {
+        "value": "28/28",
+        "label": {
+          "en": "CAD interference checks passed",
+          "ar": "فحص تداخل ناجح في التصميم ثلاثي الأبعاد"
+        }
+      },
+      {
+        "value": "1–30 s",
+        "label": {
+          "en": "adjustable alert duration",
+          "ar": "مدة تنبيه قابلة للضبط"
+        }
+      }
+    ],
+    "images": [
+      "/images/projects/pager-1",
+      "/images/projects/pager-2",
+      "/images/projects/pager-3",
+      "/images/projects/pager-4",
+      "/images/projects/pager-5",
+      "/images/projects/pager-6"
+    ],
+    "featured": true
+  },
+  {
+    "id": "smart-bms",
+    "title": {
+      "en": "Smart BMS & Battery Intelligence Platform",
+      "ar": "نظام إدارة البطاريات الذكي ومنصة تحليل حالة البطارية"
+    },
+    "category": "energy-power",
+    "industry": {
+      "en": "Energy storage & battery monitoring",
+      "ar": "تخزين الطاقة ومراقبة البطاريات"
+    },
+    "client": {
+      "en": "University research client",
+      "ar": "عميل بحثي جامعي"
+    },
+    "status": "prototype",
+    "year": 2026,
+    "summary": {
+      "en": "An end-to-end battery management and intelligence system for a 12 V, 7 Ah sealed lead-acid battery, spanning ESP32-S3 sensing firmware, a KiCad carrier board, a FastAPI/PostgreSQL backend, machine-learning estimators and a web dashboard that shows where every value came from.",
+      "ar": "نظام متكامل لإدارة البطاريات وتحليل حالتها لبطارية رصاص حمضية مغلقة بجهد 12 فولت وسعة 7 أمبير·ساعة، يشمل برمجيات استشعار على ESP32-S3 ولوحة حاملة مصممة على KiCad وخادم FastAPI مع قاعدة بيانات PostgreSQL ونماذج تعلّم آلي، ولوحة تحكم ويب توضّح مصدر كل قيمة."
+    },
+    "challenge": {
+      "en": "A lead-acid battery can lose much of its capacity while its resting voltage still looks normal. Estimating state of charge, state of health, internal resistance and remaining life needs trustworthy data: correctly ranged measurements, explicit handling of sensor failures and missing samples, and a record of where every value and decision came from. The client needed that complete chain built in software up to the point where physical integration could begin.",
+      "ar": "قد تفقد بطارية الرصاص الحمضية جزءًا كبيرًا من سعتها بينما يبدو جهدها في حالة السكون طبيعيًا. ويتطلب تقدير حالة الشحن وحالة الصحة والمقاومة الداخلية والعمر المتبقي بيانات موثوقة: قياسات ضمن نطاقها الصحيح، ومعالجة صريحة لأعطال الحساسات والعينات المفقودة، وسجلًا لمصدر كل قيمة وكل قرار. واحتاج العميل إلى بناء هذه السلسلة كاملة برمجيًا حتى تصبح جاهزة لبدء التكامل مع العتاد الفعلي."
+    },
+    "solution": {
+      "en": "MORVEX designed the measurement path (INA226 current and voltage over I2C, DS18B20 temperature over 1-Wire) on an ESP32-S3 with 250 ms sampling, 5 s windows, limit supervision with hysteresis, microSD logging and backlog replay. Alongside it is a two-layer KiCad 10 carrier board (100 × 78 mm) with a fuse, reverse-polarity P-MOSFET, TVS protection and a Kelvin-shunt footprint for ±5 A. Telemetry travels over MQTT or HTTP to a FastAPI backend that validates, authenticates, rate-limits and de-duplicates it before storing it in PostgreSQL with versioned migrations. The AI engine combines Coulomb counting with a LightGBM SOC model, capacity-ratio SOH, a random-forest state classifier that rule-based safety states always override, isolation-forest anomaly detection and a guarded RUL estimator. A stateful battery simulator with 18 injectable faults exercises the full stack.",
+      "ar": "صممت MORVEX مسار القياس (حساس INA226 لقياس التيار والجهد عبر I2C، وحساس DS18B20 لقياس الحرارة عبر 1-Wire) على متحكم ESP32-S3، بأخذ عينة كل 250 مللي ثانية ونوافذ مدتها 5 ثوانٍ، مع مراقبة الحدود بهامش تخلّف والتسجيل على بطاقة microSD وإعادة إرسال البيانات المتراكمة. وإلى جانبه لوحة حاملة ثنائية الطبقات على KiCad 10 بأبعاد 100 × 78 مم تضم فيوزًا وترانزستور MOSFET للحماية من عكس القطبية وثنائي TVS للحماية من الجهود العابرة، ومكانًا لمقاومة قياس بتوصيل كلفن حتى ±5 أمبير. تنتقل البيانات عبر MQTT أو HTTP إلى خادم FastAPI يتحقق منها ويصادق عليها ويحدّ من معدل الطلبات ويزيل التكرار، ثم يخزّنها في قاعدة PostgreSQL ذات ترحيلات مُرقَّمة. ويجمع محرك الذكاء الاصطناعي بين عدّ الكولوم ونموذج LightGBM لتقدير حالة الشحن، وتقدير حالة الصحة بنسبة السعة، ومصنِّف حالة بالغابات العشوائية تتقدّم عليه قواعد الحماية دائمًا، وكشف الشذوذ بخوارزمية Isolation Forest، ومقدِّر محافظ للعمر المتبقي. ويختبر محاكي بطارية يتضمن 18 عطلًا قابلًا للحقن المنظومةَ كاملة."
+    },
+    "features": {
+      "en": [
+        "ESP32-S3 firmware in REAL, SIMULATION and DEMO builds with SD logging and backlog replay",
+        "SOC, SOH, internal-resistance, state, anomaly and RUL estimation with a versioned model registry",
+        "Safety override: rule-based protection states always win over the ML classifier",
+        "Rides out link loss: data is buffered on the device and replayed with no gaps",
+        "Software-in-the-loop battery simulator with 18 injectable faults and 10 scenarios",
+        "Dashboard with live cards, history charts, an anomaly timeline and per-value provenance"
+      ],
+      "ar": [
+        "برمجيات ESP32-S3 بثلاثة إصدارات (تشغيل فعلي ومحاكاة وعرض توضيحي) مع التسجيل على بطاقة SD وإعادة إرسال البيانات",
+        "تقدير حالة الشحن والصحة والمقاومة الداخلية وحالة التشغيل والشذوذ والعمر المتبقي مع سجل مُرقَّم للنماذج",
+        "تجاوز أمان: حالات الحماية المبنية على القواعد تتقدم دائمًا على مصنِّف التعلم الآلي",
+        "تحمّل انقطاع الاتصال: تُخزَّن البيانات على الجهاز وتُعاد دون أي فجوات",
+        "محاكي بطارية برمجي ضمن الحلقة يتضمن 18 عطلًا قابلًا للحقن و10 سيناريوهات",
+        "لوحة تحكم ببطاقات مباشرة ورسوم بيانية تاريخية وخط زمني للشذوذ ومصدر واضح لكل قيمة"
+      ]
+    },
+    "tech": [
+      "ESP32-S3",
+      "INA226",
+      "DS18B20",
+      "KiCad 10",
+      "C++",
+      "MQTT",
+      "FastAPI",
+      "PostgreSQL",
+      "LightGBM",
+      "scikit-learn",
+      "Docker"
+    ],
+    "deliverables": {
+      "en": [
+        "ESP32-S3 firmware (REAL / SIMULATION / DEMO builds) with 77 host unit tests",
+        "KiCad 10 carrier board v0.2: schematic, 2-layer layout, fabrication drawings, ERC/DRC reports",
+        "Battery simulator with fault injection and 10 scenarios",
+        "FastAPI backend, MQTT service and PostgreSQL schema with migrations",
+        "AI training pipeline and runtime inference engine with model registry",
+        "Web monitoring dashboard",
+        "19-chapter technical report and 4-page executive summary",
+        "Arabic bench bring-up and video guide",
+        "Docker Compose deployment configuration"
+      ],
+      "ar": [
+        "برمجيات ESP32-S3 (تشغيل فعلي / محاكاة / عرض) مع 77 اختبار وحدة",
+        "اللوحة الحاملة v0.2 على KiCad 10: المخطط الكهربائي وتصميم ثنائي الطبقات ورسومات التصنيع وتقارير ERC/DRC",
+        "محاكي بطارية مع حقن الأعطال و10 سيناريوهات",
+        "خادم FastAPI وخدمة MQTT ومخطط قاعدة بيانات PostgreSQL مع الترحيلات",
+        "خط تدريب نماذج الذكاء الاصطناعي ومحرك استدلال مع سجل النماذج",
+        "لوحة مراقبة على الويب",
+        "تقرير فني من 19 فصلًا وملخص تنفيذي من 4 صفحات",
+        "دليل باللغة العربية لتشغيل النموذج المعملي وتصوير الفيديو",
+        "إعدادات النشر عبر Docker Compose"
+      ]
+    },
+    "metrics": [
+      {
+        "value": "307",
+        "label": {
+          "en": "automated test cases passing (backend, AI, simulator, firmware)",
+          "ar": "حالة اختبار آلية ناجحة (الخادم والذكاء الاصطناعي والمحاكي والبرمجيات المدمجة)"
+        }
+      },
+      {
+        "value": "4,325",
+        "label": {
+          "en": "dashboard checks passing",
+          "ar": "فحصًا ناجحًا للوحة التحكم"
+        }
+      },
+      {
+        "value": "408/408",
+        "label": {
+          "en": "live rows stored without a gap in a 34-minute real-time demo",
+          "ar": "سجلًا مباشرًا خُزّنت دون فجوات في عرض حي مدته 34 دقيقة"
+        }
+      },
+      {
+        "value": "240 s",
+        "label": {
+          "en": "communication outage recovered by buffered replay",
+          "ar": "انقطاع اتصال تم تعويضه بإعادة إرسال البيانات المخزّنة"
+        }
+      },
+      {
+        "value": "18",
+        "label": {
+          "en": "injectable fault types in the battery simulator",
+          "ar": "نوعًا من الأعطال القابلة للحقن في محاكي البطارية"
+        }
+      },
+      {
+        "value": "43/43",
+        "label": {
+          "en": "injected anomaly events detected (synthetic data)",
+          "ar": "حدث شذوذ مُحقَن تم اكتشافه (بيانات اصطناعية)"
+        }
+      },
+      {
+        "value": "0.447 pp",
+        "label": {
+          "en": "SOC model mean absolute error on synthetic test data",
+          "ar": "متوسط الخطأ المطلق لنموذج حالة الشحن على بيانات اختبار اصطناعية (نقطة مئوية)"
+        }
+      },
+      {
+        "value": "0 / 0",
+        "label": {
+          "en": "ERC errors / DRC violations on the carrier PCB",
+          "ar": "أخطاء ERC / مخالفات DRC في اللوحة الحاملة"
+        }
+      },
+      {
+        "value": "~40,000",
+        "label": {
+          "en": "lines of source code across 306 files",
+          "ar": "سطر من الشيفرة المصدرية في 306 ملفات"
+        }
+      }
+    ],
+    "images": [
+      "/images/projects/bms-1",
+      "/images/projects/bms-2",
+      "/images/projects/bms-3",
+      "/images/projects/bms-4"
+    ],
+    "featured": true
+  },
+  {
+    "id": "adaptive-headlamp",
+    "title": {
+      "en": "Smart Adaptive Headlamp (ADB + AFS) with an AUTOSAR ECU",
+      "ar": "كشاف سيارة ذكي متكيف (ADB + AFS) بوحدة تحكم AUTOSAR"
+    },
+    "category": "embedded-iot",
+    "industry": {
+      "en": "Automotive lighting & vehicle electronics",
+      "ar": "إضاءة السيارات وإلكترونيات المركبات"
+    },
+    "client": {
+      "en": "University engineering team, Egypt",
+      "ar": "فريق هندسي جامعي، مصر"
+    },
+    "status": "in-development",
+    "year": 2026,
+    "summary": {
+      "en": "A smart car headlamp that swivels into curves (AFS) and switches off only the LED segments aimed at oncoming or preceding cars (ADB). It is built as a digital twin: one C99 AUTOSAR-style ECU on CAN drives both the 3D model on screen and two physical lamps on a mock-up.",
+      "ar": "كشاف سيارة ذكي يدور مع المنعطفات (AFS) ويُطفئ فقط شرائح LED الموجّهة نحو السيارات القادمة أو المتقدمة (ADB). نُفِّذ كتوأم رقمي تتحكم فيه وحدة تحكم إلكترونية واحدة مكتوبة بلغة C99 وفق أسلوب AUTOSAR عبر شبكة CAN، فتحرّك النموذج ثلاثي الأبعاد على الشاشة وكشافين حقيقيين على مجسم في آن واحد."
+    },
+    "challenge": {
+      "en": "The original concept — a Raspberry Pi with a real camera — needed a real car or a model city, and lighting effects disappear in a bright room. The client needed a demonstration that works in any venue at any hour while showing real automotive architecture: an ECU, a CAN bus, AUTOSAR layering and fail-safe behaviour. Everything on screen also had to reflect the controller’s actual decision, not a pre-rendered animation.",
+      "ar": "الفكرة الأصلية — Raspberry Pi مع كاميرا حقيقية — كانت تحتاج سيارة حقيقية أو مدينة مصغرة، كما أن تأثيرات الإضاءة تختفي في القاعات المضيئة. احتاج العميل إلى عرض يعمل في أي مكان وفي أي وقت، ويُظهر معمارية سيارات حقيقية: وحدة تحكم ECU وناقل CAN وطبقات AUTOSAR وسلوك آمن عند الأعطال، مع أن يعكس كل ما يظهر على الشاشة قرار وحدة التحكم الفعلي لا رسومًا معدّة مسبقًا."
+    },
+    "solution": {
+      "en": "MORVEX moved the project to a Simulation + Digital Twin + AUTOSAR architecture. In a CARLA night-driving scenario, YOLOv8 with Kalman fusion detects road users, and an ESP32 gateway puts the detections on a 500 kbps CAN bus with E2E protection (alive counter + CRC8). An STM32F446RE headlamp ECU, written in C99 with AUTOSAR Classic layering (SWCs, an RTE generated from ARXML, BSW, MCAL), computes swivel angles and 8-column ADB masks, drives MG996R servos and MAX7219 LED matrices, and drops to a Safe State with logged DTCs if CAN is lost. The beam viewer listens only to the ECU's CAN 0x200 status frame, so the screen and the hardware always match. For v5, MORVEX built a single-master OpenCASCADE solid CAD of both lamps (41 parts each, driven by a 16T:24T involute gear pair), exported to STEP, GLB and URDF and inspectable in a browser-based Headlamp Inspection Lab.",
+      "ar": "نقلت MORVEX المشروع إلى معمارية تجمع المحاكاة والتوأم الرقمي وAUTOSAR. في سيناريو قيادة ليلية على CARLA يكتشف YOLOv8 مع مرشح كالمان مستخدمي الطريق، وتنقل بوابة ESP32 هذه الاكتشافات إلى شبكة CAN بسرعة 500 كيلوبت/ثانية مع حماية E2E (عدّاد حيوية وCRC8). وتحسب وحدة تحكم الكشاف STM32F446RE، المكتوبة بلغة C99 وفق طبقات AUTOSAR Classic (مكونات SWC وطبقة RTE مولَّدة من ملف ARXML وBSW وMCAL)، زوايا الدوران وأقنعة الأعمدة الثمانية لنظام ADB، وتحرّك محركات MG996R ومصفوفات LED من نوع MAX7219، وتنتقل إلى وضع آمن مع تسجيل رموز الأعطال عند انقطاع اتصال CAN. ولا يقرأ عارض الشعاع سوى رسالة الحالة 0x200 الصادرة من وحدة التحكم، فتتطابق الشاشة والعتاد دائمًا. وفي الإصدار الخامس بنت MORVEX على OpenCASCADE نموذج CAD صلبًا موحّدًا للكشافين (41 جزءًا لكل كشاف تحرّكها مجموعة تروس بتسنين إنفولوت بنسبة 16:24)، يُصدَّر بصيغ STEP وGLB وURDF ويمكن فحصه في مختبر تفاعلي داخل المتصفح."
+    },
+    "features": {
+      "en": [
+        "AFS: lamps swivel from −15° to +25° with steering, with slew-rate smoothing",
+        "ADB: 8-column glare-free high beam whose shadow tunnels follow oncoming and preceding cars through curves",
+        "Pedestrian marking: the segment aimed at a pedestrian blinks at about 8.3 Hz",
+        "Fail-safe: unplugging CAN drops to low beam, centres the servos and logs DTC_COMM_LOSS",
+        "AUTOSAR Classic layering with ARXML, an auto-generated RTE and a DBC CAN matrix",
+        "Browser-based 3D digital twin and Headlamp Inspection Lab with exploded, X-ray and gear views"
+      ],
+      "ar": [
+        "AFS: دوران الكشافين من −15° إلى +25° مع المقود مع تنعيم معدل التغير",
+        "ADB: إضاءة عالية دون إبهار بثمانية أعمدة، مع نفق ظل يتبع السيارات القادمة والمتقدمة حتى داخل المنعطفات",
+        "تنبيه المشاة: الشريحة الموجّهة نحو المشاة تومض بتردد يقارب 8.3 هرتز",
+        "سلوك آمن: عند فصل CAN ينتقل الكشاف إلى الإضاءة المنخفضة ويعيد المحركات إلى المنتصف ويسجّل العطل DTC_COMM_LOSS",
+        "طبقات AUTOSAR Classic مع ملف ARXML وطبقة RTE مولَّدة آليًا ومصفوفة رسائل CAN بصيغة DBC",
+        "توأم رقمي ثلاثي الأبعاد في المتصفح ومختبر لفحص الكشاف بمناظر مفككة وشفافة وتفصيلية للتروس"
+      ]
+    },
+    "tech": [
+      "STM32F446RE",
+      "ESP32",
+      "CAN 2.0B",
+      "AUTOSAR Classic",
+      "C99",
+      "YOLOv8",
+      "CARLA",
+      "Three.js",
+      "OpenCASCADE",
+      "Python"
+    ],
+    "deliverables": {
+      "en": [
+        "Single-master solid CAD of both headlamps: STEP, STL, articulated GLB, URDF",
+        "Browser-based 3D digital twin and Headlamp Inspection Lab",
+        "C99 AUTOSAR-style headlamp ECU (STM32F4 + Linux host build) with ARXML, generated RTE and DBC",
+        "ESP32 CAN gateway firmware and driver panel",
+        "CARLA night-driving scenarios with YOLOv8 + Kalman perception",
+        "Unit, fault-injection and offline verification test suites"
+      ],
+      "ar": [
+        "نموذج CAD صلب موحد للكشافين: STEP وSTL وGLB متحرك وURDF",
+        "توأم رقمي ثلاثي الأبعاد على المتصفح ومعمل فحص الكشاف",
+        "وحدة تحكم ECU للكشاف بلغة C99 بأسلوب AUTOSAR (STM32F4 + نسخة Linux) مع ARXML وRTE مولّد وملف DBC",
+        "برمجيات بوابة CAN على ESP32 ولوحة السائق",
+        "سيناريوهات قيادة ليلية على CARLA مع إدراك YOLOv8 وفلتر Kalman",
+        "اختبارات الوحدات وحقن الأعطال والتحقق دون اتصال"
+      ]
+    },
+    "metrics": [
+      {
+        "value": "41",
+        "label": {
+          "en": "solid CAD parts per headlamp (68 closed B-Rep solids)",
+          "ar": "جزءًا في نموذج CAD الصلب لكل كشاف (68 جسمًا صلبًا مغلقًا)"
+        }
+      },
+      {
+        "value": "0.183 mm",
+        "label": {
+          "en": "maximum seam error between lamp cover and body aperture",
+          "ar": "أقصى خطأ في التوافق بين غطاء الكشاف وفتحة الهيكل"
+        }
+      },
+      {
+        "value": "8",
+        "label": {
+          "en": "independently controlled ADB columns per lamp",
+          "ar": "أعمدة ADB يُتحكم في كل منها باستقلال لكل كشاف"
+        }
+      },
+      {
+        "value": "−15° to +25°",
+        "label": {
+          "en": "AFS swivel range",
+          "ar": "نطاق دوران نظام AFS"
+        }
+      },
+      {
+        "value": "0.0 mm²",
+        "label": {
+          "en": "gear-tooth overlap across 401 checked poses (16T:24T drive)",
+          "ar": "تداخل بين أسنان التروس عبر 401 وضعًا مفحوصًا (تروس 16:24)"
+        }
+      },
+      {
+        "value": "16.00 mm",
+        "label": {
+          "en": "continuous housing clearance across the full swivel sweep",
+          "ar": "خلوص مستمر مع الهيكل على كامل مدى الدوران"
+        }
+      },
+      {
+        "value": "500 kbps",
+        "label": {
+          "en": "CAN bus with end-to-end (E2E) protection",
+          "ar": "سرعة شبكة CAN مع حماية من طرف إلى طرف (E2E)"
+        }
+      },
+      {
+        "value": "4/4",
+        "label": {
+          "en": "offline verification gates passed (CTest, pytest, GLB correspondence, STEP clearance)",
+          "ar": "بوابات تحقق ناجحة دون اتصال (CTest وpytest وتطابق GLB وخلوص STEP)"
+        }
+      }
+    ],
+    "images": [
+      "/images/projects/headlamp-1",
+      "/images/projects/headlamp-2",
+      "/images/projects/headlamp-3",
+      "/images/projects/headlamp-4"
+    ],
+    "featured": true
+  },
+  {
+    "id": "hotel-service-robot",
+    "title": {
+      "en": "Autonomous Hotel Service Robot",
+      "ar": "روبوت خدمة فندقي ذاتي الحركة"
+    },
+    "category": "robotics-automation",
+    "industry": {
+      "en": "Hospitality / Hotels (academic R&D)",
+      "ar": "الضيافة / الفنادق (مشروع أكاديمي)"
+    },
+    "client": {
+      "en": "University engineering graduation team, Egypt",
+      "ar": "فريق مشروع تخرج بكلية هندسة، مصر"
+    },
+    "status": "in-development",
+    "year": "2026",
+    "summary": {
+      "en": "An autonomous reception robot that greets guests in Arabic and English, carries luggage of up to 20 kg to their room on its own, and delivers VIP orders in a code-locked drawer, all dispatched and monitored from a reception dashboard. MORVEX supplied the engineering architecture, starter software and hands-on support for a university team's build.",
+      "ar": "روبوت استقبال ذاتي الحركة يرحّب بالضيوف بالعربية والإنجليزية، وينقل الأمتعة حتى 20 كجم إلى الغرفة بمفرده، ويوصل طلبات كبار الزوار في درج مقفل برمز، مع إدارة كاملة ومتابعة من لوحة تحكم الاستقبال. وقدّمت MORVEX المعمارية الهندسية والبرمجيات التأسيسية والدعم العملي لفريق جامعي نفّذ الروبوت."
+    },
+    "challenge": {
+      "en": "A graduation team had six weeks and a fixed budget to deliver a working hotel robot that maps a floor, drives itself to rooms and operates safely around people. Low-cost parts, including a second-hand hoverboard drivetrain, had to become a reliable system the team could demonstrate with confidence, and the students had to write all the code themselves.",
+      "ar": "كان أمام فريق التخرج ستة أسابيع وميزانية محددة لتسليم روبوت فندقي يعمل فعليًا: يرسم خريطة الطابق، ويتحرك بمفرده إلى الغرف، ويعمل بأمان بين الناس. وكان لا بدّ من تحويل مكونات منخفضة التكلفة، منها منظومة حركة من لوح توازن (هوفربورد) مستعمل، إلى نظام موثوق يستطيع الفريق عرضه بثقة، مع التزامهم بكتابة الكود بأنفسهم."
+    },
+    "solution": {
+      "en": "MORVEX defined the architecture. Hoverboard hub motors run under FOC control, and a 360° LD06 LiDAR plus an IMU feed ROS 2 Jazzy (slam_toolbox mapping, AMCL localisation, EKF fusion and Nav2) on the onboard computer. An independent ESP32 safety layer monitors the mushroom E-stop, four bumper switches and four ultrasonic sensors, and can stop the robot by itself by cutting motor power through a solid-state relay. Reception dispatches missions through a FastAPI backend over authenticated MQTT, and a tablet face greets guests and unlocks the order drawer with a code. MORVEX also provided the ROS 2 and ESP32 starter packages, performed the irreversible hoverboard-board flashing and the first power-up with the team, and reviewed the design, code and safety.",
+      "ar": "وضعت MORVEX المعمارية الكاملة: محركات العجلات من الهوفربورد تعمل بتحكم FOC، ومستشعر LiDAR طراز LD06 يدور 360 درجة مع وحدة قياس قصور ذاتي (IMU) يغذّيان نظام ROS 2 Jazzy على الحاسوب المدمج، لرسم الخرائط (slam_toolbox) وتحديد الموقع (AMCL) ودمج البيانات (EKF) والملاحة (Nav2). وتراقب طبقة أمان مستقلة على ESP32 زر الطوارئ وأربعة مفاتيح مصدّات وأربعة حساسات فوق صوتية، وتستطيع إيقاف الروبوت بمفردها بقطع تغذية المحركات عبر مُرحّل حالة صلبة. ويُرسل الاستقبال المهام عبر خادم FastAPI وبروتوكول MQTT موثّق، بينما يرحّب وجه الروبوت على جهاز لوحي بالضيوف ويفتح درج الطلبات برمز. كما وفّرت MORVEX حزم ROS 2 وESP32 التأسيسية، ونفّذت مع الفريق برمجة لوحة الهوفربورد التي لا رجعة فيها والتشغيل الكهربائي الأول، وراجعت التصميم والكود والسلامة."
+    },
+    "features": {
+      "en": [
+        "Autonomous room delivery dispatched from a reception dashboard",
+        "SLAM mapping and localisation with a 360° LiDAR (ROS 2 + Nav2)",
+        "Layered safety: hardware E-stop, bumpers, ultrasonic stop and SSR power cut",
+        "Code-locked VIP order drawer with door sensors",
+        "Bilingual Arabic/English tablet face and voice greetings",
+        "Live robot position, battery level and mission log for reception staff"
+      ],
+      "ar": [
+        "توصيل ذاتي إلى الغرف بأوامر من لوحة تحكم الاستقبال",
+        "رسم الخرائط وتحديد الموقع بمستشعر LiDAR بزاوية 360 درجة (ROS 2 وNav2)",
+        "سلامة متعددة الطبقات: زر طوارئ ومصدّات وإيقاف بالحساسات فوق الصوتية وقطع للتغذية",
+        "درج طلبات لكبار الزوار يُفتح برمز مع حساسات للأبواب",
+        "وجه تفاعلي على جهاز لوحي وتحية صوتية بالعربية والإنجليزية",
+        "متابعة حيّة لموقع الروبوت وبطاريته وسجل المهام لموظفي الاستقبال"
+      ]
+    },
+    "tech": [
+      "ROS 2 Jazzy",
+      "Nav2",
+      "SLAM",
+      "LD06 LiDAR",
+      "ESP32",
+      "FOC hub motors",
+      "MQTT",
+      "FastAPI",
+      "Li-ion 36 V"
+    ],
+    "deliverables": {
+      "en": [
+        "System architecture, requirements and engineering calculations",
+        "Sourced 53-line parts list (Excel) with alternatives",
+        "3D CAD assembly (STEP, v3)",
+        "ROS 2 starter package: URDF, EKF, AMCL and Nav2 config, launch files",
+        "ESP32 firmware skeleton, hoverboard interface, MQTT topic map and mock robot",
+        "Design, code and safety reviews, plus hands-on lab sessions"
+      ],
+      "ar": [
+        "معمارية النظام والمتطلبات والحسابات الهندسية",
+        "قائمة مكونات من 53 بندًا (Excel) بمصادر الشراء والبدائل",
+        "تجميع ثلاثي الأبعاد للروبوت (STEP، الإصدار الثالث)",
+        "حزمة ROS 2 تأسيسية: نموذج URDF وإعدادات EKF وAMCL وNav2 وملفات التشغيل",
+        "هيكل برنامج ESP32 وواجهة لوحة الهوفربورد وخريطة مواضيع MQTT وروبوت افتراضي",
+        "مراجعات للتصميم والكود والسلامة وجلسات عملية في المعمل"
+      ]
+    },
+    "metrics": [
+      {
+        "value": "20 kg",
+        "label": {
+          "en": "luggage payload (design scope)",
+          "ar": "حمولة الأمتعة (نطاق التصميم)"
+        }
+      },
+      {
+        "value": "≈0.45 m/s",
+        "label": {
+          "en": "cruise speed (design scope)",
+          "ar": "سرعة الحركة (نطاق التصميم)"
+        }
+      },
+      {
+        "value": "60 × 60 × 125 cm",
+        "label": {
+          "en": "robot envelope",
+          "ar": "أبعاد الروبوت"
+        }
+      },
+      {
+        "value": "360°",
+        "label": {
+          "en": "LiDAR field of view",
+          "ar": "مجال رؤية مستشعر LiDAR"
+        }
+      },
+      {
+        "value": "158 Wh",
+        "label": {
+          "en": "36 V Li-ion battery",
+          "ar": "بطارية ليثيوم 36 فولت"
+        }
+      },
+      {
+        "value": "4 + 4",
+        "label": {
+          "en": "ultrasonic sensors + bumper switches",
+          "ar": "حساسات فوق صوتية + مفاتيح مصدّات"
+        }
+      },
+      {
+        "value": "6 weeks",
+        "label": {
+          "en": "planned build-to-acceptance schedule",
+          "ar": "الجدول المخطط من البدء حتى اختبار القبول"
+        }
+      }
+    ],
+    "images": [],
+    "featured": true
+  },
+  {
+    "id": "pocket-miswak-holder",
+    "title": {
+      "en": "Pocket Miswak Holder — Mold-Ready Consumer Product",
+      "ar": "حامل سواك للجيب — منتج استهلاكي جاهز للقوالب"
+    },
+    "category": "product-mechanical",
+    "industry": {
+      "en": "Consumer products (personal care)",
+      "ar": "المنتجات الاستهلاكية (العناية الشخصية)"
+    },
+    "client": {
+      "en": "Consumer-product client (personal-care accessory)",
+      "ar": "عميل منتجات استهلاكية (إكسسوار للعناية الشخصية)"
+    },
+    "status": "design-ready",
+    "year": 2026,
+    "summary": {
+      "en": "A three-piece pocket holder for a natural miswak: a thumb slider pushes the stick up as it wears down, a vented cap lets it dry, and a sealed base keeps water in. MORVEX took it from concept renders to 3D-print files and injection-mold-ready CAD.",
+      "ar": "حامل جيب للسواك الطبيعي من ثلاث قطع: زر منزلق يدفع السواك إلى الأعلى كلما قصر، وغطاء بفتحات تهوية ليجف، وقاعدة محكمة تمنع تسرّب الماء. نقلته MORVEX من صور المفهوم إلى ملفات الطباعة ثلاثية الأبعاد ثم إلى نماذج CAD جاهزة لقوالب الحقن."
+    },
+    "challenge": {
+      "en": "A natural miswak is used wet, gets shorter with every use and grows mould if sealed airtight. A pocket holder therefore has to keep the stick within reach, let it breathe and still not drip. It also had to accept natural sticks of varying thickness and move cleanly from a 3D-printed sample to low-cost injection molding.",
+      "ar": "يُستخدم السواك الطبيعي مبلّلًا، ويقصر مع كل استخدام، وتنمو عليه الفطريات إذا أُغلق عليه بإحكام. لذلك يجب أن يُبقي حامل الجيب السواك في متناول اليد ويسمح بتهويته دون أن يُسرّب الماء. وكان مطلوبًا أيضًا أن يستوعب أعواد سواك طبيعية متفاوتة السُّمك، وأن ينتقل بسلاسة من عينة مطبوعة ثلاثيًا إلى إنتاج منخفض التكلفة بقوالب الحقن."
+    },
+    "solution": {
+      "en": "MORVEX designed a three-piece assembly (clear PP body, one-piece slider, tinted cap) in SolidWorks, driven by Python automation scripts. It fits a 10 cm miswak of Ø8–11 mm, held by three flexible internal fins. The slider runs in a side slot over 58.5 mm of travel, the closed floor forms a sealed 0.38 ml water sump, and seven Ø1.6 mm vents in the cap let the stick dry. A design revision removed the threaded bottom cap and the side window, which saved one mold and eliminated side actions. For phase 2, every wall got 0.25°–1° draft, a draft analysis confirmed zero undercut faces on all four parts, slider-to-fin clearance was checked along the full travel, and MORVEX prepared a toolmaker package of STEP models and five A3 drawings covering parting line, gate, ejection, cooling and steel-safe fits.",
+      "ar": "صممت MORVEX تجميعة من ثلاث قطع (جسم شفاف من البولي بروبيلين، وزر منزلق من قطعة واحدة، وغطاء ملوّن شفاف) على SolidWorks باستخدام برامج أتمتة مكتوبة بلغة Python. تستوعب التجميعة سواكًا بطول 10 سم وقطر من 8 إلى 11 مم، تثبّته ثلاث زعانف داخلية مرنة. ينزلق الزر في مجرى جانبي بمشوار 58.5 مم، ويشكّل القاع المغلق حوضًا محكمًا يحتجز 0.38 مل من الماء، وتسمح سبع فتحات تهوية بقطر 1.6 مم في الغطاء بجفاف السواك. وألغت مراجعةٌ للتصميم الغطاء السفلي الملولب والنافذة الجانبية، فوفّرت قالبًا كاملًا واستغنت عن الحركات الجانبية في القوالب. وفي المرحلة الثانية أُضيفت زوايا سحب من 0.25° إلى 1° لكل الجدران، وأكد تحليل زوايا السحب عدم وجود أي أسطح متراجعة في القطع الأربع، وفُحص الخلوص بين الزر والزعانف على طول المشوار، وأعدّت MORVEX حزمة للإسطمبجي تضم نماذج STEP وخمس لوحات A3 تغطي خط الفصل والبوابة والطرد والتبريد والمقاسات الآمنة للتعديل."
+    },
+    "features": {
+      "en": [
+        "Thumb slider pushes the miswak up as it shortens",
+        "Three flexible fins hold any stick from Ø8 to 11 mm",
+        "Sealed base with a 0.38 ml water sump, so it doesn't drip when standing upright",
+        "Vented cap (7 × Ø1.6 mm) lets the miswak dry instead of going mouldy",
+        "Two slider tips (spike or three rounded nubs) from one cavity with a changeable insert",
+        "Simple open/close molds with no side actions, in food-contact PP"
+      ],
+      "ar": [
+        "زر منزلق يدفع السواك إلى الأعلى كلما قصر",
+        "ثلاث زعانف مرنة تثبّت أي سواك بقطر من 8 إلى 11 مم",
+        "قاعدة محكمة بحوض يحتجز 0.38 مل من الماء، فلا يتسرّب الماء والعبوة قائمة",
+        "غطاء بسبع فتحات تهوية بقطر 1.6 مم ليجف السواك بدل أن تنمو عليه الفطريات",
+        "خياران لطرف الزر (سنّ صغيرة أو ثلاثة نتوءات مستديرة) من تجويف واحد بإدخال قابل للتبديل",
+        "قوالب بسيطة تُفتح وتُغلق دون حركات جانبية، من بولي بروبيلين صالح لملامسة الغذاء"
+      ]
+    },
+    "tech": [
+      "SolidWorks",
+      "SolidWorks API (Python)",
+      "CadQuery",
+      "Draft analysis",
+      "Injection molding (PP)",
+      "FDM 3D printing",
+      "STEP / DWG"
+    ],
+    "deliverables": {
+      "en": [
+        "Concept, exploded, section and slider-option renders plus a 360° preview video",
+        "3D-print-ready STL files with print settings and a leak-test procedure",
+        "SolidWorks parts, assembly and print drawings (SG-P00 to SG-P04)",
+        "Injection-mold STEP models with draft (body, cap, two slider variants, assembly)",
+        "Five A3 mold drawings (SG-100 to SG-104) in PDF and DWG with inspection tolerances and toolmaker notes",
+        "Mold-check report (draft analysis and slider clearance)"
+      ],
+      "ar": [
+        "صور للمفهوم ومناظر مفككة وقطاعية وخيارات الزر، مع فيديو عرض بزاوية 360°",
+        "ملفات STL جاهزة للطباعة ثلاثية الأبعاد مع إعدادات الطباعة وطريقة اختبار التسريب",
+        "قطع وتجميعة SolidWorks ولوحات رسومات الطباعة (SG-P00 إلى SG-P04)",
+        "نماذج STEP لقوالب الحقن مع زوايا السحب (الجسم والغطاء ونوعا الزر والتجميعة)",
+        "خمس لوحات A3 لرسومات القوالب (SG-100 إلى SG-104) بصيغتي PDF وDWG مع تفاوتات الفحص وملاحظات الإسطمبجي",
+        "تقرير فحص القالب (تحليل زوايا السحب وخلوص الزر)"
+      ]
+    },
+    "metrics": [
+      {
+        "value": "3",
+        "label": {
+          "en": "molded parts per set (body, cap, slider)",
+          "ar": "قطع مقولبة لكل طقم (الجسم والغطاء والزر)"
+        }
+      },
+      {
+        "value": "0",
+        "label": {
+          "en": "undercut or zero-draft faces across all 4 mold parts",
+          "ar": "أسطح متراجعة أو بلا زاوية سحب في القطع الأربع"
+        }
+      },
+      {
+        "value": "58.5 mm",
+        "label": {
+          "en": "slider travel, clash-free (min. 0.26 mm clearance)",
+          "ar": "مشوار الزر دون أي تصادم (أدنى خلوص 0.26 مم)"
+        }
+      },
+      {
+        "value": "Ø8–11 mm",
+        "label": {
+          "en": "miswak diameter range (10 cm stick)",
+          "ar": "نطاق قطر السواك (عود بطول 10 سم)"
+        }
+      },
+      {
+        "value": "0.38 ml",
+        "label": {
+          "en": "sealed water sump in the base",
+          "ar": "سعة الحوض المحكم في القاعدة"
+        }
+      },
+      {
+        "value": "≈10 g",
+        "label": {
+          "en": "estimated PP weight per set",
+          "ar": "الوزن التقديري للطقم من البولي بروبيلين"
+        }
+      },
+      {
+        "value": "112.4 mm",
+        "label": {
+          "en": "closed length",
+          "ar": "الطول الكلي وهو مغلق"
+        }
+      }
+    ],
+    "images": [
+      "/images/projects/miswak-1",
+      "/images/projects/miswak-2"
+    ],
+    "featured": true
+  },
+  {
+    "id": "machine-guardian",
+    "title": {
+      "en": "Machine Guardian: Vibration & Temperature Condition Monitor",
+      "ar": "Machine Guardian: جهاز لمراقبة حالة الآلات بالاهتزاز ودرجة الحرارة"
+    },
+    "category": "embedded-iot",
+    "industry": {
+      "en": "Industrial maintenance & manufacturing",
+      "ar": "الصيانة الصناعية والتصنيع"
+    },
+    "client": {
+      "en": "Internal R&D (MORVEX product concept)",
+      "ar": "بحث وتطوير داخلي (مفهوم منتج خاص بـ MORVEX)"
+    },
+    "status": "internal-rnd",
+    "year": 2026,
+    "summary": {
+      "en": "An externally mounted monitoring node for motors, pumps and fans that tracks vibration trends and surface temperature against a learned baseline and flags changes for human review. It is designed around an ESP32-S3, an ADXL357 accelerometer and a TMP117 temperature sensor.",
+      "ar": "وحدة مراقبة تُركَّب خارجيًا على المحركات والمضخات والمراوح، تتابع اتجاهات الاهتزاز ودرجة حرارة السطح مقارنةً بخط أساس مُتعلَّم، وتنبّه إلى التغيّرات لتراجعها فرق الصيانة. صُممت حول متحكم ESP32-S3 ومقياس التسارع ADXL357 وحساس الحرارة TMP117."
+    },
+    "challenge": {
+      "en": "Unplanned stops on rotating equipment are costly, yet many sites still depend on time-based maintenance and operator rounds. A practical monitor has to mount externally without touching mains power or machine control, produce repeatable measurements, and avoid false alarms that maintenance teams learn to ignore. It also has to be honest about what a low-cost sensor can and cannot diagnose.",
+      "ar": "تُكلّف التوقفات غير المخطط لها في المعدات الدوّارة كثيرًا، ومع ذلك ما زالت مواقع كثيرة تعتمد على الصيانة الدورية وجولات المشغّلين. ويجب أن يُركَّب جهاز المراقبة العملي من الخارج دون المساس بالتغذية الكهربائية أو بنظام التحكم في الآلة، وأن يعطي قياسات قابلة للتكرار، وأن يتجنب الإنذارات الكاذبة التي تعتاد فرق الصيانة تجاهلها. كما يجب أن يكون صريحًا بشأن ما يمكن لحساس منخفض التكلفة تشخيصه وما لا يمكنه."
+    },
+    "solution": {
+      "en": "MORVEX defined a deliberately narrow, monitor-only architecture. An ESP32-S3 node reads a triaxial ADXL357 over SPI and a TMP117 over I2C, powered from a certified external 5 V USB supply with no mains or machine connection. Per-axis window features (RMS, peak, peak-to-peak, crest factor) are logged with full sampling metadata and compared against per-operating-state baselines. Changes are raised as 'review required' alerts, not automated diagnoses. A local telemetry service validates schema-versioned frames, authenticates with a bearer token and de-duplicates by device and sequence in SQLite, and a documented path leads to HTTPS or MQTT/TLS, PostgreSQL and multi-tenant access for pilots.",
+      "ar": "حددت MORVEX معمارية ضيقة النطاق عن قصد تقتصر على المراقبة. تقرأ وحدة ESP32-S3 مقياس التسارع ثلاثي المحاور ADXL357 عبر SPI وحساس الحرارة TMP117 عبر I2C، وتتغذى من مصدر USB خارجي معتمد بجهد 5 فولت دون أي اتصال بالتغذية الرئيسية أو بالآلة. تُسجَّل خصائص كل نافذة زمنية لكل محور (القيمة الفعالة والقمة والقيمة من القمة إلى القمة ومعامل القمة) مع بيانات وصفية كاملة عن أخذ العينات، وتُقارن بخطوط أساس لكل حالة تشغيل. وتظهر التغيّرات كتنبيهات «تتطلب المراجعة» لا كتشخيصات آلية. وتتحقق خدمة استقبال بيانات محلية من الإطارات ذات الإصدارات المحددة، وتصادق برمز وصول، وتزيل التكرار حسب الجهاز والتسلسل في SQLite، مع مسار موثّق للانتقال إلى HTTPS أو MQTT/TLS وقاعدة PostgreSQL ووصول متعدد العملاء في المراحل التجريبية."
+    },
+    "features": {
+      "en": [
+        "Monitor-only by design: no machine control and no mains connection",
+        "Triaxial vibration trend features: RMS, peak, peak-to-peak and crest factor",
+        "Per-operating-state baselines with human-reviewed 'review required' alerts",
+        "Sensor-health and data-quality flags on every sample",
+        "Schema-versioned, idempotent telemetry API with token authentication",
+        "Staged path from bench prototype to engineering PCB and pilot enclosure"
+      ],
+      "ar": [
+        "مراقبة فقط بحكم التصميم: لا تحكم في الآلة ولا اتصال بالتغذية الرئيسية",
+        "خصائص اتجاهات الاهتزاز على ثلاثة محاور: القيمة الفعالة والقمة والقيمة من القمة إلى القمة ومعامل القمة",
+        "خطوط أساس لكل حالة تشغيل مع تنبيهات «تتطلب المراجعة» يراجعها مختصون",
+        "مؤشرات لسلامة الحساسات وجودة البيانات في كل عينة",
+        "واجهة برمجية لاستقبال البيانات بإصدارات محددة ومنع التكرار ومصادقة برمز وصول",
+        "مسار مرحلي من النموذج المعملي إلى لوحة إلكترونية هندسية وغلاف للتجربة الميدانية"
+      ]
+    },
+    "tech": [
+      "ESP32-S3",
+      "ADXL357",
+      "TMP117",
+      "SPI / I2C",
+      "Wi-Fi",
+      "Python",
+      "SQLite",
+      "REST API"
+    ],
+    "deliverables": {
+      "en": [
+        "Engineering specification and architecture decision record",
+        "Sensor and controller trade-off study with a safe bench-setup protocol",
+        "Signal-processing and anomaly-detection plan",
+        "Firmware module specification and implementation plan",
+        "Pinout, interface definitions and six wiring/interface diagrams",
+        "Bill of materials",
+        "Local telemetry API prototype with unit tests",
+        "Verification, pilot and customer-discovery plans"
+      ],
+      "ar": [
+        "مواصفات هندسية وسجل لقرارات المعمارية",
+        "دراسة مقارنة للحساسات والمتحكم مع بروتوكول آمن لإعداد النموذج المعملي",
+        "خطة لمعالجة الإشارات واكتشاف الشذوذ",
+        "مواصفات وحدات البرمجيات المدمجة وخطة تنفيذها",
+        "توزيع الأطراف وتعريف الواجهات وستة مخططات للتوصيلات والواجهات",
+        "قائمة المكونات",
+        "نموذج أولي محلي لواجهة استقبال البيانات مع اختبارات وحدة",
+        "خطط التحقق والتجربة الميدانية واستكشاف احتياجات العملاء"
+      ]
+    },
+    "metrics": [
+      {
+        "value": "15",
+        "label": {
+          "en": "verification and pilot test gates defined (T-01 to T-15)",
+          "ar": "بوابة اختبار محددة للتحقق والتجربة الميدانية (T-01 إلى T-15)"
+        }
+      },
+      {
+        "value": "6",
+        "label": {
+          "en": "wiring and interface diagrams",
+          "ar": "مخططات للتوصيلات والواجهات"
+        }
+      },
+      {
+        "value": "3",
+        "label": {
+          "en": "authenticated REST endpoints in the telemetry prototype",
+          "ar": "نقاط وصول REST مؤمّنة في النموذج الأولي لاستقبال البيانات"
+        }
+      }
+    ],
+    "images": [
+      "/images/projects/guardian-1"
+    ],
+    "imageNote": {
+      "en": "Concept visualization",
+      "ar": "تصور مبدئي للمنتج"
+    },
+    "featured": false
+  },
+  {
+    "id": "mrx6-welding-robot",
+    "title": {
+      "en": "MRX-6 Six-Axis Welding Robot",
+      "ar": "روبوت اللحام سداسي المحاور MRX-6"
+    },
+    "category": "robotics-automation",
+    "industry": {
+      "en": "Industrial manufacturing / Metal fabrication",
+      "ar": "التصنيع الصناعي / تشكيل المعادن واللحام"
+    },
+    "client": {
+      "en": "Egyptian manufacturing partner with an in-house fabrication workshop",
+      "ar": "شريك تصنيع مصري يمتلك ورشة تشغيل خاصة"
+    },
+    "status": "proposal",
+    "year": "2026",
+    "summary": {
+      "en": "A six-axis welding robot designed to be built locally for Egyptian factories, with 1.4 m reach, 6 kg wrist payload and an in-house EtherCAT controller with an Arabic/English teach tablet. MORVEX produced the engineering concept, controller architecture and a full sourcing and cost-down study aimed at bringing robotic welding within reach of local manufacturers.",
+      "ar": "روبوت لحام بستة محاور مصمَّم ليُصنَّع محليًا للمصانع المصرية، بمدى 1.4 متر وحمولة 6 كجم عند الرسغ، مع وحدة تحكم EtherCAT مطوّرة داخليًا ولوحة تعليم بواجهة عربية وإنجليزية. وأعدّت MORVEX المفهوم الهندسي ومعمارية التحكم ودراسة كاملة للتوريد وخفض التكلفة لتقريب اللحام الروبوتي من المصنّعين المحليين."
+    },
+    "challenge": {
+      "en": "Imported welding robots are costly to land and support in Egypt, and no local seller publishes prices. The partner wanted a robot it could fabricate and service locally without compromising on precision reducers, synchronised six-axis motion or industrial-grade safety.",
+      "ar": "تكلفة استيراد روبوتات اللحام وصيانتها في مصر مرتفعة، ولا يعلن أي بائع محلي عن أسعاره. وأراد الشريك روبوتًا يستطيع تصنيعه وصيانته محليًا دون التنازل عن مخفّضات السرعة الدقيقة أو تزامن الحركة على المحاور الستة أو معايير السلامة الصناعية."
+    },
+    "solution": {
+      "en": "MORVEX sized every joint from torque and inertia calculations: RV-40E / RV-40E / RV-20E cycloidal reducers on the main axes with a spring balancer on J2, harmonic drives on the wrist, and 100 W to 1.5 kW AC servos with 23-bit absolute multi-turn encoders. The controller is specified around a 1 ms EtherCAT cycle (CiA 402, CSP, distributed clocks) on PREEMPT_RT Linux, with MORVEX's own software for kinematics, path blending, weaving and MOVJ/MOVL/MOVC/ARCON program commands. Safety is a separate hardware chain: E-stop, three-position enable, door and torch-collision inputs feed a dual-channel safety relay and STO on every drive, targeting PL d / Cat 3. A 'fabricate the structure locally, buy the precision parts' strategy, RFQs to reducer and servo makers, and supplier due diligence turn it into a design that can be built and quoted.",
+      "ar": "حدّدت MORVEX مقاس كل مفصل بحسابات العزم والقصور الذاتي: مخفّضات دورانية RV-40E وRV-40E وRV-20E على المحاور الرئيسية مع موازن زنبركي على المحور الثاني، ومخفّضات هارمونيك على الرسغ، ومحركات سيرفو AC من 100 وات إلى 1.5 كيلووات بمشفّرات مطلقة متعددة اللفات بدقة 23 بت. وصُمّمت وحدة التحكم حول دورة EtherCAT كل 1 مللي ثانية (CiA 402 بوضع CSP مع ساعات موزّعة) على لينكس PREEMPT_RT، مع برمجيات MORVEX الخاصة لحسابات الحركة وتنعيم المسارات والتذبذب (weaving) وأوامر البرامج MOVJ وMOVL وMOVC وARCON. أما السلامة فسلسلة عتاد مستقلة: زر الطوارئ ومفتاح التمكين ثلاثي الأوضاع وحساسات الباب وتصادم الشعلة تتصل بمُرحّل أمان ثنائي القناة وبخاصية STO في كل محرك، بهدف بلوغ مستوى PL d / Cat 3. ومع استراتيجية تصنيع الهيكل محليًا وشراء المكونات الدقيقة، وطلبات عروض الأسعار من مصنّعي المخفّضات والمحركات، وتقييم الموردين، يصبح التصميم قابلًا للتنفيذ والتسعير."
+    },
+    "features": {
+      "en": [
+        "Six-axis articulated arm: 1.4 m reach, 6 kg wrist payload",
+        "In-house EtherCAT motion controller with a 1 ms real-time cycle",
+        "Teach-and-play programming with linear, circular and weaving moves",
+        "Arabic/English 10-inch IP65 teach tablet",
+        "Hardware safety chain: STO, dual-channel relay, three-position enable (PL d / Cat 3 target)",
+        "Direct welder integration: arc on/off, wire-stick and torch-collision signals"
+      ],
+      "ar": [
+        "ذراع مفصلية بستة محاور: مدى 1.4 متر وحمولة 6 كجم عند الرسغ",
+        "وحدة تحكم حركة EtherCAT مطوّرة داخليًا بدورة زمن حقيقي كل 1 مللي ثانية",
+        "برمجة بالتعليم والتشغيل مع حركات خطية ودائرية وتذبذبية",
+        "لوحة تعليم 10 بوصات بمعيار IP65 وواجهة عربية وإنجليزية",
+        "سلسلة أمان بالعتاد: STO ومُرحّل أمان ثنائي القناة ومفتاح تمكين ثلاثي الأوضاع (المستهدف PL d / Cat 3)",
+        "تكامل مباشر مع ماكينة اللحام: بدء القوس وإيقافه واكتشاف التصاق السلك وتصادم الشعلة"
+      ]
+    },
+    "tech": [
+      "EtherCAT",
+      "PREEMPT_RT Linux",
+      "RV cycloidal reducers",
+      "Harmonic drives",
+      "AC servos",
+      "Kinematics",
+      "STO safety",
+      "ISO 10218"
+    ],
+    "deliverables": {
+      "en": [
+        "Technical concept and joint torque/inertia sizing",
+        "Controller architecture specification (EtherCAT / RT-Linux)",
+        "Motor, reducer and sensor list with joint ranges and speeds",
+        "Supplier RFQs (RV reducers, servo sets)",
+        "Design-to-cost, brands and sourcing studies (local vs. China vs. import)",
+        "18-week prototype plan with test and acceptance gates"
+      ],
+      "ar": [
+        "المفهوم الفني وحسابات عزم المفاصل وقصورها الذاتي",
+        "مواصفات معمارية وحدة التحكم (EtherCAT ولينكس الزمن الحقيقي)",
+        "قائمة المحركات والمخفّضات والحساسات مع مدى وسرعة كل محور",
+        "طلبات عروض أسعار للموردين (مخفّضات RV وأطقم السيرفو)",
+        "دراسات خفض التكلفة والماركات والتوريد (محلي مقابل الصين مقابل الاستيراد)",
+        "خطة نموذج أولي على 18 أسبوعًا مع مراحل الاختبار والقبول"
+      ]
+    },
+    "metrics": [
+      {
+        "value": "6",
+        "label": {
+          "en": "axes",
+          "ar": "محاور"
+        }
+      },
+      {
+        "value": "1.4 m",
+        "label": {
+          "en": "working reach",
+          "ar": "مدى العمل"
+        }
+      },
+      {
+        "value": "6 kg",
+        "label": {
+          "en": "wrist payload",
+          "ar": "الحمولة عند الرسغ"
+        }
+      },
+      {
+        "value": "±0.1 mm",
+        "label": {
+          "en": "repeatability target",
+          "ar": "التكرارية المستهدفة"
+        }
+      },
+      {
+        "value": "1 ms",
+        "label": {
+          "en": "EtherCAT control cycle (1 kHz)",
+          "ar": "دورة التحكم عبر EtherCAT (1 كيلوهرتز)"
+        }
+      },
+      {
+        "value": "23-bit",
+        "label": {
+          "en": "absolute encoder per axis",
+          "ar": "مشفّر مطلق لكل محور"
+        }
+      },
+      {
+        "value": "360°/s",
+        "label": {
+          "en": "max wrist joint speed (J4/J6)",
+          "ar": "أقصى سرعة لمفاصل الرسغ (J4/J6)"
+        }
+      },
+      {
+        "value": "18 weeks",
+        "label": {
+          "en": "planned prototype schedule",
+          "ar": "الجدول المخطط للنموذج الأولي"
+        }
+      }
+    ],
+    "images": [],
+    "featured": true
+  },
+  {
+    "id": "i-vision",
+    "title": {
+      "en": "I-VISION — AI Smart Glasses for the Visually Impaired",
+      "ar": "I-VISION — نظارات ذكية بالذكاء الاصطناعي لضعاف البصر"
+    },
+    "category": "medical-rehab",
+    "industry": {
+      "en": "Assistive technology / Wearables",
+      "ar": "التقنيات المساعدة / الأجهزة القابلة للارتداء"
+    },
+    "client": {
+      "en": "International client (Europe)",
+      "ar": "عميل دولي (أوروبا)"
+    },
+    "region": {
+      "en": "Europe",
+      "ar": "أوروبا"
+    },
+    "status": "in-development",
+    "year": "2026",
+    "summary": {
+      "en": "An assistive wearable for blind and visually impaired users. MORVEX is the engineering partner for the electronics, firmware, edge AI and mechanical integration.",
+      "ar": "جهاز قابل للارتداء لمساعدة المكفوفين وضعاف البصر. MORVEX هي الشريك الهندسي المسؤول عن الإلكترونيات والبرمجيات المدمجة والذكاء الاصطناعي على الجهاز والتكامل الميكانيكي."
+    },
+    "challenge": {
+      "en": "",
+      "ar": ""
+    },
+    "solution": {
+      "en": "",
+      "ar": ""
+    },
+    "features": {
+      "en": [],
+      "ar": []
+    },
+    "tech": [],
+    "deliverables": {
+      "en": [],
+      "ar": []
+    },
+    "metrics": [],
+    "images": [],
+    "limited": true,
+    "featured": false
+  }
+]
