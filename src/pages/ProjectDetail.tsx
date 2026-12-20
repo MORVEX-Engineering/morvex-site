@@ -2,7 +2,8 @@ import { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { ArrowUpRight, CheckCircle2, ExternalLink, Lock, X } from 'lucide-react';
 import { useLang } from '../i18n';
-import { categories, getProject, groupOf, groups, relatedProjects } from '../data/projects';
+import { useFx } from '../i18n/fx';
+import { categories, getProject, groupOf, groups, projects, relatedProjects } from '../data/projects';
 import { CtaBand, ProjectCard, ProjectPlaceholder, StatusBadge } from '../components/Blocks';
 import { Reveal } from '../components/Reveal';
 import { Img } from '../components/Img';
@@ -11,6 +12,7 @@ import NotFound from './NotFound';
 export default function ProjectDetail() {
   const { slug } = useParams();
   const { t, tr, trl, p } = useLang();
+  const fx = useFx();
   const project = getProject(slug);
   const [open, setOpen] = useState<string | null>(null);
 
@@ -30,6 +32,7 @@ export default function ProjectDetail() {
     { k: pr.region ? t.common.region : t.common.year, v: pr.region ? tr(pr.region) : pr.year ?? '' },
   ].filter((f) => f.v);
   const g = groupOf(pr.category);
+  const next = projects[(projects.findIndex((x) => x.id === pr.id) + 1) % projects.length];
 
   return (
     <>
@@ -188,6 +191,21 @@ export default function ProjectDetail() {
           </div>
         </section>
       )}
+
+      <section className="section section--tight next-wrap">
+        <div className="container next-row">
+          <Link to={p('/projects')} className="btn btn--ghost">
+            <ArrowUpRight className="back-arrow" /> {fx.chrome.allProjects}
+          </Link>
+          <Link to={p(`/projects/${next.id}`)} className="card card--hover next-proj">
+            <span>
+              <small>{fx.chrome.nextProject}</small>
+              <b>{tr(next.title)}</b>
+            </span>
+            <ArrowUpRight className="flip" />
+          </Link>
+        </div>
+      </section>
 
       <section className="section section--tight">
         <div className="container">

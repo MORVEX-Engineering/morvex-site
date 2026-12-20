@@ -6,6 +6,7 @@ import { buildMeta } from '../seo';
 import { Navbar } from './Navbar';
 import { Footer } from './Footer';
 import { WhatsAppIcon } from './Icons';
+import { ScrollChrome } from './fx/Fx';
 
 function Chrome() {
   const { lang, dir, t } = useLang();
@@ -55,6 +56,7 @@ function Chrome() {
         <Outlet />
       </main>
       <Footer />
+      <ScrollChrome />
       {wa && (
         <a href={wa} className="wa-fab" target="_blank" rel="noopener" aria-label={t.common.whatsapp}>
           <WhatsAppIcon />

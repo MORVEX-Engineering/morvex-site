@@ -1,19 +1,41 @@
 import { useEffect, useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
-import { ArrowUpRight, ChevronDown, Code, Cpu, Languages, Menu, X } from 'lucide-react';
+import { ArrowUpRight, ChevronDown, Code, Cpu, Menu, Search, X } from 'lucide-react';
 import { switchLangPath, useLang } from '../i18n';
+import { useFx } from '../i18n/fx';
 import { whatsappUrl } from '../config/site';
 import { services } from '../data/services';
 import { groups, projectsIn } from '../data/projects';
 import type { Group } from '../data/types';
 import { ServiceIcon } from './ServiceIcon';
 import { WhatsAppIcon } from './Icons';
+import { CommandPalette } from './CommandPalette';
+import { ThemeToggle } from './ThemeToggle';
 
 export function Navbar() {
-  const { t, p, tr, other } = useLang();
+  const { t, p, tr, lang } = useLang();
+  const f = useFx();
   const { pathname } = useLocation();
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
+  const [search, setSearch] = useState(false);
+  const [mac, setMac] = useState(false);
+
+  useEffect(() => {
+    setMac(/Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent));
+    const onKey = (e: KeyboardEvent) => {
+      const typing = /INPUT|TEXTAREA|SELECT/.test((e.target as HTMLElement)?.tagName ?? '') || (e.target as HTMLElement)?.isContentEditable;
+      if ((e.key === 'k' || e.key === 'K') && (e.ctrlKey || e.metaKey)) {
+        e.preventDefault();
+        setSearch((v) => !v);
+      } else if (e.key === '/' && !typing) {
+        e.preventDefault();
+        setSearch(true);
+      }
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, []);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 12);
@@ -33,6 +55,7 @@ export function Navbar() {
   const links = [
     { to: p('/services'), label: t.nav.services },
     { to: p('/projects'), label: t.nav.projects },
+    { to: `${p('/')}#lab`, label: f.sec.lab },
     { to: p('/team'), label: t.nav.team },
     { to: p('/about'), label: t.nav.about },
     { to: p('/contact'), label: t.nav.contact },
@@ -49,8 +72,11 @@ export function Navbar() {
       <div className="container nav__inner">
         <Link to={p('/')} className="brand" aria-label="MORVEX — home">
           <img src="/images/brand/morvex-mark-sm.webp" alt="" width={52} height={29} />
-          <span className="brand__name">
-            MOR<b>VEX</b>
+          <span className="brand__text">
+            <span className="brand__name">
+              MOR<b>VEX</b>
+            </span>
+            <small className="brand__sub">{f.chrome.sub}</small>
           </span>
         </Link>
         <nav className="nav__links" aria-label="Main">
@@ -95,6 +121,10 @@ export function Navbar() {
                   ))}
                 </div>
               </div>
+            ) : l.to === p('/contact') ? null : l.to.includes('#') ? (
+              <Link key={l.to} to={l.to}>
+                {l.label}
+              </Link>
             ) : (
               <NavLink key={l.to} to={l.to} className={({ isActive }) => (isActive ? 'active' : undefined)}>
                 {l.label}
@@ -103,12 +133,21 @@ export function Navbar() {
           )}
         </nav>
         <div className="nav__actions">
-          <Link to={switchLangPath(pathname, other)} className="lang-btn" aria-label={t.nav.switchLabel} hrefLang={other} lang={other}>
-            <Languages />
-            {t.nav.switchTo}
-          </Link>
-          <Link to={p('/contact')} className="btn btn--primary btn--sm">
-            {t.nav.start}
+          <button type="button" className="search-btn" onClick={() => setSearch(true)} aria-label={f.search.label}>
+            <Search />
+            <kbd>{mac ? '⌘ K' : 'Ctrl K'}</kbd>
+          </button>
+          <div className="lang-seg" role="group" aria-label={t.nav.switchLabel}>
+            <Link to={switchLangPath(pathname, 'en')} hrefLang="en" lang="en" aria-current={lang === 'en' ? 'true' : undefined}>
+              EN
+            </Link>
+            <Link to={switchLangPath(pathname, 'ar')} hrefLang="ar" lang="ar" aria-current={lang === 'ar' ? 'true' : undefined}>
+              ع
+            </Link>
+          </div>
+          <ThemeToggle />
+          <Link to={p('/contact')} className="btn btn--primary btn--sm nav__cta">
+            {f.chrome.talk}
             <ArrowUpRight className="flip" />
           </Link>
           <button className="menu-btn" aria-label={open ? t.nav.close : t.nav.menu} aria-expanded={open} onClick={() => setOpen((v) => !v)}>
@@ -117,13 +156,14 @@ export function Navbar() {
         </div>
       </div>
     </header>
+      <CommandPalette open={search} onClose={() => setSearch(false)} />
       <div className={`nav__mobile${open ? ' is-open' : ''}`} aria-hidden={!open}>
         <NavLink to={p('/')} end className={({ isActive }) => `m-link${isActive ? ' active' : ''}`} tabIndex={open ? 0 : -1}>
           {t.nav.home}
         </NavLink>
         {links.map((l) => (
           <div key={l.to}>
-            <NavLink to={l.to} className={({ isActive }) => `m-link${isActive ? ' active' : ''}`} tabIndex={open ? 0 : -1}>
+            <NavLink to={l.to} className={({ isActive }) => `m-link${isActive && !l.to.includes('#') ? ' active' : ''}`} tabIndex={open ? 0 : -1}>
               {l.label}
             </NavLink>
             {l.to === p('/projects') && (
