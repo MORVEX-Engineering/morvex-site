@@ -1090,8 +1090,15 @@
         }
       }
     ],
-    "images": [],
-    "featured": true
+    "images": [
+      "/images/projects/mrx6-1",
+      "/images/projects/mrx6-2"
+    ],
+    "featured": true,
+    "imageNote": {
+      "en": "Concept visualisation created by MORVEX from the preliminary MRX-6 specification (arm lengths, joint layout and welding torch). It is not the final mechanical design.",
+      "ar": "تصوّر مفاهيمي أعدّته MORVEX من المواصفات المبدئية لروبوت MRX-6 (أطوال الذراع وترتيب المفاصل وشعلة اللحام)، وليس التصميم الميكانيكي النهائي."
+    }
   },
   {
     "id": "tennis-ball-launcher",
@@ -1201,7 +1208,13 @@
         }
       }
     ],
-    "images": []
+    "images": [
+      "/images/projects/tennis-1"
+    ],
+    "imageNote": {
+      "en": "Generic concept illustration. In line with the client's confidentiality terms, it does not show the actual mechanism or design.",
+      "ar": "رسم توضيحي عام للفكرة. والتزامًا بشروط السرية مع العميل، لا يُظهر الآلية أو التصميم الفعلي."
+    }
   },
   {
     "id": "agri-spraying-robot",
@@ -1310,7 +1323,14 @@
         }
       }
     ],
-    "images": []
+    "images": [
+      "/images/projects/agri-1",
+      "/images/projects/agri-2"
+    ],
+    "imageNote": {
+      "en": "Concept visualisation of the design study (50 L tank, eight-nozzle boom, four-wheel electric drive). The robot has not been built, and the final design may differ.",
+      "ar": "تصوّر مفاهيمي لدراسة التصميم (خزان 50 لترًا وعارضة بثماني فوهات ودفع كهربائي بأربع عجلات). لم يُصنَّع الروبوت بعد، وقد يختلف التصميم النهائي."
+    }
   },
   {
     "id": "i-vision",
