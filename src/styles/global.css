@@ -741,8 +741,8 @@ main { min-height: 60vh; }
 .field select option { background: #0a1322; }
 .field input:focus, .field select:focus, .field textarea:focus { border-color: rgba(56, 212, 255, 0.65); box-shadow: 0 0 0 4px rgba(56, 212, 255, 0.1); }
 .choice-row { display: flex; flex-wrap: wrap; gap: 8px; }
-.choice-row label { cursor: pointer; }
-.choice-row input { position: absolute; opacity: 0; pointer-events: none; }
+.choice-row label { cursor: pointer; position: relative; }
+.choice-row input { position: absolute; inset: 0; width: 1px; height: 1px; padding: 0; margin: 0; opacity: 0; pointer-events: none; }
 .choice-row span { display: inline-block; padding: 9px 14px; border-radius: 999px; border: 1px solid var(--line-strong); font-size: 14px; font-weight: 600; color: var(--text-2); transition: all .2s; }
 .choice-row input:checked + span { background: rgba(56, 212, 255, 0.14); border-color: rgba(56, 212, 255, 0.6); color: #fff; }
 .choice-row input:focus-visible + span { outline: 2px solid var(--cyan); outline-offset: 2px; }
