@@ -1,12 +1,12 @@
 # MORVEX Engineering — official website
 
-**MORVEX — Engineering the Future.** Live: https://morvex.morvexengineering.workers.dev
+**MORVEX — Engineering the Future.** Live: https://morvex-engineering.pages.dev
 
 The official bilingual (English / Arabic, RTL) website of MORVEX Engineering. Every page is
 prerendered to static HTML for SEO and fast loading, then hydrated by React.
 
 Stack: React 19, TypeScript, Vite 7, React Router 7, lucide-react. Hosted on Cloudflare
-Workers (static assets), worker `morvex`.
+Pages, project `morvex-engineering`.
 
 ## Pages
 
@@ -32,8 +32,8 @@ Each page exists in English (`/en/...`) and Arabic (`/ar/...`):
 npm install
 npm run dev        # local dev server, http://localhost:5173/en
 npm run build      # type-check, build, prerender 38 pages + 404, then write sitemap.xml and robots.txt into dist/
-node scripts/serve.mjs   # preview dist/ on http://localhost:4173, the way Cloudflare serves it
-npm run deploy     # build + npx wrangler deploy (run `npx wrangler login` once first)
+npm run preview    # preview dist/ on http://localhost:4173, the way Cloudflare serves it
+npm run deploy     # build + deploy dist/ to Cloudflare Pages (run `npx wrangler login` once first)
 ```
 
 ## Where to edit things
@@ -66,12 +66,17 @@ that accepts a JSON POST, paste its URL into `formEndpoint`, and rebuild.
 
 ## Deploying to Cloudflare
 
-`wrangler.jsonc` deploys `dist/` to the worker `morvex` on the morvexengineering
-Cloudflare account, which serves https://morvex.morvexengineering.workers.dev.
-The old site (https://morvix.dev-morvix.workers.dev) is on a different account and
-is not touched by this deploy. Clean URLs (`/en/projects`) and the `404.html`
-page are handled by the static-assets settings. `public/_redirects` sends the old
-`/en/feedback` page to `/en/contact`.
+`npm run deploy` builds the site and uploads `dist/` to the Cloudflare Pages project
+`morvex-engineering` on the morvexengineering account, which serves
+https://morvex-engineering.pages.dev (HTTPS is automatic). `wrangler.jsonc` holds the Pages
+settings. Clean URLs (`/en/projects`), the `404.html` page, `public/_headers` and
+`public/_redirects` (old `/en/feedback` → `/en/contact`) are handled by Pages.
 
-If you use a custom domain, change `url` in `src/config/site.ts` so canonical links,
-the sitemap and social previews point to it.
+The site's earlier addresses, https://morvex.morvexengineering.workers.dev and
+https://morvex-engineering.morvexengineering.workers.dev, now run the small worker in
+`legacy-redirect/`, which sends every request to the same path on pages.dev with a 301.
+Redeploy it with `npm run deploy:redirect` only if the target address changes.
+
+If you move to a custom domain later, change `url` in `src/config/site.ts` (canonical links,
+sitemap and social previews use it), add the domain to the Pages project, and update
+`TARGET` in `legacy-redirect/index.js`.

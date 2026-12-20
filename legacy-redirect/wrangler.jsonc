@@ -1,0 +1,8 @@
+{
+  // Redirect-only worker for the old addresses (npm run deploy:redirect):
+  //   https://morvex.morvexengineering.workers.dev              (worker "morvex")
+  //   https://morvex-engineering.morvexengineering.workers.dev  (worker "morvex-engineering")
+  "name": "morvex",
+  "main": "index.js",
+  "compatibility_date": "2026-12-01"
+}

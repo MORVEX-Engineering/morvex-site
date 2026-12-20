@@ -22,7 +22,7 @@ export const site: SiteConfig = {
   name: 'MORVEX',
   tagline: { en: 'Engineering the Future', ar: 'نهندس المستقبل' },
   /** Public URL of the site, no trailing slash (used for canonical links, sitemap and social previews). */
-  url: 'https://morvex.morvexengineering.workers.dev',
+  url: 'https://morvex-engineering.pages.dev',
   email: 'morvexengineering@gmail.com',
   /**
    * WhatsApp number in international format, digits only, e.g. '2010XXXXXXXX'.

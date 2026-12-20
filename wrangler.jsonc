@@ -1,11 +1,7 @@
 {
-  // Cloudflare Workers (static assets), account morvexengineering:
-  // https://morvex.morvexengineering.workers.dev
-  "name": "morvex",
-  "compatibility_date": "2026-12-01",
-  "assets": {
-    "directory": "./dist",
-    "not_found_handling": "404-page",
-    "html_handling": "auto-trailing-slash"
-  }
+  // Cloudflare Pages project on the morvexengineering account:
+  // https://morvex-engineering.pages.dev  (deploy: npm run deploy)
+  "name": "morvex-engineering",
+  "pages_build_output_dir": "./dist",
+  "compatibility_date": "2026-12-01"
 }

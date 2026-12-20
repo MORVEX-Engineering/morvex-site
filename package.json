@@ -6,8 +6,9 @@
   "scripts": {
     "dev": "vite",
     "build": "tsc -b && vite build && vite build --ssr src/entry-server.tsx --outDir dist-ssr && node scripts/prerender.mjs",
-    "preview": "npx wrangler dev",
-    "deploy": "npm run build && npx wrangler deploy"
+    "preview": "node scripts/serve.mjs",
+    "deploy": "npm run build && npx wrangler pages deploy --branch main",
+    "deploy:redirect": "cd legacy-redirect && npx wrangler deploy && npx wrangler deploy --name morvex-engineering"
   },
   "dependencies": {
     "lucide-react": "^0.544.0",
