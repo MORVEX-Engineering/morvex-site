@@ -64,16 +64,20 @@
       "Computer vision",
       "AI",
       "IoT",
-      "Automation"
+      "Automation",
+      "Instrumentation",
+      "Control systems"
     ],
     "highlights": {
       "en": [
         "Directs MORVEX together with the founder",
-        "Mechatronics engineer working across AI, robotics, embedded systems and IoT"
+        "Mechatronics engineer working across AI, robotics, embedded systems and IoT",
+        "Designed a four-channel LM324 data-acquisition front end and an Arduino light logger"
       ],
       "ar": [
         "تدير MORVEX مع المؤسس",
-        "مهندسة ميكاترونكس تعمل في الذكاء الاصطناعي والروبوتات والأنظمة المدمجة وإنترنت الأشياء"
+        "مهندسة ميكاترونكس تعمل في الذكاء الاصطناعي والروبوتات والأنظمة المدمجة وإنترنت الأشياء",
+        "صممت نظام جمع بيانات رباعي القنوات بـ LM324 ومسجّل إضاءة على Arduino"
       ]
     },
     "education": {

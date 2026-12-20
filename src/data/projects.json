@@ -1481,8 +1481,8 @@
       "ar": "المنازل الذكية وأتمتة المباني"
     },
     "client": {
-      "en": "Automatic Control course project (MEC313) by founder Mohamed Saeed",
-      "ar": "مشروع مقرر التحكم الآلي (MEC313) للمؤسس محمد سعيد"
+      "en": "Automatic Control course project (MEC313) by founder Mohamed Saeed and director Rana Alaa",
+      "ar": "مشروع مقرر التحكم الآلي (MEC313) للمؤسس محمد سعيد والمديرة رنا علاء"
     },
     "status": "in-development",
     "year": "2026",
@@ -1495,30 +1495,35 @@
       "ar": "الستائر التي تعمل بالمؤقت تفقد دقتها، لأن الحمل والجهد والاحتكاك يتغيرون، فنفس زمن التشغيل لا يعطي نفس الموضع. ويجب أيضًا أن تقف الستارة دون أن تتجاوز نهايات حركتها."
     },
     "solution": {
-      "en": "A geared DC motor with a quadrature encoder turns the roller through an H-bridge driven by an Arduino UNO. On power-up the blind homes on a limit switch, then counts encoder pulses to reach each position. The motor was modelled as a transfer function, stability was checked with Routh-Hurwitz and the root locus, and the PID was tuned in MATLAB/Simulink. The frame is stainless steel, and a custom H-bridge driver PCB was designed in KiCad.",
-      "ar": "يدير الأسطوانة موتور DC بتروس مزود بـ Encoder رباعي (Quadrature) عبر دائرة H-bridge يتحكم فيها Arduino UNO. عند التشغيل تعود الستارة إلى نقطة الصفر عند مفتاح نهاية (Limit switch)، ثم تعدّ نبضات الـ Encoder للوصول إلى كل موضع. تم تمثيل الموتور بدالة تحويل، والتحقق من الاستقرار بمعيار Routh-Hurwitz والـ Root locus، وضبط الـ PID على MATLAB/Simulink. الهيكل من الستانلس ستيل، وصُممت لوحة PCB مخصصة لدائرة الـ H-bridge على KiCad."
+      "en": "A geared DC motor with a quadrature encoder turns the roller through a custom RZ7899 H-bridge driver board controlled by an Arduino UNO. An ACS712 Hall sensor measures the motor current so the firmware can cut the drive on over-current. On power-up the blind homes on a limit switch, then counts encoder pulses to reach each position. The motor was modelled as a transfer function, stability was checked with Routh-Hurwitz and the root locus, and the PID was tuned in MATLAB/Simulink. The frame is stainless steel, and the driver PCB was designed in KiCad.",
+      "ar": "يدير الأسطوانة موتور DC بتروس مزود بـ Encoder رباعي (Quadrature) عبر لوحة Driver مخصصة بدائرة H-bridge من نوع RZ7899 يتحكم فيها Arduino UNO. ويقيس حساس Hall من نوع ACS712 تيار الموتور ليفصل البرنامج التشغيل عند زيادة التيار. عند التشغيل تعود الستارة إلى نقطة الصفر عند مفتاح نهاية (Limit switch)، ثم تعدّ نبضات الـ Encoder للوصول إلى كل موضع. تم تمثيل الموتور بدالة تحويل، والتحقق من الاستقرار بمعيار Routh-Hurwitz والـ Root locus، وضبط الـ PID على MATLAB/Simulink. الهيكل من الستانلس ستيل، وصُممت لوحة الـ Driver على KiCad."
     },
     "features": {
       "en": [
-        "Three preset positions: 0, 50 and 100 %",
+        "Three preset positions (0, 50 and 100 %) from push buttons, or an automatic mode from a light sensor (LDR)",
         "Encoder feedback with limit-switch homing",
         "PID position control tuned in Simulink (Ziegler–Nichols and autotuning)",
         "Stability analysis with Routh-Hurwitz and the root locus",
-        "Cascade speed and position control studied"
+        "Cascade speed and position control studied",
+        "Firmware over-current cut-off using an ACS712 Hall current sensor",
+        "Motor-driver firmware checked in an AVR simulator: 20 tests, plus 9 deliberate-fault checks that must fail"
       ],
       "ar": [
-        "ثلاثة مواضع محددة: 0 و50 و100%",
+        "ثلاثة مواضع محددة (0 و50 و100%) من الأزرار، أو وضع تلقائي من حساس إضاءة (LDR)",
         "تغذية راجعة من الـ Encoder مع العودة لنقطة الصفر عند مفتاح النهاية",
         "تحكم PID في الموضع مضبوط على Simulink (Ziegler–Nichols والضبط التلقائي)",
         "تحليل الاستقرار بمعيار Routh-Hurwitz والـ Root locus",
-        "دراسة التحكم المتتالي (Cascade) في السرعة والموضع"
+        "دراسة التحكم المتتالي (Cascade) في السرعة والموضع",
+        "فصل الموتور عند زيادة التيار من البرنامج باستخدام حساس التيار ACS712",
+        "اختبار برنامج تشغيل الموتور على محاكي AVR: 20 اختبارًا، و9 اختبارات بأخطاء متعمدة يجب أن تفشل"
       ]
     },
     "tech": [
       "Arduino UNO",
       "GA25-370 geared DC motor",
       "Quadrature encoder",
-      "H-bridge driver",
+      "RZ7899 H-bridge (custom PCB)",
+      "ACS712 current sensor",
       "PID",
       "MATLAB / Simulink",
       "KiCad"
@@ -1551,15 +1556,135 @@
           "en": "Control-loop period",
           "ar": "زمن دورة التحكم"
         }
+      },
+      {
+        "value": "20 / 20",
+        "label": {
+          "en": "Firmware simulator tests passed",
+          "ar": "اختبار محاكاة ناجح للبرنامج"
+        }
       }
     ],
     "images": [
       "/images/projects/curtain-1",
-      "/images/projects/curtain-2"
+      "/images/projects/curtain-2",
+      "/images/projects/curtain-3"
     ],
     "imageNote": {
-      "en": "Driver PCB render and control block diagram. Calibration and hardware testing are the next step.",
-      "ar": "تصميم لوحة الـ Driver ومخطط التحكم. الخطوة التالية هي المعايرة والاختبار على الهاردوير."
+      "en": "Driver PCB render, control block diagram and the complete circuit schematic. Calibration and hardware testing are the next step.",
+      "ar": "تصميم لوحة الـ Driver ومخطط التحكم والمخطط الكهربائي الكامل. الخطوة التالية هي المعايرة والاختبار على الهاردوير."
+    }
+  },
+  {
+    "id": "daq-ldr-sensor-logger",
+    "title": {
+      "en": "Four-Channel Data Acquisition System & LDR Light Logger",
+      "ar": "نظام جمع بيانات رباعي القنوات ومسجّل إضاءة LDR"
+    },
+    "category": "embedded-iot",
+    "industry": {
+      "en": "Instrumentation & measurement",
+      "ar": "القياس والأجهزة"
+    },
+    "client": {
+      "en": "Sensors & Instrumentation course project by director Rana Alaa",
+      "ar": "مشروع مقرر الحساسات والقياسات للمديرة رنا علاء"
+    },
+    "status": "completed",
+    "year": "2026",
+    "summary": {
+      "en": "A PC-based data acquisition system that conditions four analogue signals for the Arduino ADC, plus an Arduino Nano logger that records a light sensor's state on the PC. The four-channel front end was designed and verified in Proteus; the light logger was built on a breadboard and recorded 100 samples.",
+      "ar": "نظام جمع بيانات (DAQ) متصل بالكمبيوتر يهيّئ أربع إشارات تناظرية لمحوّل ADC في Arduino، ومعه مسجّل بيانات على Arduino Nano يسجّل حالة حساس الإضاءة على الكمبيوتر. صُممت المرحلة الأمامية رباعية القنوات وتم التحقق منها على Proteus، وتم بناء مسجّل الإضاءة على Breadboard وسجّل 100 عينة."
+    },
+    "challenge": {
+      "en": "Sensor signals rarely match the ADC's input range. Here each input spans 1–2 V while the Arduino ADC reads 0–5 V, so every channel needs an exact gain and offset, input protection, and a reading that can be converted back to the original voltage on the PC.",
+      "ar": "نادرًا ما تتوافق إشارات الحساسات مع مدى دخل الـ ADC. هنا كل دخل يتراوح بين 1 و2 فولت بينما يقرأ ADC الخاص بـ Arduino من 0 إلى 5 فولت، لذلك تحتاج كل قناة إلى كسب (Gain) وإزاحة (Offset) دقيقين، وحماية للدخل، وقراءة يمكن تحويلها إلى الجهد الأصلي على الكمبيوتر."
+    },
+    "solution": {
+      "en": "One LM324 quad op-amp provides four identical differential-amplifier channels with Vout = 5·Vin − 5 against a shared 1.000 V reference, mapping 1–2 V onto 0–5 V. Each output passes through a 1 kΩ resistor and BAT54 clamp diodes to Arduino Uno inputs A0–A3. The firmware scans the channels, converts each ADC code back to the input voltage and streams CSV over USB serial. The circuit was simulated in Proteus and checked with an LM324 SPICE model. For the light measurement, a digital LDR module is read by an Arduino Nano that logs its state with debouncing at fixed intervals.",
+      "ar": "يوفر Op-amp واحد من نوع LM324 (أربع وحدات) أربع قنوات متطابقة لمكبر فرقي (Differential amplifier) تحقق المعادلة Vout = 5·Vin − 5 مع جهد مرجعي مشترك 1.000 فولت، فيتحول المدى 1–2 فولت إلى 0–5 فولت. يمر خرج كل قناة عبر مقاومة 1 كيلو أوم وثنائيات حماية BAT54 إلى مداخل Arduino Uno من A0 إلى A3. يمسح البرنامج القنوات ويحوّل كل قراءة ADC إلى جهد الدخل الأصلي ويرسلها بصيغة CSV عبر USB serial. تمت محاكاة الدائرة على Proteus والتحقق منها بنموذج SPICE للـ LM324. ولقياس الإضاءة، يقرأ Arduino Nano موديول LDR رقمي ويسجّل حالته على فترات ثابتة مع معالجة الارتداد (Debounce)."
+    },
+    "features": {
+      "en": [
+        "Four identical LM324 conditioning channels: gain 5 with a 1.000 V reference",
+        "1–2 V inputs mapped onto the full 0–5 V ADC range",
+        "Input protection on every channel (1 kΩ + BAT54 clamp diodes)",
+        "Firmware converts ADC codes back to input volts and streams CSV over USB",
+        "Verified in Proteus: a 1.4 V input read back as 1.4023 V",
+        "Arduino Nano light logger: 100 samples every 5 s with 40 ms debounce"
+      ],
+      "ar": [
+        "أربع قنوات تهيئة متطابقة بـ LM324: كسب 5 مع جهد مرجعي 1.000 فولت",
+        "تحويل مدى الدخل 1–2 فولت إلى مدى الـ ADC الكامل 0–5 فولت",
+        "حماية دخل في كل قناة (1 كيلو أوم + ثنائيات BAT54)",
+        "البرنامج يحوّل قراءات الـ ADC إلى جهد الدخل ويرسلها CSV عبر USB",
+        "تم التحقق على Proteus: دخل 1.4 فولت قُرئ 1.4023 فولت",
+        "مسجّل إضاءة على Arduino Nano: 100 عينة كل 5 ثوانٍ مع Debounce مدته 40 ms"
+      ]
+    },
+    "tech": [
+      "Arduino Uno",
+      "Arduino Nano",
+      "LM324 op-amp",
+      "BAT54",
+      "LDR module",
+      "Proteus",
+      "SPICE"
+    ],
+    "deliverables": {
+      "en": [
+        "Signal-conditioning design and calculations",
+        "Proteus simulations of both circuits",
+        "Arduino firmware for the DAQ and the logger",
+        "Breadboard prototype and 100-sample data set",
+        "Technical report"
+      ],
+      "ar": [
+        "تصميم دائرة التهيئة والحسابات",
+        "محاكاة الدائرتين على Proteus",
+        "برنامج Arduino لنظام الـ DAQ والمسجّل",
+        "نموذج على Breadboard ومجموعة بيانات من 100 عينة",
+        "تقرير فني"
+      ]
+    },
+    "metrics": [
+      {
+        "value": "4",
+        "label": {
+          "en": "Analogue channels",
+          "ar": "قنوات تناظرية"
+        }
+      },
+      {
+        "value": "0.977 mV",
+        "label": {
+          "en": "Input-referred resolution",
+          "ar": "دقة القياس منسوبة للدخل"
+        }
+      },
+      {
+        "value": "< 1.8 mV",
+        "label": {
+          "en": "Output error in SPICE (1.2–2.0 V)",
+          "ar": "خطأ الخرج في محاكاة SPICE (1.2–2.0 فولت)"
+        }
+      },
+      {
+        "value": "100",
+        "label": {
+          "en": "Logged samples, 5 s apart",
+          "ar": "عينة مسجلة كل 5 ثوانٍ"
+        }
+      }
+    ],
+    "images": [
+      "/images/projects/rana-daq-1",
+      "/images/projects/rana-daq-2",
+      "/images/projects/rana-daq-3"
+    ],
+    "imageNote": {
+      "en": "Circuit and system diagrams from the project report, and a photo of the light-logger breadboard prototype.",
+      "ar": "مخططات الدائرة والنظام من تقرير المشروع، وصورة النموذج الأولي لمسجّل الإضاءة على الـ Breadboard."
     }
   },
   {
