@@ -1921,6 +1921,692 @@
     ]
   },
   {
+    "id": "medwatch-h1-wristband",
+    "title": {
+      "en": "MedWatch-H1: Hospital Vital-Signs Wristband",
+      "ar": "MedWatch-H1: سوار لقياس العلامات الحيوية في المستشفيات"
+    },
+    "category": "medical-rehab",
+    "industry": {
+      "en": "Healthcare & medical devices",
+      "ar": "الرعاية الصحية والأجهزة الطبية"
+    },
+    "client": {
+      "en": "Healthcare-technology client, Egypt — delivered by a MORVEX team engineer",
+      "ar": "عميل في مجال التكنولوجيا الطبية، مصر — نفّذه أحد مهندسي فريق MORVEX"
+    },
+    "status": "design-ready",
+    "year": "2026",
+    "summary": {
+      "en": "A wristband for hospital wards that tracks heart rate, SpO₂, ECG and skin temperature, detects falls and sends an SOS to the nurses' station over Bluetooth. Taken from a blank page to a manufacturable 6-layer board (Rev A.1, pre-production) with working Zephyr firmware.",
+      "ar": "سوار لأقسام المستشفيات يقيس نبض القلب ونسبة الأكسجين (SpO₂) ورسم القلب (ECG) وحرارة الجلد، ويكتشف السقوط ويرسل استغاثة (SOS) إلى محطة التمريض عبر Bluetooth. بدأ من الصفر حتى لوحة من 6 طبقات قابلة للتصنيع (Rev A.1، مرحلة ما قبل الإنتاج) مع برنامج Zephyr يعمل."
+    },
+    "challenge": {
+      "en": "A ward needs a band nurses can trust, affordable enough for every bed and simple to charge on a dock. All skin-facing sensing (optical PPG, ECG contacts and temperature) has to fit on a board the size of a watch face.",
+      "ar": "يحتاج القسم إلى سوار يثق فيه طاقم التمريض، بتكلفة تسمح بوضعه على كل سرير، ويُشحن بسهولة على قاعدة. ويجب أن تتسع لوحة بحجم وجه الساعة لكل الحساسات الملامسة للجلد: الـ PPG الضوئي وأقطاب الـ ECG وحساس الحرارة."
+    },
+    "solution": {
+      "en": "A 39 × 30 mm, 6-layer board built around the nRF52840 carries every skin-facing sensor on its underside. The Zephyr firmware takes signed MCUboot updates over authenticated BLE; a hardware watchdog is fed only while every thread reports in, faults are logged before a reset, and each sensor self-tests at power-on.",
+      "ar": "لوحة بمقاس 39 × 30 مم من 6 طبقات حول المعالج nRF52840، وكل الحساسات الملامسة للجلد على وجهها السفلي. يستقبل برنامج Zephyr تحديثات موقّعة عبر MCUboot من خلال اتصال BLE موثّق، ولا يُغذّى الـ Watchdog إلا إذا أبلغت كل الـ Threads عن حالتها، وتُسجَّل الأعطال قبل إعادة التشغيل، ويختبر كل حساس نفسه عند التشغيل."
+    },
+    "features": {
+      "en": [
+        "PPG heart rate and SpO₂, single-lead ECG and ±0.1 °C skin temperature",
+        "IMU fall detection and an SOS button",
+        "Signed over-the-air updates, BLE Secure Connections only",
+        "ERC-clean board, 7 unit-test suites and a Renode boot test",
+        "Pogo-pin charging dock and a memory LCD"
+      ],
+      "ar": [
+        "قياس النبض والـ SpO₂ بالـ PPG، و ECG أحادي القطب، وحرارة الجلد بدقة ±0.1 °C",
+        "اكتشاف السقوط بحساس IMU وزر استغاثة",
+        "تحديثات لاسلكية موقّعة، واتصال BLE آمن فقط",
+        "لوحة بلا أخطاء ERC، و7 مجموعات اختبارات وحدات، واختبار إقلاع على Renode",
+        "قاعدة شحن بـ Pogo pins وشاشة Memory LCD"
+      ]
+    },
+    "tech": [
+      "nRF52840",
+      "Zephyr RTOS",
+      "MCUboot",
+      "BLE 5",
+      "KiCad 9",
+      "MAX30102",
+      "MAX30003",
+      "Renode"
+    ],
+    "deliverables": {
+      "en": [
+        "Schematic and 6-layer PCB",
+        "Zephyr firmware with secure OTA",
+        "Unit-test suites",
+        "Market study for hospitals in Egypt and MENA"
+      ],
+      "ar": [
+        "المخطط الكهربائي ولوحة PCB من 6 طبقات",
+        "برنامج Zephyr مع تحديثات آمنة",
+        "مجموعات اختبارات الوحدات",
+        "دراسة سوق للمستشفيات في مصر والشرق الأوسط"
+      ]
+    },
+    "metrics": [
+      {
+        "value": "39 × 30 mm",
+        "label": {
+          "en": "Board size",
+          "ar": "مقاس اللوحة"
+        }
+      },
+      {
+        "value": "6",
+        "label": {
+          "en": "PCB layers",
+          "ar": "طبقات اللوحة"
+        }
+      },
+      {
+        "value": "7",
+        "label": {
+          "en": "Unit-test suites",
+          "ar": "مجموعات اختبارات"
+        }
+      }
+    ],
+    "images": []
+  },
+  {
+    "id": "sarcoos-teleoperation",
+    "title": {
+      "en": "SarcoOS: Wearable Teleoperation for Robots",
+      "ar": "SarcoOS: تحكم عن بُعد في الروبوتات ببدلة قابلة للارتداء"
+    },
+    "category": "robotics-automation",
+    "industry": {
+      "en": "Robotics & teleoperation",
+      "ar": "الروبوتات والتحكم عن بُعد"
+    },
+    "client": {
+      "en": "Project by a MORVEX team engineer",
+      "ar": "مشروع لأحد مهندسي فريق MORVEX"
+    },
+    "status": "prototype",
+    "year": "2025",
+    "summary": {
+      "en": "An operator wears an ESP32 suit of potentiometers and an IMU, and a robot mirrors the movement over MQTT, with a ROS 2 bridge, Nav2 navigation and a URDF model of the robot.",
+      "ar": "يرتدي المشغّل بدلة بها ESP32 ومقاومات متغيرة وحساس IMU، فيكرر الروبوت حركته عبر MQTT، مع جسر إلى ROS 2 وملاحة Nav2 ونموذج URDF للروبوت."
+    },
+    "challenge": {
+      "en": "Joysticks make it hard to drive a robot naturally. The goal was to turn human motion straight into robot motion, with low latency and a clean path into ROS 2.",
+      "ar": "عصا التحكم تجعل قيادة الروبوت بشكل طبيعي أمرًا صعبًا. وكان الهدف تحويل حركة الإنسان مباشرة إلى حركة للروبوت، بزمن تأخير قليل ومسار واضح إلى ROS 2."
+    },
+    "solution": {
+      "en": "The suit samples joint angles and orientation and streams them over MQTT; a bridge converts them into ROS 2 joint commands. The firmware is layered MCAL → HAL → services → app. The KiCad board and SolidWorks parts were custom-designed, the steel chassis was welded, and a Node-RED dashboard and Nav2 navigation with a URDF model complete the system.",
+      "ar": "تقرأ البدلة زوايا المفاصل والاتجاه وترسلها عبر MQTT، ويحوّلها جسر إلى أوامر مفاصل في ROS 2. والبرنامج مبني على طبقات MCAL ثم HAL ثم Services ثم App. وصُممت لوحة KiCad وأجزاء SolidWorks خصيصًا للمشروع، وتم لحام هيكل من الصلب، وتكتمل المنظومة بلوحة تحكم Node-RED وملاحة Nav2 مع نموذج URDF."
+    },
+    "features": {
+      "en": [
+        "Wearable ESP32 suit with potentiometers and an IMU",
+        "MQTT ↔ ROS 2 bridge with Nav2 navigation",
+        "Layered firmware: MCAL → HAL → services → app",
+        "Custom KiCad board and SolidWorks mechanics",
+        "Welded steel chassis with 35 kg servos in the joints"
+      ],
+      "ar": [
+        "بدلة قابلة للارتداء بـ ESP32 ومقاومات متغيرة وحساس IMU",
+        "جسر بين MQTT و ROS 2 مع ملاحة Nav2",
+        "برنامج على طبقات: MCAL ثم HAL ثم Services ثم App",
+        "لوحة KiCad وتصميم ميكانيكي على SolidWorks",
+        "هيكل من الصلب الملحوم وسيرفوهات 35 kg في المفاصل"
+      ]
+    },
+    "tech": [
+      "ESP-IDF",
+      "C++",
+      "MQTT",
+      "Node-RED",
+      "ROS 2",
+      "Nav2",
+      "URDF",
+      "KiCad",
+      "SolidWorks"
+    ],
+    "deliverables": {
+      "en": [
+        "Firmware",
+        "Custom PCB",
+        "Mechanical design and chassis",
+        "ROS 2 integration",
+        "Control dashboard"
+      ],
+      "ar": [
+        "البرنامج",
+        "لوحة PCB مخصصة",
+        "التصميم الميكانيكي والهيكل",
+        "التكامل مع ROS 2",
+        "لوحة التحكم"
+      ]
+    },
+    "metrics": [],
+    "images": [
+      "/images/projects/sarcoos-1",
+      "/images/projects/sarcoos-2",
+      "/images/projects/sarcoos-3",
+      "/images/projects/sarcoos-4"
+    ],
+    "imageNote": {
+      "en": "Photo of the welded chassis with its electronics, SolidWorks views and the system architecture.",
+      "ar": "صورة الهيكل الملحوم بالإلكترونيات، ولقطات من SolidWorks، ومخطط معمارية النظام."
+    }
+  },
+  {
+    "id": "scout-rover",
+    "title": {
+      "en": "Scout: ESP32 Rover for Confined Spaces",
+      "ar": "Scout: روبوت استكشاف بـ ESP32 للأماكن الضيقة"
+    },
+    "category": "robotics-automation",
+    "industry": {
+      "en": "Inspection robotics",
+      "ar": "روبوتات الفحص"
+    },
+    "client": {
+      "en": "Project by a MORVEX team engineer",
+      "ar": "مشروع لأحد مهندسي فريق MORVEX"
+    },
+    "status": "prototype",
+    "year": "2025",
+    "summary": {
+      "en": "A small rover for places people shouldn't crawl into, driven remotely over MQTT and Node-RED, with ultrasonic collision avoidance and a ROS 2 side for SLAM mapping and Gazebo simulation.",
+      "ar": "روبوت صغير للأماكن التي لا يصح أن يزحف فيها إنسان، يُتحكم فيه عن بُعد عبر MQTT و Node-RED، مع تفادي الاصطدام بحساسات Ultrasonic، وجانب ROS 2 لرسم الخرائط بـ SLAM والمحاكاة على Gazebo."
+    },
+    "challenge": {
+      "en": "Inspecting ducts, crawl spaces and tight corners is slow and unsafe for people. The rover had to drive reliably over Wi-Fi, avoid collisions on its own and map where it has been.",
+      "ar": "فحص مجاري التهوية والأماكن الضيقة بطيء وغير آمن للأشخاص. وكان على الروبوت أن يتحرك بثبات عبر Wi-Fi، ويتفادى الاصطدام وحده، ويرسم خريطة للأماكن التي مر بها."
+    },
+    "solution": {
+      "en": "FreeRTOS tasks split the work between the motors, front and rear ultrasonic sensing and MQTT. The ROS 2 workspace builds maps with SLAM Toolbox from a URDF exported from SolidWorks and runs the robot in Gazebo, and on-device Edge Impulse models were tested.",
+      "ar": "تتوزع المهام على FreeRTOS بين الموتورات وحساسات Ultrasonic الأمامية والخلفية و MQTT. وتبني بيئة ROS 2 الخرائط بـ SLAM Toolbox من نموذج URDF مُصدَّر من SolidWorks وتشغّل الروبوت على Gazebo، كما تمت تجربة نماذج Edge Impulse على الجهاز نفسه."
+    },
+    "features": {
+      "en": [
+        "Remote control over MQTT with a Node-RED dashboard",
+        "Front and rear ultrasonic collision avoidance",
+        "FreeRTOS task split for motors, sensing and comms",
+        "SLAM Toolbox mapping and Gazebo simulation",
+        "On-device Edge Impulse experiments"
+      ],
+      "ar": [
+        "تحكم عن بُعد عبر MQTT مع لوحة تحكم Node-RED",
+        "تفادي الاصطدام بحساسات Ultrasonic أمامية وخلفية",
+        "توزيع المهام على FreeRTOS للموتورات والحساسات والاتصال",
+        "رسم الخرائط بـ SLAM Toolbox والمحاكاة على Gazebo",
+        "تجارب نماذج Edge Impulse على الجهاز"
+      ]
+    },
+    "tech": [
+      "ESP32",
+      "FreeRTOS",
+      "MQTT",
+      "Node-RED",
+      "ROS 2",
+      "SLAM Toolbox",
+      "Gazebo",
+      "Edge Impulse"
+    ],
+    "deliverables": {
+      "en": [
+        "Firmware",
+        "ROS 2 workspace",
+        "Mechanical design"
+      ],
+      "ar": [
+        "البرنامج",
+        "بيئة ROS 2",
+        "التصميم الميكانيكي"
+      ]
+    },
+    "metrics": [],
+    "images": []
+  },
+  {
+    "id": "auv-attitude-firmware",
+    "title": {
+      "en": "Underwater Vehicle Attitude-Control Firmware",
+      "ar": "برنامج التحكم في اتزان مركبة تحت الماء"
+    },
+    "category": "embedded-iot",
+    "industry": {
+      "en": "Marine robotics",
+      "ar": "الروبوتات البحرية"
+    },
+    "client": {
+      "en": "University underwater-vehicle project, Egypt — delivered by a MORVEX team engineer",
+      "ar": "مشروع مركبة تحت الماء لجامعة مصرية — نفّذه أحد مهندسي فريق MORVEX"
+    },
+    "status": "completed",
+    "year": "2025",
+    "summary": {
+      "en": "STM32F4 firmware in FreeRTOS and object-oriented C++ that keeps an autonomous underwater vehicle level: two PID loops, a mixing matrix for six thrusters and high-speed telemetry to a Raspberry Pi.",
+      "ar": "برنامج على STM32F4 بنظام FreeRTOS ولغة C++ كائنية التوجه يحافظ على اتزان مركبة ذاتية تحت الماء: حلقتا PID، ومصفوفة توزيع لستة دوافع، وإرسال بيانات سريع إلى Raspberry Pi."
+    },
+    "challenge": {
+      "en": "Underwater, the vehicle tilts with every current and thruster change. Roll and pitch must be held steady while six BLDC thrusters share the work, and the onboard computer needs a fast, reliable data stream.",
+      "ar": "تحت الماء تميل المركبة مع كل تيار وكل تغيير في الدوافع. ويجب تثبيت الميل الجانبي والأمامي (Roll و Pitch) بينما تتقاسم ستة دوافع BLDC العمل، ويحتاج الكمبيوتر الداخلي إلى تدفق بيانات سريع وموثوق."
+    },
+    "solution": {
+      "en": "Orientation comes from an MPU6050 fused with a complementary filter. Roll and pitch PID loops with anti-windup and output limits feed a mixing matrix that drives the six thrusters. Telemetry streams to a Raspberry Pi over UART with DMA at 921,600 baud, alongside NMEA GPS parsing and watchdog supervision.",
+      "ar": "يُحسب الاتجاه من حساس MPU6050 بدمج القراءات بـ Complementary filter. وتغذّي حلقتا PID للـ Roll والـ Pitch، مع Anti-windup وحدود للخرج، مصفوفة توزيع تقود الدوافع الستة. وتُرسل البيانات إلى Raspberry Pi عبر UART مع DMA بسرعة 921,600 baud، مع قراءة GPS بصيغة NMEA ومراقبة بالـ Watchdog."
+    },
+    "features": {
+      "en": [
+        "Dual PID attitude control with anti-windup",
+        "Mixing matrix for six BLDC thrusters",
+        "Complementary-filter sensor fusion (MPU6050)",
+        "UART-DMA telemetry at 921,600 baud",
+        "NMEA GPS driver and watchdog supervision"
+      ],
+      "ar": [
+        "تحكم في الاتزان بحلقتي PID مع Anti-windup",
+        "مصفوفة توزيع لستة دوافع BLDC",
+        "دمج قراءات الحساس بـ Complementary filter (MPU6050)",
+        "إرسال البيانات عبر UART-DMA بسرعة 921,600 baud",
+        "قراءة GPS بصيغة NMEA ومراقبة بالـ Watchdog"
+      ]
+    },
+    "tech": [
+      "STM32F4",
+      "FreeRTOS",
+      "C++",
+      "MPU6050",
+      "BLDC",
+      "DMA",
+      "NMEA GPS"
+    ],
+    "deliverables": {
+      "en": [
+        "Attitude-control firmware",
+        "Telemetry link to the onboard computer",
+        "GPS and watchdog drivers"
+      ],
+      "ar": [
+        "برنامج التحكم في الاتزان",
+        "وصلة البيانات مع الكمبيوتر الداخلي",
+        "تعريفات الـ GPS والـ Watchdog"
+      ]
+    },
+    "metrics": [
+      {
+        "value": "6",
+        "label": {
+          "en": "Thrusters controlled",
+          "ar": "دوافع يتم التحكم فيها"
+        }
+      },
+      {
+        "value": "921,600",
+        "label": {
+          "en": "Telemetry baud rate",
+          "ar": "سرعة إرسال البيانات (baud)"
+        }
+      },
+      {
+        "value": "2",
+        "label": {
+          "en": "PID loops",
+          "ar": "حلقتا PID"
+        }
+      }
+    ],
+    "images": []
+  },
+  {
+    "id": "autoclave-stm32-controller",
+    "title": {
+      "en": "Medical Autoclave Controller: Relay Logic to STM32",
+      "ar": "متحكم جهاز تعقيم طبي (Autoclave): من الريليهات إلى STM32"
+    },
+    "category": "medical-rehab",
+    "industry": {
+      "en": "Medical equipment",
+      "ar": "المعدات الطبية"
+    },
+    "client": {
+      "en": "Medical equipment manufacturer, Egypt — delivered by a MORVEX team engineer",
+      "ar": "شركة معدات طبية، مصر — نفّذه أحد مهندسي فريق MORVEX"
+    },
+    "status": "completed",
+    "year": "2025",
+    "summary": {
+      "en": "The relay control of a medical autoclave was replaced with an STM32 controller: calibrated 4–20 mA pressure and PT100 temperature sensing, opto-isolated outputs and fault detection on every sterilisation cycle.",
+      "ar": "تم استبدال دائرة التحكم بالريليهات في جهاز تعقيم طبي بمتحكم STM32: قياس معاير للضغط بإشارة 4–20 mA وللحرارة بحساس PT100، ومخارج معزولة ضوئيًا، واكتشاف للأعطال في كل دورة تعقيم."
+    },
+    "challenge": {
+      "en": "A sterilisation cycle only counts if temperature and pressure stay in band for the full hold time. Relay logic can't measure, log or react to a failing sensor.",
+      "ar": "دورة التعقيم لا تُحتسب إلا إذا بقيت الحرارة والضغط داخل الحدود طوال زمن الثبات. ودوائر الريليهات لا تستطيع القياس أو التسجيل أو التصرف عند تعطل حساس."
+    },
+    "solution": {
+      "en": "The controller measures both quantities, sequences the valves, pump and heater through opto-isolated drivers, and drops to a safe state on any sensor fault, with a watchdog supervising the firmware.",
+      "ar": "يقيس المتحكم الكميتين، ويشغّل الصمامات والمضخة والسخان بالتتابع عبر دوائر قيادة معزولة ضوئيًا، وينتقل إلى حالة آمنة عند أي عطل في الحساسات، مع Watchdog يراقب البرنامج."
+    },
+    "features": {
+      "en": [
+        "Calibrated 4–20 mA pressure and PT100 temperature inputs",
+        "Opto-isolated drivers for the valves, pump and heater",
+        "Watchdog and fault-to-safe-state logic",
+        "Cycle sequencing in firmware instead of relays"
+      ],
+      "ar": [
+        "مداخل معايرة للضغط بإشارة 4–20 mA وللحرارة بحساس PT100",
+        "دوائر قيادة معزولة ضوئيًا للصمامات والمضخة والسخان",
+        "Watchdog ومنطق انتقال إلى حالة آمنة عند العطل",
+        "تتابع دورة التعقيم في البرنامج بدلًا من الريليهات"
+      ]
+    },
+    "tech": [
+      "STM32 Nucleo-F401RE",
+      "C",
+      "4–20 mA",
+      "PT100",
+      "Opto-isolation"
+    ],
+    "deliverables": {
+      "en": [
+        "STM32 control firmware",
+        "Sensor calibration",
+        "Driver interface design"
+      ],
+      "ar": [
+        "برنامج التحكم على STM32",
+        "معايرة الحساسات",
+        "تصميم واجهة دوائر القيادة"
+      ]
+    },
+    "metrics": [],
+    "images": []
+  },
+  {
+    "id": "stm32-fota-bootloader",
+    "title": {
+      "en": "Firmware-Over-the-Air Bootloader for STM32",
+      "ar": "Bootloader لتحديث برنامج STM32 لاسلكيًا (FOTA)"
+    },
+    "category": "embedded-iot",
+    "industry": {
+      "en": "IoT devices",
+      "ar": "أجهزة إنترنت الأشياء"
+    },
+    "client": {
+      "en": "Project by a MORVEX team engineer",
+      "ar": "مشروع لأحد مهندسي فريق MORVEX"
+    },
+    "status": "completed",
+    "year": "2025",
+    "summary": {
+      "en": "A custom STM32F103 bootloader that receives a new firmware image over MQTT, verifies it and flashes itself, tested end to end with Node-RED flows.",
+      "ar": "Bootloader مخصص لمعالج STM32F103 يستقبل نسخة برنامج جديدة عبر MQTT، ويتحقق منها ثم يكتبها على الذاكرة بنفسه، وتم اختباره بالكامل بتدفقات Node-RED."
+    },
+    "challenge": {
+      "en": "Devices in the field can't be reflashed with a cable every time the firmware changes, and a bad update must never brick the board.",
+      "ar": "الأجهزة في الموقع لا يمكن إعادة برمجتها بكابل مع كل تعديل في البرنامج، ويجب ألا يتسبب تحديث فاشل في تعطيل اللوحة."
+    },
+    "solution": {
+      "en": "Flash is split into a bootloader region and an application region. A gateway receives the image over MQTT and streams it to the bootloader, which erases, writes and verifies it before jumping to the new application.",
+      "ar": "تنقسم الذاكرة إلى منطقة للـ Bootloader ومنطقة للتطبيق. يستقبل Gateway النسخة الجديدة عبر MQTT ويرسلها إلى الـ Bootloader الذي يمسح ويكتب ويتحقق قبل الانتقال إلى التطبيق الجديد."
+    },
+    "features": {
+      "en": [
+        "Bootloader / application flash partitioning",
+        "Firmware images delivered over MQTT",
+        "Verification before the jump to the new application",
+        "End-to-end tests with Node-RED flows"
+      ],
+      "ar": [
+        "تقسيم الذاكرة بين الـ Bootloader والتطبيق",
+        "توصيل نسخ البرنامج عبر MQTT",
+        "التحقق قبل الانتقال إلى التطبيق الجديد",
+        "اختبارات كاملة بتدفقات Node-RED"
+      ]
+    },
+    "tech": [
+      "STM32F103",
+      "C",
+      "Bootloader",
+      "MQTT",
+      "Node-RED"
+    ],
+    "deliverables": {
+      "en": [
+        "Bootloader firmware",
+        "MQTT gateway flow",
+        "Test flows"
+      ],
+      "ar": [
+        "برنامج الـ Bootloader",
+        "تدفق الـ Gateway على MQTT",
+        "تدفقات الاختبار"
+      ]
+    },
+    "metrics": [],
+    "images": []
+  },
+  {
+    "id": "robotic-arm-5dof",
+    "title": {
+      "en": "5-DOF Robotic Arm: Designed, Simulated and Built",
+      "ar": "ذراع روبوتية بخمس درجات حرية: تصميم ومحاكاة وتنفيذ"
+    },
+    "category": "robotics-automation",
+    "industry": {
+      "en": "Robotics",
+      "ar": "الروبوتات"
+    },
+    "client": {
+      "en": "Project by a MORVEX team engineer",
+      "ar": "مشروع لأحد مهندسي فريق MORVEX"
+    },
+    "status": "completed",
+    "year": "2024",
+    "summary": {
+      "en": "A five-axis arm designed in SolidWorks, simulated in MATLAB Simscape and Simulink, 3D-printed and driven from a microcontroller, with the simulation as the reference for the real joints.",
+      "ar": "ذراع بخمسة محاور صُممت على SolidWorks، وتمت محاكاتها على MATLAB Simscape و Simulink، ثم طُبعت بالطباعة ثلاثية الأبعاد وتُقاد من متحكم دقيق، مع استخدام المحاكاة كمرجع لمفاصل الذراع الحقيقية."
+    },
+    "challenge": {
+      "en": "Tuning servo trajectories on hardware alone is slow and breaks parts. The kinematics had to be right before the first print.",
+      "ar": "ضبط مسارات السيرفوهات على الهاردوير فقط بطيء ويكسر الأجزاء. وكان لا بد أن تكون الحركيات (Kinematics) صحيحة قبل أول طباعة."
+    },
+    "solution": {
+      "en": "The kinematics were worked out in simulation first; the printed arm then followed the same joint trajectories, which made tuning and debugging much faster. A dedicated servo driver circuit powers the joints.",
+      "ar": "تم حل الحركيات في المحاكاة أولًا، ثم اتبعت الذراع المطبوعة نفس مسارات المفاصل، مما جعل الضبط وتتبع الأخطاء أسرع بكثير. وتغذي دائرة قيادة مخصصة السيرفوهات."
+    },
+    "features": {
+      "en": [
+        "Simulation-first kinematics (Simscape and Simulink)",
+        "3D-printed structure with a gripper",
+        "Servo control in embedded C",
+        "Hardware checked against the simulation"
+      ],
+      "ar": [
+        "حل الحركيات بالمحاكاة أولًا (Simscape و Simulink)",
+        "هيكل مطبوع ثلاثي الأبعاد مع قابض (Gripper)",
+        "تحكم في السيرفوهات بلغة Embedded C",
+        "مقارنة الهاردوير بالمحاكاة"
+      ]
+    },
+    "tech": [
+      "SolidWorks",
+      "MATLAB / Simulink",
+      "Simscape",
+      "Servo control",
+      "Embedded C",
+      "3D printing"
+    ],
+    "deliverables": {
+      "en": [
+        "CAD model",
+        "Simulation and control model",
+        "Printed and assembled arm",
+        "Firmware"
+      ],
+      "ar": [
+        "نموذج CAD",
+        "نموذج المحاكاة والتحكم",
+        "الذراع مطبوعة ومجمعة",
+        "البرنامج"
+      ]
+    },
+    "metrics": [
+      {
+        "value": "5",
+        "label": {
+          "en": "Degrees of freedom",
+          "ar": "درجات حرية"
+        }
+      }
+    ],
+    "images": [
+      "/images/projects/arm5-1",
+      "/images/projects/arm5-2",
+      "/images/projects/arm5-3"
+    ],
+    "imageNote": {
+      "en": "Bench build, the assembled arm and its SolidWorks model.",
+      "ar": "التجميع على طاولة العمل، والذراع بعد التركيب، ونموذج SolidWorks الخاص بها."
+    }
+  },
+  {
+    "id": "autonomous-wheelchair",
+    "title": {
+      "en": "Obstacle-Aware Autonomous Wheelchair",
+      "ar": "كرسي متحرك ذاتي يتفادى العوائق"
+    },
+    "category": "medical-rehab",
+    "industry": {
+      "en": "Assistive mobility",
+      "ar": "تقنيات التنقل المساعدة"
+    },
+    "client": {
+      "en": "Project by a MORVEX team engineer",
+      "ar": "مشروع لأحد مهندسي فريق MORVEX"
+    },
+    "status": "completed",
+    "year": "2024",
+    "summary": {
+      "en": "Bare-metal firmware and mechanical design for a wheelchair that senses obstacles around its base, then slows and stops before reaching them.",
+      "ar": "برنامج Bare-metal وتصميم ميكانيكي لكرسي متحرك يستشعر العوائق حول قاعدته، ثم يُبطئ ويقف قبل الوصول إليها."
+    },
+    "challenge": {
+      "en": "For a wheelchair user, an unexpected collision is dangerous. The safety behaviour had to be simple, predictable and fast, with fully known timing.",
+      "ar": "الاصطدام المفاجئ خطر على مستخدم الكرسي المتحرك. وكان يجب أن يكون سلوك الأمان بسيطًا ومتوقعًا وسريعًا، مع توقيت معروف بالكامل."
+    },
+    "solution": {
+      "en": "Distance sensors around the base feed a small state machine that slows and then stops the chair. The firmware is bare-metal on AVR / STM32, so its timing is deterministic; the base was fully modelled in SolidWorks and the electronics simulated in Proteus.",
+      "ar": "تغذي حساسات المسافة حول القاعدة آلة حالات (State machine) بسيطة تُبطئ الكرسي ثم توقفه. والبرنامج مكتوب Bare-metal على AVR / STM32 فتوقيته محدد بدقة، وتم تصميم القاعدة كاملة على SolidWorks ومحاكاة الإلكترونيات على Proteus."
+    },
+    "features": {
+      "en": [
+        "Ultrasonic obstacle sensing around the base",
+        "Predictable slow-down and stop state machine",
+        "Bare-metal firmware with deterministic timing",
+        "Full CAD of the base and a Proteus simulation"
+      ],
+      "ar": [
+        "استشعار العوائق بحساسات Ultrasonic حول القاعدة",
+        "آلة حالات متوقعة للإبطاء ثم التوقف",
+        "برنامج Bare-metal بتوقيت محدد",
+        "تصميم CAD كامل للقاعدة ومحاكاة على Proteus"
+      ]
+    },
+    "tech": [
+      "Embedded C",
+      "AVR / STM32",
+      "Ultrasonic sensing",
+      "SolidWorks",
+      "Proteus"
+    ],
+    "deliverables": {
+      "en": [
+        "Firmware",
+        "CAD model of the base",
+        "Circuit simulation"
+      ],
+      "ar": [
+        "البرنامج",
+        "نموذج CAD للقاعدة",
+        "محاكاة الدائرة"
+      ]
+    },
+    "metrics": [],
+    "images": [
+      "/images/projects/wheelchair-1"
+    ],
+    "imageNote": {
+      "en": "SolidWorks model of the wheelchair base.",
+      "ar": "نموذج SolidWorks لقاعدة الكرسي."
+    }
+  },
+  {
+    "id": "esp32-smart-home-mqtt",
+    "title": {
+      "en": "ESP32 Smart Home over MQTT",
+      "ar": "منزل ذكي بـ ESP32 عبر MQTT"
+    },
+    "category": "embedded-iot",
+    "industry": {
+      "en": "Smart home",
+      "ar": "المنازل الذكية"
+    },
+    "client": {
+      "en": "Project by a MORVEX team engineer",
+      "ar": "مشروع لأحد مهندسي فريق MORVEX"
+    },
+    "status": "completed",
+    "year": "2024",
+    "summary": {
+      "en": "ESP32 nodes control lights and fans and read sensors; a Node-RED flow brokers the MQTT messages and serves a live dashboard with gauges and switches.",
+      "ar": "وحدات ESP32 تتحكم في الإضاءة والمراوح وتقرأ الحساسات، ويدير تدفق Node-RED رسائل MQTT ويعرض لوحة تحكم حية بمؤشرات ومفاتيح."
+    },
+    "challenge": {
+      "en": "Even a small IoT system needs every layer to work together: device firmware, a message broker and a dashboard people can actually use.",
+      "ar": "حتى نظام إنترنت الأشياء الصغير يحتاج أن تعمل كل طبقاته معًا: برنامج الأجهزة، ووسيط الرسائل، ولوحة تحكم سهلة الاستخدام."
+    },
+    "solution": {
+      "en": "Firmware on each ESP32 publishes sensor readings and listens for commands on per-room, per-device MQTT topics. A Node-RED flow turns those messages into a live dashboard.",
+      "ar": "يرسل برنامج كل ESP32 قراءات الحساسات ويستقبل الأوامر على Topics منفصلة لكل غرفة وكل جهاز في MQTT، ويحوّل تدفق Node-RED هذه الرسائل إلى لوحة تحكم حية."
+    },
+    "features": {
+      "en": [
+        "MQTT topics per room and device",
+        "Live gauges and switches in Node-RED",
+        "Ultrasonic and IR sensor readings",
+        "Fan and light control"
+      ],
+      "ar": [
+        "Topics في MQTT لكل غرفة وكل جهاز",
+        "مؤشرات ومفاتيح حية على Node-RED",
+        "قراءة حساسات Ultrasonic و IR",
+        "التحكم في المراوح والإضاءة"
+      ]
+    },
+    "tech": [
+      "ESP32",
+      "MQTT",
+      "Node-RED",
+      "C++"
+    ],
+    "deliverables": {
+      "en": [
+        "ESP32 firmware",
+        "Node-RED flow and dashboard"
+      ],
+      "ar": [
+        "برنامج ESP32",
+        "تدفق Node-RED ولوحة التحكم"
+      ]
+    },
+    "metrics": [],
+    "images": []
+  },
+  {
     "id": "market-vision-ai",
     "title": {
       "en": "Market Vision: AI Supermarket Product Classifier",
@@ -2357,5 +3043,242 @@
         "url": "https://github.com/MohamedHappy226/maren-payment-store"
       }
     ]
+  },
+  {
+    "id": "wattwise-energy-ai",
+    "title": {
+      "en": "WattWise: AI Electricity Monitoring Platform",
+      "ar": "WattWise: منصة ذكاء اصطناعي لمراقبة استهلاك الكهرباء"
+    },
+    "category": "ai-vision",
+    "industry": {
+      "en": "Energy & smart metering",
+      "ar": "الطاقة والعدادات الذكية"
+    },
+    "client": {
+      "en": "Energy-monitoring client — delivered by a MORVEX team engineer",
+      "ar": "عميل في مجال مراقبة الطاقة — نفّذه أحد مهندسي فريق MORVEX"
+    },
+    "status": "completed",
+    "year": "2026",
+    "summary": {
+      "en": "A platform that watches a home's electricity use minute by minute and explains it: it flags leaks and abnormal loads with the likely cause, forecasts the month's use and bill under Egypt's tiered tariff, and recognises appliances from the power signature alone.",
+      "ar": "منصة تراقب استهلاك الكهرباء في المنزل دقيقة بدقيقة وتشرحه: تكتشف التسريب والأحمال غير الطبيعية مع سببها المحتمل، وتتوقع استهلاك الشهر والفاتورة وفق نظام الشرائح المصري، وتتعرف على الأجهزة من بصمة القدرة وحدها."
+    },
+    "challenge": {
+      "en": "Households see one number on the bill and no explanation. Faults are rare and unlabelled, so a detector can't learn them from examples, and the forecast must follow Egypt's tiered tariff to be useful.",
+      "ar": "الأسرة ترى رقمًا واحدًا في الفاتورة دون أي تفسير. والأعطال نادرة وغير مصنفة، فلا يمكن لنموذج أن يتعلمها من أمثلة، ويجب أن يتبع التوقع نظام الشرائح المصري ليكون مفيدًا."
+    },
+    "solution": {
+      "en": "Three models sit behind one dashboard. An Isolation Forest scores every reading without labelled faults, and simple rules name the cause: a raised base load is a leak, a load above anything normal is a spike. Gradient boosting forecasts hourly use from time, weekday and heating/cooling degrees, and a random forest classifies each switch-on event found by pairing power steps. Accuracy was measured on realistic simulated data against simple baselines.",
+      "ar": "ثلاثة نماذج تعمل خلف لوحة تحكم واحدة. يقيّم Isolation Forest كل قراءة دون الحاجة لأعطال مصنفة، وتحدد قواعد بسيطة السبب: ارتفاع الحمل الأساسي يعني تسريبًا، والحمل الأعلى من أي حمل طبيعي يعني قفزة. ويتوقع Gradient boosting الاستهلاك بالساعة من الوقت ويوم الأسبوع ودرجات التدفئة والتبريد، ويصنّف Random forest كل حدث تشغيل لجهاز من خلال مطابقة قفزات القدرة. وتم قياس الدقة على بيانات محاكاة واقعية مقارنة بنماذج أساسية بسيطة."
+    },
+    "features": {
+      "en": [
+        "Leak and spike detection with the likely cause",
+        "Monthly use and bill forecast under Egypt's tiered tariff",
+        "Appliance breakdown from total power only",
+        "Arabic-first dashboard with English, four themes and live fault demos",
+        "Smart-meter CSV upload and bilingual PDF reports"
+      ],
+      "ar": [
+        "اكتشاف التسريب والقفزات مع السبب المحتمل",
+        "توقع الاستهلاك الشهري والفاتورة وفق نظام الشرائح المصري",
+        "تفصيل استهلاك الأجهزة من القدرة الكلية فقط",
+        "لوحة تحكم بالعربية أولًا مع الإنجليزية وأربعة ثيمات وأزرار لمحاكاة الأعطال",
+        "رفع ملفات CSV من العدادات الذكية وتقارير PDF باللغتين"
+      ]
+    },
+    "tech": [
+      "Python",
+      "FastAPI",
+      "scikit-learn",
+      "pandas",
+      "Chart.js",
+      "ReportLab"
+    ],
+    "deliverables": {
+      "en": [
+        "Three ML models",
+        "FastAPI backend",
+        "Bilingual dashboard",
+        "PDF reporting"
+      ],
+      "ar": [
+        "ثلاثة نماذج تعلم آلي",
+        "Backend بـ FastAPI",
+        "لوحة تحكم باللغتين",
+        "تقارير PDF"
+      ]
+    },
+    "metrics": [
+      {
+        "value": "9 / 9",
+        "label": {
+          "en": "Planted faults detected (simulated data)",
+          "ar": "أعطال مزروعة تم اكتشافها (بيانات محاكاة)"
+        }
+      },
+      {
+        "value": "3",
+        "label": {
+          "en": "ML models",
+          "ar": "نماذج تعلم آلي"
+        }
+      },
+      {
+        "value": "2",
+        "label": {
+          "en": "Dashboard languages",
+          "ar": "لغات لوحة التحكم"
+        }
+      }
+    ],
+    "images": []
+  },
+  {
+    "id": "swimming-academy-manager",
+    "title": {
+      "en": "Swimming Academy Management App",
+      "ar": "تطبيق إدارة أكاديمية سباحة"
+    },
+    "category": "software-platforms",
+    "industry": {
+      "en": "Sports & education",
+      "ar": "الرياضة والتعليم"
+    },
+    "client": {
+      "en": "Swimming academy, Egypt — delivered by a MORVEX team engineer",
+      "ar": "أكاديمية سباحة، مصر — نفّذه أحد مهندسي فريق MORVEX"
+    },
+    "status": "completed",
+    "year": "2025",
+    "summary": {
+      "en": "A desktop app that organises 170+ swimmers into schedules by level and coach, exports formatted Excel sheets and sends reminders to parents over WhatsApp.",
+      "ar": "تطبيق Desktop ينظم أكثر من 170 سبّاحًا في جداول حسب المستوى والمدرب، ويصدّر ملفات Excel منسقة، ويرسل تذكيرات لأولياء الأمور عبر WhatsApp."
+    },
+    "challenge": {
+      "en": "The academy managed everything by hand (schedules, levels, coaches and payment reminders) for well over a hundred swimmers.",
+      "ar": "كانت الأكاديمية تدير كل شيء يدويًا (الجداول والمستويات والمدربين وتذكيرات الدفع) لأكثر من مئة سبّاح."
+    },
+    "solution": {
+      "en": "A Python desktop app handles scheduling and exports, and a Node.js bridge sends payment and schedule reminders over WhatsApp. It ships as a Windows installer.",
+      "ar": "يتولى تطبيق Python الجدولة والتصدير، ويرسل جسر Node.js تذكيرات الدفع والمواعيد عبر WhatsApp. ويُثبَّت كبرنامج Windows عادي."
+    },
+    "features": {
+      "en": [
+        "Automatic scheduling by level and coach",
+        "Formatted Excel exports",
+        "WhatsApp reminders to parents",
+        "Windows installer"
+      ],
+      "ar": [
+        "جدولة تلقائية حسب المستوى والمدرب",
+        "تصدير ملفات Excel منسقة",
+        "تذكيرات لأولياء الأمور عبر WhatsApp",
+        "برنامج تثبيت على Windows"
+      ]
+    },
+    "tech": [
+      "Python",
+      "Tkinter",
+      "pandas",
+      "Node.js",
+      "whatsapp-web.js"
+    ],
+    "deliverables": {
+      "en": [
+        "Desktop application",
+        "WhatsApp reminder bridge",
+        "Windows installer"
+      ],
+      "ar": [
+        "تطبيق Desktop",
+        "جسر تذكيرات WhatsApp",
+        "برنامج التثبيت"
+      ]
+    },
+    "metrics": [
+      {
+        "value": "170+",
+        "label": {
+          "en": "Swimmers scheduled",
+          "ar": "سبّاح في الجداول"
+        }
+      }
+    ],
+    "images": []
+  },
+  {
+    "id": "facility-management-platform",
+    "title": {
+      "en": "Facility Management Platform: Four Role-Based Apps",
+      "ar": "منصة إدارة مرافق: أربعة تطبيقات حسب الدور"
+    },
+    "category": "software-platforms",
+    "industry": {
+      "en": "Real estate & facility management",
+      "ar": "العقارات وإدارة المرافق"
+    },
+    "client": {
+      "en": "Property client, New Cairo — delivered by a MORVEX team engineer",
+      "ar": "عميل عقاري، القاهرة الجديدة — نفّذه أحد مهندسي فريق MORVEX"
+    },
+    "status": "completed",
+    "year": "2026",
+    "summary": {
+      "en": "Separate apps for residents, gate security, maintenance and administrators on one Firebase backend, built with React and covered by security-rules tests and Playwright end-to-end tests.",
+      "ar": "تطبيقات منفصلة للسكان وأمن البوابات والصيانة والإدارة على Backend واحد بـ Firebase، مبنية بـ React ومغطاة باختبارات لقواعد الأمان واختبارات End-to-end بـ Playwright."
+    },
+    "challenge": {
+      "en": "Residents, guards, technicians and managers need very different tools but share the same data. Access has to be enforced on the server, not by hiding buttons.",
+      "ar": "يحتاج السكان وأفراد الأمن والفنيون والمديرون إلى أدوات مختلفة تمامًا، لكنهم يتشاركون نفس البيانات. ويجب فرض الصلاحيات على الخادم، لا بإخفاء الأزرار."
+    },
+    "solution": {
+      "en": "Each role gets its own focused app on a shared Firebase backend. Firestore security rules enforce access and are covered by automated tests, and Playwright runs end-to-end flows such as work orders, the tenant map and QR visitor passes.",
+      "ar": "لكل دور تطبيق خاص على Backend مشترك بـ Firebase. وتفرض قواعد أمان Firestore الصلاحيات وتغطيها اختبارات آلية، ويشغّل Playwright سيناريوهات كاملة مثل أوامر الصيانة وخريطة المستأجرين وتصاريح الزوار بـ QR."
+    },
+    "features": {
+      "en": [
+        "Resident, security, maintenance and admin apps",
+        "Work orders with SLA tracking",
+        "Tenant map and QR visitor passes",
+        "Security-rules tests and Playwright E2E tests"
+      ],
+      "ar": [
+        "تطبيقات للسكان والأمن والصيانة والإدارة",
+        "أوامر صيانة مع متابعة الـ SLA",
+        "خريطة للمستأجرين وتصاريح زوار بـ QR",
+        "اختبارات لقواعد الأمان واختبارات E2E بـ Playwright"
+      ]
+    },
+    "tech": [
+      "React",
+      "Firebase",
+      "Firestore rules",
+      "Playwright"
+    ],
+    "deliverables": {
+      "en": [
+        "Four web apps",
+        "Firebase backend and security rules",
+        "Automated test suites"
+      ],
+      "ar": [
+        "أربعة تطبيقات ويب",
+        "Backend على Firebase وقواعد الأمان",
+        "مجموعات اختبارات آلية"
+      ]
+    },
+    "metrics": [
+      {
+        "value": "4",
+        "label": {
+          "en": "Role-based apps",
+          "ar": "تطبيقات حسب الدور"
+        }
+      }
+    ],
+    "images": []
   }
 ]
