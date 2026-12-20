@@ -21,7 +21,7 @@ export default function Home() {
   const stats = [
     { v: String(projects.length), l: t.home.statsProjects },
     { v: String(team.length), l: t.home.statsTeam },
-    { v: '7', l: t.home.statsDisciplines },
+    { v: String(services.length), l: t.home.statsDisciplines },
     { v: '170+', l: t.home.statsPortfolio },
   ];
 
@@ -111,14 +111,17 @@ export default function Home() {
               {t.home.servicesCta} <ArrowUpRight className="flip" />
             </Link>
           </SectionHead>
-          <div className="grid grid-4">
+          <div className="grid grid-3">
             {services.map((s, i) => (
-              <Reveal key={s.id} delay={(i % 4) * 70}>
-                <Link to={`${p('/services')}#${s.id}`} className="card card--hover service-card">
+              <Reveal key={s.id} delay={(i % 3) * 70}>
+                <Link to={p(`/services/${s.id}`)} className="card card--hover service-card">
                   <span className="service-card__num">0{i + 1}</span>
                   <ServiceIcon icon={s.icon} />
-                  <h3>{tr(s.title)}</h3>
+                  <h3>{tr(s.short)}</h3>
                   <p>{tr(s.summary)}</p>
+                  <span className="text-link">
+                    {t.services.explore} <ArrowUpRight />
+                  </span>
                 </Link>
               </Reveal>
             ))}

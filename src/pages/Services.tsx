@@ -2,7 +2,8 @@ import { Link } from 'react-router-dom';
 import { ArrowUpRight, Check, PackageCheck } from 'lucide-react';
 import { useLang } from '../i18n';
 import { services } from '../data/services';
-import { projects } from '../data/projects';
+import { getProject } from '../data/projects';
+import type { Project } from '../data/types';
 import { CtaBand, PageHero } from '../components/Blocks';
 import { Reveal } from '../components/Reveal';
 import { ServiceIcon } from '../components/ServiceIcon';
@@ -14,16 +15,16 @@ export default function Services() {
       <PageHero eyebrow={t.services.eyebrow} title={t.services.title} lead={t.services.lead}>
         <div className="chips" style={{ marginTop: 8 }}>
           {services.map((s) => (
-            <a key={s.id} href={`#${s.id}`} className="chip">
+            <Link key={s.id} to={p(`/services/${s.id}`)} className="chip">
               {tr(s.short)}
-            </a>
+            </Link>
           ))}
         </div>
       </PageHero>
       <section className="section" style={{ paddingTop: 24 }}>
         <div className="container" style={{ display: 'grid', gap: 24 }}>
           {services.map((s, i) => {
-            const related = projects.filter((pr) => s.categories.includes(pr.category)).slice(0, 3);
+            const related = s.projects.map(getProject).filter((x): x is Project => Boolean(x)).slice(0, 3);
             return (
               <Reveal key={s.id} id={s.id} className="card" style={{ scrollMarginTop: 100 }}>
                 <div className="card-pad" style={{ display: 'grid', gridTemplateColumns: 'minmax(0,1.1fr) minmax(0,1fr)', gap: 40 }} data-svc>
@@ -37,12 +38,17 @@ export default function Services() {
                       {tr(s.summary)}
                     </p>
                     <ul className="check-list">
-                      {trl(s.items).map((x) => (
+                      {trl(s.items).slice(0, 4).map((x) => (
                         <li key={x}>
                           <Check /> <span>{x}</span>
                         </li>
                       ))}
                     </ul>
+                    <div className="btn-row">
+                      <Link to={p(`/services/${s.id}`)} className="btn btn--primary">
+                        {t.services.explore} <ArrowUpRight className="flip" />
+                      </Link>
+                    </div>
                   </div>
                   <div style={{ display: 'grid', gap: 20, alignContent: 'start' }}>
                     <div className="card" style={{ padding: 22, background: 'rgba(56,212,255,.04)' }}>

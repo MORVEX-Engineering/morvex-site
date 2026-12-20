@@ -1,18 +1,37 @@
-# MORVEX website v2
+# MORVEX Engineering — official website
 
-A bilingual (English / Arabic, RTL) marketing site for MORVEX, built to win clients:
-case studies, services, team, and a lead form. Every page is prerendered to static HTML
-for SEO and fast loading, then hydrated by React.
+**MORVEX — Engineering the Future.** Live: https://morvex.morvexengineering.workers.dev
+
+The official bilingual (English / Arabic, RTL) website of MORVEX Engineering. Every page is
+prerendered to static HTML for SEO and fast loading, then hydrated by React.
 
 Stack: React 19, TypeScript, Vite 7, React Router 7, lucide-react. Hosted on Cloudflare
-Workers (static assets): the same worker as the current site, `morvix`.
+Workers (static assets), worker `morvex`.
+
+## Pages
+
+Each page exists in English (`/en/...`) and Arabic (`/ar/...`):
+
+| Page | Path |
+|---|---|
+| Home | `/en` |
+| About MORVEX | `/en/about` |
+| Services overview | `/en/services` |
+| Robotics & Automation | `/en/services/robotics-automation` |
+| Embedded Systems | `/en/services/embedded-systems` |
+| AI & Computer Vision | `/en/services/ai-computer-vision` |
+| Software Development | `/en/services/software-development` |
+| Electronics & Engineering Solutions | `/en/services/electronics-engineering` |
+| Projects & Portfolio | `/en/projects` and `/en/projects/<id>` |
+| Team | `/en/team` |
+| Contact | `/en/contact` |
 
 ## Commands
 
 ```bash
 npm install
 npm run dev        # local dev server, http://localhost:5173/en
-npm run build      # type-check, build, prerender 28 pages, then write sitemap.xml and robots.txt into dist/
+npm run build      # type-check, build, prerender 38 pages + 404, then write sitemap.xml and robots.txt into dist/
 node scripts/serve.mjs   # preview dist/ on http://localhost:4173, the way Cloudflare serves it
 npm run deploy     # build + npx wrangler deploy (run `npx wrangler login` once first)
 ```
@@ -24,7 +43,7 @@ npm run deploy     # build + npx wrangler deploy (run `npx wrangler login` once 
 | Email, **WhatsApp number**, phone, social links, form endpoint, site URL | `src/config/site.ts` |
 | Case studies (published projects) | `src/data/projects.json` |
 | Team members | `src/data/team.json` |
-| Services | `src/data/services.ts` |
+| Services (the five service lines, their pages and related projects) | `src/data/services.ts` |
 | Process, industries, FAQ, values, tech marquee | `src/data/content.ts` |
 | All interface text (EN + AR) | `src/i18n/ui.ts` |
 | Page titles and descriptions for Google | `src/seo.ts` |

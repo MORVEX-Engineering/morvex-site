@@ -1,12 +1,14 @@
 import { useEffect, useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
-import { ArrowUpRight, Languages, Menu, X } from 'lucide-react';
+import { ArrowUpRight, ChevronDown, Languages, Menu, X } from 'lucide-react';
 import { switchLangPath, useLang } from '../i18n';
 import { whatsappUrl } from '../config/site';
+import { services } from '../data/services';
+import { ServiceIcon } from './ServiceIcon';
 import { WhatsAppIcon } from './Icons';
 
 export function Navbar() {
-  const { t, p, other } = useLang();
+  const { t, p, tr, other } = useLang();
   const { pathname } = useLocation();
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
@@ -46,11 +48,31 @@ export function Navbar() {
           </span>
         </Link>
         <nav className="nav__links" aria-label="Main">
-          {links.map((l) => (
-            <NavLink key={l.to} to={l.to} className={({ isActive }) => (isActive ? 'active' : undefined)}>
-              {l.label}
-            </NavLink>
-          ))}
+          {links.map((l) =>
+            l.to === p('/services') ? (
+              <div key={l.to} className="nav__drop">
+                <NavLink to={l.to} className={({ isActive }) => (isActive ? 'active' : undefined)} aria-haspopup="true">
+                  {l.label}
+                  <ChevronDown className="nav__chev" />
+                </NavLink>
+                <div className="nav__menu">
+                  {services.map((s) => (
+                    <NavLink key={s.id} to={p(`/services/${s.id}`)} className={({ isActive }) => `nav__item${isActive ? ' active' : ''}`}>
+                      <ServiceIcon icon={s.icon} />
+                      <span>
+                        <b>{tr(s.short)}</b>
+                        <small>{tr(s.summary)}</small>
+                      </span>
+                    </NavLink>
+                  ))}
+                </div>
+              </div>
+            ) : (
+              <NavLink key={l.to} to={l.to} className={({ isActive }) => (isActive ? 'active' : undefined)}>
+                {l.label}
+              </NavLink>
+            ),
+          )}
         </nav>
         <div className="nav__actions">
           <Link to={switchLangPath(pathname, other)} className="lang-btn" aria-label={t.nav.switchLabel} hrefLang={other} lang={other}>
@@ -72,9 +94,20 @@ export function Navbar() {
           {t.nav.home}
         </NavLink>
         {links.map((l) => (
-          <NavLink key={l.to} to={l.to} className={({ isActive }) => `m-link${isActive ? ' active' : ''}`} tabIndex={open ? 0 : -1}>
-            {l.label}
-          </NavLink>
+          <div key={l.to}>
+            <NavLink to={l.to} className={({ isActive }) => `m-link${isActive ? ' active' : ''}`} tabIndex={open ? 0 : -1}>
+              {l.label}
+            </NavLink>
+            {l.to === p('/services') && (
+              <div className="m-sub">
+                {services.map((s) => (
+                  <NavLink key={s.id} to={p(`/services/${s.id}`)} className={({ isActive }) => (isActive ? 'active' : undefined)} tabIndex={open ? 0 : -1}>
+                    {tr(s.short)}
+                  </NavLink>
+                ))}
+              </div>
+            )}
+          </div>
         ))}
         <div className="btn-row">
           <Link to={p('/contact')} className="btn btn--primary" tabIndex={open ? 0 : -1}>

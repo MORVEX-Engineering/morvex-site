@@ -1,6 +1,7 @@
 import { site } from './config/site';
 import { isLang, type Lang } from './i18n';
 import { getProject, projects } from './data/projects';
+import { getService, services } from './data/services';
 
 export interface Meta {
   lang: Lang;
@@ -15,21 +16,21 @@ export interface Meta {
 const pages: Record<string, Record<Lang, { title: string; description: string }>> = {
   '': {
     en: {
-      title: 'MORVEX — Electronics, Embedded, Robotics & Software Engineering Company in Egypt',
-      description: 'MORVEX designs electronics, PCBs, firmware, mechanical products, robots, software and AI as one system — from idea to working product. Free first consultation.',
+      title: 'MORVEX — Engineering the Future | Robotics, Embedded Systems, AI & Software Engineering',
+      description: 'MORVEX is an Egyptian engineering company for robotics & automation, embedded systems, AI & computer vision, software development and electronics — from idea to working product.',
     },
     ar: {
-      title: 'MORVEX — شركة هندسة إلكترونيات وأنظمة مدمجة وروبوتات وبرمجيات في مصر',
-      description: 'تصمم MORVEX الإلكترونيات ولوحات PCB والبرمجيات المدمجة والمنتجات الميكانيكية والروبوتات والسوفت وير والذكاء الاصطناعي كنظام واحد — من الفكرة إلى منتج يعمل. استشارة أولى مجانية.',
+      title: 'MORVEX — نهندس المستقبل | الروبوتات والأنظمة المدمجة والذكاء الاصطناعي والبرمجيات',
+      description: 'MORVEX شركة هندسية مصرية في الروبوتات والأتمتة والأنظمة المدمجة والذكاء الاصطناعي والرؤية الحاسوبية وتطوير البرمجيات والإلكترونيات — من الفكرة إلى منتج يعمل.',
     },
   },
   services: {
-    en: { title: 'Engineering Services — Embedded, PCB, Product Design, Robotics, AI & Software | MORVEX', description: 'Embedded systems & IoT, PCB design, product and mechanical design, robotics & automation, AI & computer vision, web and mobile apps — delivered with complete engineering files.' },
-    ar: { title: 'الخدمات الهندسية — أنظمة مدمجة وPCB وتصميم منتجات وروبوتات وذكاء اصطناعي وبرمجيات | MORVEX', description: 'الأنظمة المدمجة وإنترنت الأشياء، تصميم لوحات PCB، التصميم الصناعي والميكانيكي، الروبوتات والأتمتة، الذكاء الاصطناعي، تطبيقات الويب والموبايل — مع تسليم ملفات هندسية كاملة.' },
+    en: { title: 'Engineering Services — Robotics, Embedded Systems, AI, Software & Electronics | MORVEX', description: 'Robotics & automation, embedded systems & IoT, AI & computer vision, software development, and electronics & engineering solutions — delivered with complete engineering files.' },
+    ar: { title: 'الخدمات الهندسية — الروبوتات والأنظمة المدمجة والذكاء الاصطناعي والبرمجيات والإلكترونيات | MORVEX', description: 'الروبوتات والأتمتة، الأنظمة المدمجة وإنترنت الأشياء، الذكاء الاصطناعي والرؤية الحاسوبية، تطوير البرمجيات، والإلكترونيات والحلول الهندسية — مع تسليم ملفات هندسية كاملة.' },
   },
   projects: {
-    en: { title: 'Projects & Case Studies | MORVEX', description: 'Case studies of products, prototypes and systems engineered by MORVEX: restaurant paging system, smart BMS, adaptive headlamp ECU, hotel service robot, welding robot and more.' },
-    ar: { title: 'المشاريع ودراسات الحالة | MORVEX', description: 'دراسات حالة لمنتجات ونماذج أولية وأنظمة صممتها MORVEX: نظام بيجر للمطاعم، نظام إدارة بطاريات ذكي، كشاف سيارة متكيف، روبوت خدمة فندقي، روبوت لحام والمزيد.' },
+    en: { title: 'Projects & Portfolio — Engineering Case Studies | MORVEX', description: 'Case studies of products, prototypes and systems engineered by MORVEX: restaurant paging system, smart BMS, adaptive headlamp ECU, hotel service robot, welding robot and more.' },
+    ar: { title: 'المشاريع وسابقة الأعمال — دراسات حالة هندسية | MORVEX', description: 'دراسات حالة لمنتجات ونماذج أولية وأنظمة صممتها MORVEX: نظام بيجر للمطاعم، نظام إدارة بطاريات ذكي، كشاف سيارة متكيف، روبوت خدمة فندقي، روبوت لحام والمزيد.' },
   },
   team: {
     en: { title: 'Our Team — Embedded, Hardware, Software & Robotics Engineers | MORVEX', description: 'Meet the MORVEX engineers: embedded systems & PCB, industrial automation, robotics & ROS, full-stack, frontend, mobile and biomedical engineering.' },
@@ -52,6 +53,13 @@ const notFound = {
 
 const abs = (path: string) => `${site.url}${path}`;
 
+const crumbsLd = (items: { name: string; path: string }[]): object => ({
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: items.map((it, i) => ({ '@type': 'ListItem', position: i + 1, name: it.name, item: abs(it.path) })),
+});
+const crumbLabels = { en: { home: 'Home', services: 'Services', projects: 'Projects' }, ar: { home: 'الرئيسية', services: 'الخدمات', projects: 'المشاريع' } };
+
 export function organizationLd(): object {
   const sameAs = Object.values(site.social).filter(Boolean);
   return {
@@ -64,6 +72,8 @@ export function organizationLd(): object {
     ...(site.phoneDisplay ? { telephone: site.phoneDisplay } : {}),
     address: { '@type': 'PostalAddress', addressCountry: 'EG' },
     slogan: site.tagline.en,
+    description: 'Engineering company for robotics & automation, embedded systems, AI & computer vision, software development and electronics & engineering solutions.',
+    knowsAbout: services.map((s) => s.title.en),
     ...(sameAs.length ? { sameAs } : {}),
   };
 }
@@ -82,6 +92,32 @@ export function buildMeta(pathname: string): Meta {
   if (rest.length === 0) {
     ({ title, description } = pages[''][lang]);
     jsonLd.push(organizationLd(), { '@context': 'https://schema.org', '@type': 'WebSite', name: 'MORVEX', url: site.url, inLanguage: lang });
+  } else if (rest[0] === 'services' && rest[1]) {
+    const s = getService(rest[1]);
+    if (s) {
+      title = s.seo.title[lang];
+      description = s.seo.description[lang];
+      const c = crumbLabels[lang];
+      jsonLd.push(
+        {
+          '@context': 'https://schema.org',
+          '@type': 'Service',
+          name: s.title[lang],
+          serviceType: s.title.en,
+          description: s.summary[lang],
+          inLanguage: lang,
+          url: abs(`/${lang}/services/${s.id}`),
+          provider: { '@type': 'Organization', name: 'MORVEX', url: site.url, email: site.email },
+          areaServed: ['EG', 'Middle East', 'Europe'],
+          keywords: s.tech.join(', '),
+        },
+        crumbsLd([
+          { name: c.home, path: `/${lang}` },
+          { name: c.services, path: `/${lang}/services` },
+          { name: s.short[lang], path: `/${lang}/services/${s.id}` },
+        ]),
+      );
+    }
   } else if (rest[0] === 'projects' && rest[1]) {
     const p = getProject(rest[1]);
     if (p) {
@@ -97,7 +133,11 @@ export function buildMeta(pathname: string): Meta {
         creator: { '@type': 'Organization', name: 'MORVEX', url: site.url },
         ...(p.images[0] ? { image } : {}),
         keywords: p.tech.join(', '),
-      });
+      }, crumbsLd([
+        { name: crumbLabels[lang].home, path: `/${lang}` },
+        { name: crumbLabels[lang].projects, path: `/${lang}/projects` },
+        { name: p.title[lang], path: `/${lang}/projects/${p.id}` },
+      ]));
     }
   } else if (rest.length === 1 && pages[rest[0]]) {
     ({ title, description } = pages[rest[0]][lang]);
@@ -109,6 +149,7 @@ export function buildMeta(pathname: string): Meta {
 /** every route that is prerendered to static HTML */
 export function allRoutes(): string[] {
   const base = ['', '/services', '/projects', '/team', '/about', '/contact'];
+  const serviceRoutes = services.map((s) => `/services/${s.id}`);
   const projectRoutes = projects.map((p) => `/projects/${p.id}`);
-  return (['en', 'ar'] as Lang[]).flatMap((l) => [...base, ...projectRoutes].map((r) => `/${l}${r}`));
+  return (['en', 'ar'] as Lang[]).flatMap((l) => [...base, ...serviceRoutes, ...projectRoutes].map((r) => `/${l}${r}`));
 }

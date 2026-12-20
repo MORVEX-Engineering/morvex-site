@@ -41,7 +41,7 @@ export const site: SiteConfig = {
     linkedin: '',
     facebook: '',
     instagram: '',
-    github: '',
+    github: 'https://github.com/MORVEX-Engineering',
     youtube: '',
   },
 };

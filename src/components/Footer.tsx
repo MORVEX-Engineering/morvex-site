@@ -52,7 +52,7 @@ export function Footer() {
             <ul>
               {services.map((s) => (
                 <li key={s.id}>
-                  <Link to={`${p('/services')}#${s.id}`}>{tr(s.short)}</Link>
+                  <Link to={p(`/services/${s.id}`)}>{tr(s.short)}</Link>
                 </li>
               ))}
             </ul>
