@@ -988,7 +988,9 @@
       "ar": []
     },
     "metrics": [],
-    "images": [],
+    "images": [
+      "/images/projects/ivision-1"
+    ],
     "limited": true,
     "featured": false
   },
