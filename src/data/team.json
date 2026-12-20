@@ -44,6 +44,97 @@
     }
   },
   {
+    "id": "rana-alaa",
+    "name": {
+      "en": "Rana Alaa",
+      "ar": "رنا علاء"
+    },
+    "role": {
+      "en": "Director & Mechatronics Engineer",
+      "ar": "مديرة ومهندسة ميكاترونكس"
+    },
+    "discipline": "management",
+    "bio": {
+      "en": "Rana is a director of MORVEX alongside the founder and a mechatronics engineer. Her work spans AI, robotics, embedded systems, computer vision, IoT and automation, with one goal: turning ideas into real-world products.",
+      "ar": "رنا مديرة في MORVEX مع المؤسس ومهندسة ميكاترونكس. تمتد خبرتها عبر الذكاء الاصطناعي والروبوتات والأنظمة المدمجة والرؤية الحاسوبية وإنترنت الأشياء والأتمتة، بهدف واحد: تحويل الأفكار إلى منتجات حقيقية."
+    },
+    "skills": [
+      "Robotics",
+      "Embedded systems",
+      "Computer vision",
+      "AI",
+      "IoT",
+      "Automation"
+    ],
+    "highlights": {
+      "en": [
+        "Directs MORVEX together with the founder",
+        "Mechatronics engineer working across AI, robotics, embedded systems and IoT"
+      ],
+      "ar": [
+        "تدير MORVEX مع المؤسس",
+        "مهندسة ميكاترونكس تعمل في الذكاء الاصطناعي والروبوتات والأنظمة المدمجة وإنترنت الأشياء"
+      ]
+    },
+    "education": {
+      "en": "Mechatronics engineering",
+      "ar": "هندسة الميكاترونكس"
+    },
+    "links": {
+      "github": "https://github.com/ranaalaa2455-oss"
+    }
+  },
+  {
+    "id": "ahmed-maher-ibrahim",
+    "name": {
+      "en": "Ahmed Maher Ibrahim",
+      "ar": "أحمد ماهر إبراهيم"
+    },
+    "role": {
+      "en": "Technical Team Lead: Embedded, Mechanical & Software",
+      "ar": "قائد الفريق التقني: الأنظمة المدمجة والميكانيكا والبرمجيات"
+    },
+    "discipline": "management",
+    "bio": {
+      "en": "Ahmed leads MORVEX's technical team across embedded systems, mechanical design and software. He is a mechatronics engineer with more than nine years of programming experience, and he takes projects from the electronics and mechanics of a device to the backend services, databases, cloud deployment and dashboards that run it.",
+      "ar": "أحمد يقود الفريق التقني في MORVEX في الأنظمة المدمجة والتصميم الميكانيكي والبرمجيات. مهندس ميكاترونكس بخبرة برمجية تزيد على تسع سنوات، ويتابع المشروع من إلكترونيات الجهاز وميكانيكاه حتى خدمات الـ Backend وقواعد البيانات والنشر السحابي ولوحات التحكم التي تشغّله."
+    },
+    "skills": [
+      "Technical leadership",
+      "Embedded systems",
+      "Mechanical design",
+      "Python",
+      "TypeScript / Node.js",
+      "React / Next.js",
+      "Django / FastAPI",
+      "PostgreSQL / MongoDB",
+      "Docker / Kubernetes",
+      "AWS / Azure / GCP",
+      "REST / GraphQL",
+      "Kafka / RabbitMQ",
+      "Business automation"
+    ],
+    "highlights": {
+      "en": [
+        "Leads the MORVEX technical team on embedded, mechanical and software projects",
+        "9+ years of software development across frontend, backend, APIs and databases",
+        "Builds dashboards, management and accounting systems, e-commerce platforms and tracking tools",
+        "Automation: lead systems, data processing, API integrations and always-on scheduled jobs"
+      ],
+      "ar": [
+        "يقود الفريق التقني في MORVEX في مشاريع الأنظمة المدمجة والميكانيكا والبرمجيات",
+        "أكثر من 9 سنوات في تطوير البرمجيات: الواجهات والـ Backend والـ APIs وقواعد البيانات",
+        "يبني لوحات تحكم وأنظمة إدارة ومحاسبة ومنصات تجارة إلكترونية وأنظمة تتبع",
+        "أتمتة: أنظمة العملاء المحتملين ومعالجة البيانات وربط الـ APIs والمهام المجدولة التي تعمل باستمرار"
+      ]
+    },
+    "education": {
+      "en": "Mechatronics engineering",
+      "ar": "هندسة الميكاترونكس"
+    },
+    "links": {}
+  },
+  {
     "id": "esraa-ali-shawky",
     "name": {
       "en": "Esraa Ali Shawky",
@@ -237,51 +328,6 @@
     "links": {
       "linkedin": "https://www.linkedin.com/in/omar-mohamed-42a342250"
     }
-  },
-  {
-    "id": "ahmed-maher-ibrahim",
-    "name": {
-      "en": "Ahmed Maher Ibrahim",
-      "ar": "أحمد ماهر إبراهيم"
-    },
-    "role": {
-      "en": "Senior Full-Stack Developer",
-      "ar": "مطور Full-Stack أول"
-    },
-    "discipline": "software-web",
-    "bio": {
-      "en": "Ahmed is a senior full-stack developer with more than nine years of programming experience and a mechatronics engineering background. He builds complete web applications, from responsive interfaces to backend services, APIs, databases, cloud deployment and business automation.",
-      "ar": "أحمد مطور Full-Stack أول بخبرة برمجية تزيد على تسع سنوات وخلفية في هندسة الميكاترونكس. يبني تطبيقات ويب متكاملة، من الواجهات المتجاوبة إلى خدمات الـ Backend والـ APIs وقواعد البيانات والنشر السحابي وأتمتة سير عمل الشركات."
-    },
-    "skills": [
-      "Python",
-      "TypeScript / Node.js",
-      "React / Next.js",
-      "Django / FastAPI",
-      "PostgreSQL / MongoDB",
-      "Docker / Kubernetes",
-      "AWS / Azure / GCP",
-      "REST / GraphQL",
-      "Kafka / RabbitMQ",
-      "Business automation"
-    ],
-    "highlights": {
-      "en": [
-        "9+ years of software development across frontend, backend, APIs and databases",
-        "Builds dashboards, management and accounting systems, e-commerce platforms and tracking tools",
-        "Automation: lead systems, data processing, API integrations and always-on scheduled jobs"
-      ],
-      "ar": [
-        "أكثر من 9 سنوات في تطوير البرمجيات: الواجهات والـ Backend والـ APIs وقواعد البيانات",
-        "يبني لوحات تحكم وأنظمة إدارة ومحاسبة ومنصات تجارة إلكترونية وأنظمة تتبع",
-        "أتمتة: أنظمة العملاء المحتملين ومعالجة البيانات وربط الـ APIs والمهام المجدولة التي تعمل باستمرار"
-      ]
-    },
-    "education": {
-      "en": "Mechatronics engineering",
-      "ar": "هندسة الميكاترونكس"
-    },
-    "links": {}
   },
   {
     "id": "rabie-yahia",

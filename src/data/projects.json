@@ -564,8 +564,16 @@
         }
       }
     ],
-    "images": [],
-    "featured": true
+    "images": [
+      "/images/projects/hotel-1",
+      "/images/projects/hotel-2",
+      "/images/projects/hotel-3"
+    ],
+    "featured": true,
+    "imageNote": {
+      "en": "Renders of MORVEX's v3 CAD concept assembly, showing the order drawer, keypad, E-stop and LED lighting. The drivetrain, sensors and dimensions of the robot being built follow the specification on this page.",
+      "ar": "صور مُولَّدة من نموذج CAD المفاهيمي v3 الذي أعدّته MORVEX، وتُظهر درج الطلبات ولوحة المفاتيح وزر الطوارئ والإضاءة. أما منظومة الحركة والحساسات وأبعاد الروبوت الجاري تنفيذه فتتبع المواصفات المذكورة في هذه الصفحة."
+    }
   },
   {
     "id": "pocket-miswak-holder",
@@ -699,6 +707,135 @@
     "featured": true
   },
   {
+    "id": "remi-micromouse-board",
+    "title": {
+      "en": "Remi V5 — Micromouse Robot Main Board",
+      "ar": "Remi V5 — اللوحة الرئيسية لروبوت Micromouse"
+    },
+    "category": "embedded-iot",
+    "industry": {
+      "en": "Robotics / Education & competitions",
+      "ar": "الروبوتات / التعليم والمسابقات"
+    },
+    "client": {
+      "en": "Robotics client (micromouse robot), Egypt",
+      "ar": "عميل في مجال الروبوتات (روبوت Micromouse)، مصر"
+    },
+    "status": "design-ready",
+    "year": "2026",
+    "summary": {
+      "en": "The main circuit board for a maze-solving micromouse robot: an STM32 Blue Pill, an MPU-6050 IMU, four infrared wall sensors, two encoder gear-motors and a protected 3S battery input on one 82 × 97 mm two-layer board. MORVEX delivered a complete, verified production package and safe bring-up firmware; the design is ready for a first prototype batch.",
+      "ar": "اللوحة الإلكترونية الرئيسية لروبوت Micromouse يحل المتاهات: متحكم STM32 Blue Pill وحساس حركة MPU-6050 وأربعة حساسات أشعة تحت حمراء لرصد الجدران ومحركان بتروس وإنكودر ومدخل بطارية 3S محمي، كلها على لوحة ثنائية الطبقات مقاسها 82 × 97 مم. سلّمت MORVEX حزمة تصنيع كاملة ومراجَعة مع برنامج تشغيل أولي آمن، والتصميم جاهز لأول دفعة نماذج."
+    },
+    "challenge": {
+      "en": "A micromouse has to pack a controller, sensing, motor drive and power into a small board that fits the chassis, using parts that are actually in stock locally. The earlier revision relied on hard-to-source parts and had no battery protection, and a 3S Li-ion pack driving 6 V motors can damage the motors or the board on the very first power-up if anything is wired wrong.",
+      "ar": "يجب أن يجمع روبوت Micromouse المتحكم والحساسات وقيادة المحركات والتغذية في لوحة صغيرة تناسب الهيكل، باستخدام قطع متوفرة فعلًا في السوق المحلي. وكانت المراجعة السابقة تعتمد على قطع يصعب توفيرها ولا تحتوي على حماية للبطارية، كما أن بطارية ليثيوم 3S تقود محركات 6 فولت قد تُتلف المحركات أو اللوحة من أول تشغيل إذا كان هناك أي خطأ في التوصيل."
+    },
+    "solution": {
+      "en": "MORVEX redesigned the board in KiCad 9 around commonly stocked parts: an L293D motor driver, an L7805 regulator, 940 nm IR photodiodes with IR emitters, and JGA12-N20 encoder motors. The battery input gained a resettable PPTC fuse, a power switch, reverse-polarity protection with an SR360 diode, an SMAJ13A TVS diode and a voltage divider for battery sensing, plus motor-off pull-downs, USB/5 V isolation and a transistor-driven buzzer. The schematic, PCB, footprints and all 215 pin and net assignments were cross-checked, and a local source was confirmed for every part. The safe bring-up firmware (STM32duino) keeps the motors disarmed at reset, caps PWM duty at 60%, stops any motor command after two seconds and cuts out below 9.9 V, so the first board can be tested step by step without risk.",
+      "ar": "أعادت MORVEX تصميم اللوحة على KiCad 9 حول قطع متوفرة بكثرة: مشغّل محركات L293D، ومنظم جهد L7805، وثنائيات ضوئية للأشعة تحت الحمراء بطول موجي 940 نانومتر مع مرسلات IR، ومحركات JGA12-N20 بإنكودر. وأُضيف إلى مدخل البطارية فيوز PPTC قابل لإعادة الضبط، ومفتاح تشغيل، وحماية من عكس القطبية بثنائي SR360، وثنائي TVS طراز SMAJ13A، ومقسّم جهد لقياس البطارية، إلى جانب مقاومات تُبقي المحركات متوقفة، وعزل بين USB و5 فولت، وبازر يقوده ترانزستور. وروجعت المخططات واللوحة والبصمات وكل توصيلات الأطراف والشبكات البالغة 215 توصيلة، وتأكدنا من وجود مصدر محلي لكل قطعة. أما برنامج التشغيل الأولي الآمن (STM32duino) فيُبقي المحركات معطّلة عند إعادة التشغيل، ويحد نسبة PWM عند 60%، ويوقف أي أمر للمحرك بعد ثانيتين، ويفصل عند انخفاض الجهد عن 9.9 فولت، بحيث يمكن اختبار أول لوحة خطوة بخطوة دون مخاطرة."
+    },
+    "features": {
+      "en": [
+        "Compact 82 × 97 mm two-layer FR-4 board shaped to the robot chassis",
+        "STM32F103 Blue Pill controller with an MPU-6050 IMU",
+        "Four 940 nm infrared wall sensors with matching IR emitters",
+        "Dual N20 encoder gear-motors on an L293D driver",
+        "Protected 3S battery input: PPTC fuse, reverse-polarity and TVS protection, battery sensing",
+        "Safe bring-up firmware with a serial test console for power, sensors, IMU, LEDs, buzzer and motors"
+      ],
+      "ar": [
+        "لوحة FR-4 مدمجة ثنائية الطبقات بمقاس 82 × 97 مم مصممة على شكل هيكل الروبوت",
+        "متحكم STM32F103 Blue Pill مع حساس حركة MPU-6050",
+        "أربعة حساسات أشعة تحت حمراء 940 نانومتر لرصد الجدران مع مرسلات IR مطابقة",
+        "محركان N20 بتروس وإنكودر على مشغّل L293D",
+        "مدخل بطارية 3S محمي: فيوز PPTC وحماية من عكس القطبية وثنائي TVS وقياس للبطارية",
+        "برنامج تشغيل أولي آمن مع واجهة اختبار تسلسلية للتغذية والحساسات وحساس الحركة والليدات والبازر والمحركات"
+      ]
+    },
+    "tech": [
+      "KiCad 9",
+      "STM32F103 (Blue Pill)",
+      "MPU-6050",
+      "L293D",
+      "L7805",
+      "N20 encoder motors",
+      "940 nm IR sensors",
+      "STM32duino",
+      "SWD"
+    ],
+    "deliverables": {
+      "en": [
+        "KiCad 9 project: annotated schematic, PCB and local symbol and footprint libraries",
+        "Fabrication files: Gerbers, separate PTH/NPTH drills, IPC-D-356 netlist and placement file",
+        "Millimetre DXF outlines and 1:1 PDF prints",
+        "Sourced bill of materials and pin map",
+        "Assembly and first-article test guide",
+        "Compiled safe bring-up firmware with source"
+      ],
+      "ar": [
+        "مشروع KiCad 9: مخطط موثّق ولوحة ومكتبات رموز وبصمات محلية",
+        "ملفات التصنيع: Gerber وملفات ثقوب PTH وNPTH منفصلة وNetlist بصيغة IPC-D-356 وملف تركيب القطع",
+        "رسومات DXF بالمليمتر وملفات PDF بمقياس 1:1",
+        "قائمة مكونات بمصادر شراء وخريطة أطراف",
+        "دليل التجميع واختبار أول لوحة",
+        "برنامج تشغيل أولي آمن مُجمَّع مع الكود المصدري"
+      ]
+    },
+    "metrics": [
+      {
+        "value": "82 × 97 mm",
+        "label": {
+          "en": "two-layer board",
+          "ar": "لوحة ثنائية الطبقات"
+        }
+      },
+      {
+        "value": "0",
+        "label": {
+          "en": "ERC and DRC violations (KiCad 9.0.8)",
+          "ar": "مخالفات ERC وDRC (KiCad 9.0.8)"
+        }
+      },
+      {
+        "value": "74",
+        "label": {
+          "en": "components",
+          "ar": "مكوّنًا"
+        }
+      },
+      {
+        "value": "161 + 14",
+        "label": {
+          "en": "plated + non-plated holes",
+          "ar": "ثقبًا مطليًا + غير مطلي"
+        }
+      },
+      {
+        "value": "60%",
+        "label": {
+          "en": "PWM duty limit in bring-up firmware",
+          "ar": "الحد الأقصى لنسبة PWM في برنامج التشغيل الأولي"
+        }
+      },
+      {
+        "value": "9.9 V",
+        "label": {
+          "en": "low-battery motor cutoff",
+          "ar": "فصل المحركات عند انخفاض البطارية"
+        }
+      }
+    ],
+    "images": [
+      "/images/projects/remi-1",
+      "/images/projects/remi-2"
+    ],
+    "imageNote": {
+      "en": "KiCad 3D renders of the V5 board (top and bottom sides). The board has not been fabricated yet; a small prototype batch comes next.",
+      "ar": "صور ثلاثية الأبعاد من KiCad للوحة V5 (الوجه العلوي والسفلي). لم تُصنَّع اللوحة بعد، والخطوة التالية دفعة نماذج صغيرة."
+    }
+  },
+  {
     "id": "machine-guardian",
     "title": {
       "en": "Machine Guardian: Vibration & Temperature Condition Monitor",
@@ -827,8 +964,8 @@
     "status": "proposal",
     "year": "2026",
     "summary": {
-      "en": "A six-axis welding robot designed to be built locally for Egyptian factories, with 1.4 m reach, 6 kg wrist payload and an in-house EtherCAT controller with an Arabic/English teach tablet. MORVEX produced the engineering concept, controller architecture and a full sourcing and cost-down study aimed at bringing robotic welding within reach of local manufacturers.",
-      "ar": "روبوت لحام بستة محاور مصمَّم ليُصنَّع محليًا للمصانع المصرية، بمدى 1.4 متر وحمولة 6 كجم عند الرسغ، مع وحدة تحكم EtherCAT مطوّرة داخليًا ولوحة تعليم بواجهة عربية وإنجليزية. وأعدّت MORVEX المفهوم الهندسي ومعمارية التحكم ودراسة كاملة للتوريد وخفض التكلفة لتقريب اللحام الروبوتي من المصنّعين المحليين."
+      "en": "A six-axis welding robot designed to be built locally for Egyptian factories, with 1.4 m reach, 6 kg wrist payload and an in-house EtherCAT controller with an Arabic/English teach tablet. MORVEX produced the engineering concept, controller architecture and a full sourcing and cost-down study aimed at bringing robotic welding within reach of local manufacturers. All figures are preliminary design targets.",
+      "ar": "روبوت لحام بستة محاور مصمَّم ليُصنَّع محليًا للمصانع المصرية، بمدى 1.4 متر وحمولة 6 كجم عند الرسغ، مع وحدة تحكم EtherCAT مطوّرة داخليًا ولوحة تعليم بواجهة عربية وإنجليزية. وأعدّت MORVEX المفهوم الهندسي ومعمارية التحكم ودراسة كاملة للتوريد وخفض التكلفة لتقريب اللحام الروبوتي من المصنّعين المحليين. وكل الأرقام أهداف تصميم مبدئية."
     },
     "challenge": {
       "en": "Imported welding robots are costly to land and support in Egypt, and no local seller publishes prices. The partner wanted a robot it could fabricate and service locally without compromising on precision reducers, synchronised six-axis motion or industrial-grade safety.",
@@ -845,7 +982,9 @@
         "Teach-and-play programming with linear, circular and weaving moves",
         "Arabic/English 10-inch IP65 teach tablet",
         "Hardware safety chain: STO, dual-channel relay, three-position enable (PL d / Cat 3 target)",
-        "Direct welder integration: arc on/off, wire-stick and torch-collision signals"
+        "Direct welder integration: arc on/off, wire-stick and torch-collision signals",
+        "Preliminary joint ranges: J1 ±170°, J2 −90°/+150°, J3 −80°/+180°, J4 ±170°, J5 ±135°, J6 ±360°",
+        "AC servos from 0.1 to 1.5 kW, with holding brakes on J1, J2, J3 and J5"
       ],
       "ar": [
         "ذراع مفصلية بستة محاور: مدى 1.4 متر وحمولة 6 كجم عند الرسغ",
@@ -853,7 +992,9 @@
         "برمجة بالتعليم والتشغيل مع حركات خطية ودائرية وتذبذبية",
         "لوحة تعليم 10 بوصات بمعيار IP65 وواجهة عربية وإنجليزية",
         "سلسلة أمان بالعتاد: STO ومُرحّل أمان ثنائي القناة ومفتاح تمكين ثلاثي الأوضاع (المستهدف PL d / Cat 3)",
-        "تكامل مباشر مع ماكينة اللحام: بدء القوس وإيقافه واكتشاف التصاق السلك وتصادم الشعلة"
+        "تكامل مباشر مع ماكينة اللحام: بدء القوس وإيقافه واكتشاف التصاق السلك وتصادم الشعلة",
+        "نطاقات المفاصل المبدئية: J1 ±170°، وJ2 من −90° إلى +150°، وJ3 من −80° إلى +180°، وJ4 ±170°، وJ5 ±135°، وJ6 ±360°",
+        "محركات سيرفو AC من 0.1 إلى 1.5 كيلوواط، مع فرامل تثبيت على J1 وJ2 وJ3 وJ5"
       ]
     },
     "tech": [
@@ -907,6 +1048,13 @@
         }
       },
       {
+        "value": "≈600 / 620 mm",
+        "label": {
+          "en": "upper arm / forearm length (preliminary)",
+          "ar": "طول الذراع العلوي / الساعد (مبدئي)"
+        }
+      },
+      {
         "value": "±0.1 mm",
         "label": {
           "en": "repeatability target",
@@ -944,6 +1092,225 @@
     ],
     "images": [],
     "featured": true
+  },
+  {
+    "id": "tennis-ball-launcher",
+    "title": {
+      "en": "Remote-Controlled Tennis Ball Launcher",
+      "ar": "قاذف كرات تنس يعمل بالتحكم عن بُعد"
+    },
+    "category": "product-mechanical",
+    "industry": {
+      "en": "Sports & Recreation",
+      "ar": "الرياضة والترفيه"
+    },
+    "client": {
+      "en": "Private client (sports equipment), Egypt",
+      "ar": "عميل خاص (معدات رياضية)، مصر"
+    },
+    "status": "proposal",
+    "year": "2026",
+    "summary": {
+      "en": "A battery-powered launcher that fires a tennis ball about 10 m straight up at the press of a remote button, then re-cocks itself in about two seconds. It uses mechanics and relay logic only, with no microcontroller and no code. MORVEX handles the concept, the engineering and supervision of the build.",
+      "ar": "قاذف يعمل بالبطارية يطلق كرة التنس رأسيًا لارتفاع يقارب 10 أمتار بضغطة زر على الريموت، ثم يعيد شدّ نفسه في نحو ثانيتين، بالاعتماد على الميكانيكا ومنطق المُرحّلات فقط دون أي متحكم دقيق أو برمجة. تتولى MORVEX المفهوم والتصميم الهندسي والإشراف على التنفيذ."
+    },
+    "challenge": {
+      "en": "The client wanted a vertical-tube launcher that cocks itself, fires on a remote command and runs for at least four hours on battery, with no Arduino or programming of any kind. A solenoid alone moves only 1–2 cm and stores under 1 J, far too little to lift a ball even a metre.",
+      "ar": "أراد العميل قاذفًا بأنبوب رأسي يشدّ نفسه ذاتيًا ويطلق الكرة بأمر من الريموت ويعمل أربع ساعات على الأقل بالبطارية، دون Arduino أو أي برمجة. لكن الملف اللولبي (السولينويد) وحده لا يتحرك سوى 1–2 سم وطاقته أقل من 1 جول، وهي لا تكفي لرفع الكرة مترًا واحدًا."
+    },
+    "solution": {
+      "en": "MORVEX stores the shot energy in a compression spring. A self-locking 12 V worm-gear motor turns a cam that compresses the spring and holds it without drawing current. A remote press drives the cam past its release point and the ball is launched; a limit switch and an automotive relay then re-cock and stop the mechanism automatically, with dynamic braking for a repeatable 'ready' position. The design is backed by ballistics and energy calculations, and a Li-ion pack with a BMS is sized for more than four hours of use.",
+      "ar": "تخزّن MORVEX طاقة الإطلاق في نابض ضغط. ويدير محرك 12 فولت بترس دودي ذاتي القفل كامة تضغط النابض وتثبّته دون استهلاك تيار. وبضغطة على الريموت تتجاوز الكامة نقطة الإفلات فتنطلق الكرة؛ ثم يعيد مفتاح نهاية الشوط ومُرحّل سيارات شدّ الآلية وإيقافها تلقائيًا، مع فرملة ديناميكية لضمان وضع «جاهز» ثابت. ويستند التصميم إلى حسابات المقذوفات والطاقة، مع بطارية ليثيوم بدائرة حماية BMS تكفي لأكثر من أربع ساعات من الاستخدام."
+    },
+    "features": {
+      "en": [
+        "One press = one shot, with automatic re-cocking in about 2 s",
+        "Adjustable launch height (about 7–10 m)",
+        "No microcontroller: relay and limit-switch logic only",
+        "4+ hours of use per charge on a Li-ion pack with BMS",
+        "RF remote control with about 30 m range",
+        "Keyed arming switch and transport safety pin"
+      ],
+      "ar": [
+        "ضغطة واحدة = إطلاقة واحدة، مع إعادة شدّ تلقائية في نحو ثانيتين",
+        "ارتفاع إطلاق قابل للضبط (نحو 7–10 أمتار)",
+        "دون متحكم دقيق: منطق مُرحّلات ومفاتيح نهاية شوط فقط",
+        "أكثر من 4 ساعات استخدام في الشحنة الواحدة ببطارية ليثيوم مع BMS",
+        "تحكم لاسلكي بالريموت بمدى يقارب 30 مترًا",
+        "مفتاح تسليح بقفل ومسمار أمان للنقل"
+      ]
+    },
+    "tech": [
+      "Spring-and-cam energy storage",
+      "12 V self-locking worm-gear motor",
+      "Relay logic with dynamic braking (no MCU)",
+      "433 MHz RF remote",
+      "Li-ion battery with BMS",
+      "Ballistics and energy calculations"
+    ],
+    "deliverables": {
+      "en": [
+        "Concept, ballistics and energy calculations",
+        "Mechanism and motor specification",
+        "Relay control scheme",
+        "Acceptance-test plan: launch height, endurance, battery runtime and remote range",
+        "Engineering build file and supervision of the build"
+      ],
+      "ar": [
+        "المفهوم وحسابات المقذوفات والطاقة",
+        "مواصفات الآلية والمحرك",
+        "مخطط التحكم بالمُرحّلات",
+        "خطة اختبار القبول: ارتفاع الإطلاق والتحمّل وزمن تشغيل البطارية ومدى الريموت",
+        "ملف التنفيذ الهندسي والإشراف على التصنيع"
+      ]
+    },
+    "metrics": [
+      {
+        "value": "≈10 m",
+        "label": {
+          "en": "vertical launch height (design target)",
+          "ar": "ارتفاع الإطلاق الرأسي (هدف التصميم)"
+        }
+      },
+      {
+        "value": "≈2 s",
+        "label": {
+          "en": "automatic re-cock cycle (design target)",
+          "ar": "دورة إعادة الشدّ التلقائية (هدف التصميم)"
+        }
+      },
+      {
+        "value": "4+ h",
+        "label": {
+          "en": "battery runtime (design target)",
+          "ar": "زمن التشغيل بالبطارية (هدف التصميم)"
+        }
+      },
+      {
+        "value": "30 m",
+        "label": {
+          "en": "remote-control range",
+          "ar": "مدى التحكم عن بُعد"
+        }
+      },
+      {
+        "value": "0",
+        "label": {
+          "en": "microcontrollers or lines of code",
+          "ar": "متحكمات دقيقة أو أسطر برمجية"
+        }
+      }
+    ],
+    "images": []
+  },
+  {
+    "id": "agri-spraying-robot",
+    "title": {
+      "en": "Agricultural Spraying Robot — 50 L Design Study",
+      "ar": "روبوت رش زراعي — دراسة تصميم بخزان 50 لترًا"
+    },
+    "category": "robotics-automation",
+    "industry": {
+      "en": "Agriculture / Agritech",
+      "ar": "الزراعة / التقنيات الزراعية"
+    },
+    "client": {
+      "en": "Commercial agritech client, Egypt",
+      "ar": "عميل تجاري في التقنيات الزراعية، مصر"
+    },
+    "status": "proposal",
+    "summary": {
+      "en": "A design study for a battery-electric, four-wheel spraying robot that carries a 50-litre tank and a boom of eight individually switched nozzles, with live monitoring of tank level, line pressure, flow and battery. MORVEX prepared the system breakdown, drive analysis, spray circuit, safety concept and test plan; the robot has not been built yet.",
+      "ar": "دراسة تصميم لروبوت رش كهربائي بأربع عجلات يحمل خزانًا سعته 50 لترًا وعارضة بثماني فوهات يُتحكم في كل منها منفردة، مع مراقبة لحظية لمستوى الخزان وضغط الخط والتدفق والبطارية. أعدّت MORVEX تقسيم المنظومة وتحليل الدفع ودائرة الرش ومفهوم الأمان وخطة الاختبار، ولم يُصنَّع الروبوت بعد."
+    },
+    "challenge": {
+      "en": "Field spraying needs precise per-nozzle control and a vehicle that stays stable with about 50 kg of liquid on rough soil. The candidate 24 V motors ran at 300 RPM, four times the 75 RPM needed at the wheel, and key inputs such as loaded mass, wheel size, slope and battery chemistry were still open.",
+      "ar": "يحتاج الرش الحقلي إلى تحكم دقيق في كل فوهة، وإلى مركبة تبقى مستقرة وهي تحمل نحو 50 كجم من السائل على تربة غير ممهدة. وكانت محركات 24 فولت المرشحة تدور بسرعة 300 لفة في الدقيقة، أي أربعة أضعاف السرعة المطلوبة عند العجلة (75 لفة في الدقيقة)، بينما ظلت مدخلات أساسية مثل الوزن عند التحميل وقطر العجلات والميل وكيمياء البطارية غير محسومة."
+    },
+    "solution": {
+      "en": "MORVEX broke the system into a mechanical platform, electric drive, power and protection, embedded control, spray circuit, sensing and connectivity, and integration testing. For the speed problem it compared three routes to a 4:1 reduction (an add-on gearbox, an integrated gear-motor, or closed-loop PWM with encoders) and corrected the assumption that torque and power stay constant. The spray line runs from tank to strainer, pump, pressure sensor with regulator and relief, filter and manifold, then out through eight solenoid valves driven by an ESP32 via a MOSFET board with flyback protection, with optional GNSS and LTE telemetry. A hardware E-stop, a defined safe state on loss of link and water-only staged testing are part of the design.",
+      "ar": "قسّمت MORVEX المنظومة إلى منصة ميكانيكية، ودفع كهربائي، وطاقة وحماية، وتحكم مدمج، ودائرة رش، وحساسات واتصال، ثم اختبارات تكامل. ولمعالجة السرعة قارنت ثلاثة مسارات لتحقيق تخفيض 4:1 (علبة تروس إضافية، أو محرك بعلبة تروس مدمجة، أو تحكم PWM مغلق الحلقة بإنكودر)، وصحّحت افتراض ثبات العزم والقدرة. ويمر خط الرش من الخزان إلى المصفاة فالمضخة، ثم حساس الضغط مع المنظم وصمام التنفيس، فالفلتر والمانيفولد، وصولًا إلى ثمانية صمامات كهربائية يقودها متحكم ESP32 عبر لوحة MOSFET مزودة بحماية من الجهد العكسي، مع خيار للتتبع عبر GNSS والاتصال الخلوي LTE. ويتضمن التصميم زر إيقاف طوارئ عتاديًا، وحالة آمنة محددة عند فقد الاتصال، واختبارات مرحلية بالماء فقط."
+    },
+    "features": {
+      "en": [
+        "Eight solenoid nozzles with individual control",
+        "Tank level, line pressure and flow monitoring",
+        "Tank agitation and a dedicated bottom drain",
+        "Four-wheel 24 V electric drive with a closed-loop speed option",
+        "Local E-stop and fail-safe behaviour on loss of link",
+        "Optional GNSS and LTE remote monitoring"
+      ],
+      "ar": [
+        "ثماني فوهات بصمامات كهربائية يُتحكم في كل منها منفردة",
+        "مراقبة مستوى الخزان وضغط الخط والتدفق",
+        "تقليب محلول الخزان ومخرج صرف سفلي مستقل",
+        "دفع كهربائي رباعي بجهد 24 فولت مع خيار تحكم مغلق الحلقة في السرعة",
+        "إيقاف طوارئ محلي وحالة آمنة عند فقد الاتصال",
+        "مراقبة عن بُعد اختيارية عبر GNSS وLTE"
+      ]
+    },
+    "tech": [
+      "ESP32",
+      "24 V DC gear-motors",
+      "Motor drivers with encoder feedback",
+      "Solenoid valves",
+      "Line pressure sensor",
+      "Flow meter",
+      "Tank level sensor",
+      "MOSFET valve-driver board",
+      "Li-ion traction battery with BMS",
+      "GNSS",
+      "LTE / 4G"
+    ],
+    "deliverables": {
+      "en": [
+        "Engineering meeting pack (preliminary design)",
+        "Preliminary BOM with the specs still to confirm",
+        "Drive-speed reduction analysis",
+        "Safety and fail-safe concept",
+        "Staged test plan",
+        "Procurement checklist"
+      ],
+      "ar": [
+        "ملف اجتماع هندسي (تصميم مبدئي)",
+        "قائمة مكونات مبدئية بالمواصفات المطلوب تأكيدها",
+        "تحليل لتخفيض سرعة الدفع",
+        "تصور للسلامة والحالة الآمنة عند الأعطال",
+        "خطة اختبارات مرحلية",
+        "قائمة مراجعة المشتريات"
+      ]
+    },
+    "metrics": [
+      {
+        "value": "50 L",
+        "label": {
+          "en": "Spray tank capacity",
+          "ar": "سعة خزان الرش"
+        }
+      },
+      {
+        "value": "8",
+        "label": {
+          "en": "Individually controlled nozzles",
+          "ar": "فوهات يُتحكم في كل منها منفردة"
+        }
+      },
+      {
+        "value": "4:1",
+        "label": {
+          "en": "Drive reduction (300 → 75 RPM)",
+          "ar": "نسبة تخفيض الدفع (من 300 إلى 75 لفة في الدقيقة)"
+        }
+      },
+      {
+        "value": "24 V",
+        "label": {
+          "en": "Drive motor voltage",
+          "ar": "جهد محركات الدفع"
+        }
+      }
+    ],
+    "images": []
   },
   {
     "id": "i-vision",

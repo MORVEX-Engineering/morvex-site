@@ -186,7 +186,7 @@ export const services: Service[] = [
       ar: ['منتجات استهلاكية جاهزة للقوالب', 'أجهزة تعمل بالبطاريات وقابلة للشحن', 'لوحات PCB مخصصة للنماذج الأولية والدفعات التجريبية', 'الأجهزة الطبية والمساعدة'],
     },
     tech: ['KiCad', 'Altium', 'SolidWorks', 'Fusion 360', 'CadQuery', 'Li-Po charging', 'USB-C', 'DFM', 'Injection molding', '3D printing', 'Blender', 'STEP / DWG'],
-    projects: ['restaurant-paging-system', 'pocket-miswak-holder', 'smart-bms'],
+    projects: ['restaurant-paging-system', 'pocket-miswak-holder', 'remi-micromouse-board'],
     seo: {
       title: { en: 'Electronics, PCB & Product Engineering — Schematics, Enclosures, DFM | MORVEX', ar: 'هندسة الإلكترونيات ولوحات PCB والمنتجات — مخططات وأغلفة وتصميم للتصنيع | MORVEX' },
       description: {
