@@ -3,7 +3,7 @@ import { ArrowUpRight, BatteryCharging, Car, Check, CheckCircle2, Factory, Gradu
 import { useLang } from '../i18n';
 import { whatsappUrl } from '../config/site';
 import { services } from '../data/services';
-import { featuredProjects, projects } from '../data/projects';
+import { featuredProjects, groupOf, projects } from '../data/projects';
 import { team, initials } from '../data/team';
 import { faqs, industries, process, techMarquee, whyUs } from '../data/content';
 import { CtaBand, ProjectCard, SectionHead } from '../components/Blocks';
@@ -17,12 +17,16 @@ const industryIcons = { utensils: Utensils, factory: Factory, car: Car, heart: H
 export default function Home() {
   const { t, tr, p } = useLang();
   const wa = whatsappUrl(t.common.waHello);
-  const [lead, ...rest] = featuredProjects;
+  // lead + two more engineering projects + one software project, so both sides of the portfolio show
+  const eng = featuredProjects.filter((pr) => groupOf(pr.category) === 'engineering');
+  const sw = featuredProjects.filter((pr) => groupOf(pr.category) === 'software');
+  const [lead, ...restEng] = eng;
+  const rest = [...restEng.slice(0, 2), ...sw.slice(0, 1)];
   const stats = [
     { v: String(projects.length), l: t.home.statsProjects },
     { v: String(team.length), l: t.home.statsTeam },
     { v: String(services.length), l: t.home.statsDisciplines },
-    { v: '170+', l: t.home.statsPortfolio },
+    { v: '180+', l: t.home.statsPortfolio },
   ];
 
   return (

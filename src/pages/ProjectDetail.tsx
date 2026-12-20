@@ -1,8 +1,8 @@
 import { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
-import { ArrowUpRight, CheckCircle2, Lock, X } from 'lucide-react';
+import { ArrowUpRight, CheckCircle2, ExternalLink, Lock, X } from 'lucide-react';
 import { useLang } from '../i18n';
-import { categories, getProject, relatedProjects } from '../data/projects';
+import { categories, getProject, groupOf, groups, relatedProjects } from '../data/projects';
 import { CtaBand, ProjectCard, ProjectPlaceholder, StatusBadge } from '../components/Blocks';
 import { Reveal } from '../components/Reveal';
 import { Img } from '../components/Img';
@@ -28,7 +28,8 @@ export default function ProjectDetail() {
     { k: t.common.client, v: tr(pr.client) },
     { k: t.common.status, v: t.status[pr.status] },
     { k: pr.region ? t.common.region : t.common.year, v: pr.region ? tr(pr.region) : pr.year ?? '' },
-  ];
+  ].filter((f) => f.v);
+  const g = groupOf(pr.category);
 
   return (
     <>
@@ -36,6 +37,8 @@ export default function ProjectDetail() {
         <div className="container">
           <nav className="breadcrumb" aria-label="Breadcrumb">
             <Link to={p('/projects')}>{t.nav.projects}</Link>
+            <span aria-hidden="true">/</span>
+            <Link to={`${p('/projects')}#${g}`}>{tr(groups[g].title)}</Link>
             <span aria-hidden="true">/</span>
             <span>{tr(categories[pr.category])}</span>
           </nav>
@@ -150,6 +153,18 @@ export default function ProjectDetail() {
                       <span key={x} className="chip">
                         {x}
                       </span>
+                    ))}
+                  </div>
+                </div>
+              )}
+              {pr.links && pr.links.length > 0 && (
+                <div className="card">
+                  <h3>{t.caseStudy.links}</h3>
+                  <div className="cs-links">
+                    {pr.links.map((l) => (
+                      <a key={l.url} href={l.url} target="_blank" rel="noopener" className="btn btn--ghost btn--sm">
+                        {tr(l.label)} <ExternalLink />
+                      </a>
                     ))}
                   </div>
                 </div>

@@ -46,7 +46,7 @@ export const services: Service[] = [
       ar: ['روبوتات الخدمة في الفنادق والضيافة', 'خلايا اللحام ومناولة المواد', 'الماكينات الخاصة وأتمتة خطوط الإنتاج', 'أنظمة أمان الروبوتات والإشراف عليها'],
     },
     tech: ['ROS 2', 'Nav2', 'SLAM', 'LiDAR', 'EtherCAT', 'PREEMPT_RT Linux', 'Kinematics', 'AC servos', 'FOC motor control', 'PLC / HMI', 'Siemens TIA Portal', 'MQTT'],
-    projects: ['hotel-service-robot', 'mrx6-welding-robot'],
+    projects: ['hotel-service-robot', 'cnc-soldering-machine', 'automatic-roller-blind'],
     seo: {
       title: { en: 'Robotics & Automation Engineering — Service Robots, Robot Arms, PLC | MORVEX', ar: 'هندسة الروبوتات والأتمتة — روبوتات خدمة وأذرع روبوتية وPLC | MORVEX' },
       description: {
@@ -81,7 +81,7 @@ export const services: Service[] = [
       ar: ['أجهزة المطاعم والتجزئة', 'إدارة البطاريات ومراقبة الطاقة', 'إضاءة السيارات وشبكات CAN', 'مراقبة حالة الماكينات'],
     },
     tech: ['ESP32-S3', 'ESP32-C6', 'STM32', 'C / C++', 'FreeRTOS', 'AUTOSAR Classic', 'CAN 2.0B', 'Sub-GHz / LoRa', 'BLE', 'Wi-Fi', 'MQTT', 'AES-128 / CMAC'],
-    projects: ['restaurant-paging-system', 'smart-bms', 'adaptive-headlamp', 'machine-guardian'],
+    projects: ['restaurant-paging-system', 'smart-bms', 'adaptive-headlamp'],
     seo: {
       title: { en: 'Embedded Systems & IoT Development — ESP32, STM32, CAN, AUTOSAR | MORVEX', ar: 'تطوير الأنظمة المدمجة وإنترنت الأشياء — ESP32 وSTM32 وCAN وAUTOSAR | MORVEX' },
       description: {
@@ -116,7 +116,7 @@ export const services: Service[] = [
       ar: ['أنظمة مساعدة السائق والإضاءة المتكيفة', 'تقدير صحة البطاريات وحالتها', 'النظارات الذكية المساعدة', 'الفحص والمراقبة الصناعية'],
     },
     tech: ['YOLOv8', 'OpenCV', 'PyTorch', 'scikit-learn', 'LightGBM', 'CARLA', 'Python', 'FastAPI', 'Edge AI', 'Docker'],
-    projects: ['adaptive-headlamp', 'smart-bms', 'i-vision'],
+    projects: ['market-vision-ai', 'i-vision', 'smart-bms'],
     seo: {
       title: { en: 'AI & Computer Vision Development — Object Detection, Edge AI, Predictive Models | MORVEX', ar: 'تطوير الذكاء الاصطناعي والرؤية الحاسوبية — اكتشاف الأجسام وذكاء الأجهزة والنماذج التنبؤية | MORVEX' },
       description: {
@@ -139,8 +139,8 @@ export const services: Service[] = [
       ar: 'يحتاج الهاردوير إلى برمجيات يثق بها الناس. نبني الخوادم التي تجمع بيانات الأجهزة، ولوحات التحكم التي يتابعها المشغلون يوميًا، والتطبيقات التي يحملها العملاء، بواجهات عربية وإنجليزية وكود نظيف وموثق.',
     },
     items: {
-      en: ['Web apps and admin dashboards (React, TypeScript)', 'Backends and REST APIs (FastAPI, Node.js, .NET, Laravel)', 'Mobile apps (Flutter, React Native)', 'Device telemetry: MQTT ingestion, time-series storage and alerts', 'ERP, POS and business systems', 'Arabic / English interfaces with right-to-left support'],
-      ar: ['تطبيقات ويب ولوحات إدارة (React وTypeScript)', 'خوادم وواجهات REST API (FastAPI وNode.js و.NET وLaravel)', 'تطبيقات موبايل (Flutter وReact Native)', 'بيانات الأجهزة: استقبال MQTT وتخزين البيانات الزمنية والتنبيهات', 'أنظمة ERP ونقاط البيع وأنظمة الأعمال', 'واجهات بالعربية والإنجليزية مع دعم الاتجاه من اليمين لليسار'],
+      en: ['Web apps and admin dashboards (React, TypeScript)', 'Backends and REST APIs (FastAPI, Node.js, .NET, Laravel)', 'E-commerce stores and online payments (Next.js, Stripe, webhooks)', 'Mobile apps (Flutter, React Native)', 'Device telemetry: MQTT ingestion, time-series storage and alerts', 'ERP, POS and business systems', 'Arabic / English interfaces with right-to-left support'],
+      ar: ['تطبيقات ويب ولوحات إدارة (React وTypeScript)', 'خوادم وواجهات REST API (FastAPI وNode.js و.NET وLaravel)', 'متاجر إلكترونية ودفع أونلاين (Next.js وStripe وWebhooks)', 'تطبيقات موبايل (Flutter وReact Native)', 'بيانات الأجهزة: استقبال MQTT وتخزين البيانات الزمنية والتنبيهات', 'أنظمة ERP ونقاط البيع وأنظمة الأعمال', 'واجهات بالعربية والإنجليزية مع دعم الاتجاه من اليمين لليسار'],
     },
     deliver: {
       en: ['Source code & deployment', 'Admin panel and user roles', 'API documentation and automated tests', 'Maintenance & support plans'],
@@ -150,8 +150,8 @@ export const services: Service[] = [
       en: ['Fleet and device monitoring dashboards', 'Robot dispatch and reception consoles', 'Telemetry backends for IoT products', 'Business and operations platforms'],
       ar: ['لوحات متابعة الأجهزة والأساطيل', 'لوحات توجيه الروبوتات وأنظمة الاستقبال', 'خوادم بيانات لمنتجات إنترنت الأشياء', 'منصات الأعمال والعمليات'],
     },
-    tech: ['React', 'TypeScript', 'FastAPI', 'Python', 'Node.js', '.NET', 'Laravel', 'Flutter', 'PostgreSQL', 'SQLite', 'Docker', 'MQTT'],
-    projects: ['smart-bms', 'hotel-service-robot', 'machine-guardian'],
+    tech: ['React', 'Next.js', 'TypeScript', 'Node.js', 'NestJS', 'FastAPI', 'Python', '.NET', 'Laravel', 'Flutter', 'Prisma', 'PostgreSQL', 'SQLite', 'Stripe', 'Docker', 'MQTT'],
+    projects: ['sprintly-sneaker-store', 'arabic-rtl-storefronts', 'restaurant-pos-accounting'],
     seo: {
       title: { en: 'Software Development — Web Apps, Dashboards, APIs & Mobile | MORVEX', ar: 'تطوير البرمجيات — تطبيقات ويب ولوحات تحكم وواجهات API وموبايل | MORVEX' },
       description: {

@@ -1,12 +1,50 @@
+import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowUpRight, Check, PackageCheck } from 'lucide-react';
 import { useLang } from '../i18n';
 import { services } from '../data/services';
 import { getProject } from '../data/projects';
+import { skillFieldOrder, skillFields, skills } from '../data/skills';
+import type { SkillField } from '../data/skills';
 import type { Project } from '../data/types';
-import { CtaBand, PageHero } from '../components/Blocks';
+import { CtaBand, PageHero, SectionHead } from '../components/Blocks';
 import { Reveal } from '../components/Reveal';
 import { ServiceIcon } from '../components/ServiceIcon';
+
+function Skills() {
+  const { t, tr } = useLang();
+  const [field, setField] = useState<SkillField | 'all'>('all');
+  const list = field === 'all' ? skills : skills.filter((x) => x.field === field);
+  return (
+    <section className="section section--tight" id="skills">
+      <div className="container">
+        <SectionHead eyebrow={t.services.skillsEyebrow} title={t.services.skillsTitle} lead={t.services.skillsLead} />
+        <div className="filters" role="group" aria-label={t.services.skillsEyebrow}>
+          <button className="filter-btn" aria-pressed={field === 'all'} onClick={() => setField('all')}>
+            {t.common.all}
+            <span className="count">{skills.length}</span>
+          </button>
+          {skillFieldOrder.map((f) => (
+            <button key={f} className="filter-btn" aria-pressed={field === f} onClick={() => setField(f)}>
+              {tr(skillFields[f])}
+            </button>
+          ))}
+        </div>
+        <div className="grid grid-4 skills-grid">
+          {list.map((x) => (
+            <div key={x.name} className="card skill-card">
+              <h3>
+                <bdi>{x.name}</bdi>
+              </h3>
+              <span className="skill-card__field">{tr(skillFields[x.field])}</span>
+              <p>{tr(x.text)}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
 
 export default function Services() {
   const { t, tr, trl, p } = useLang();
@@ -80,6 +118,7 @@ export default function Services() {
           })}
         </div>
       </section>
+      <Skills />
       <CtaBand title={t.services.ctaTitle} text={t.services.ctaText} />
     </>
   );

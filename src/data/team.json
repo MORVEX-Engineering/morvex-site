@@ -11,18 +11,19 @@
     },
     "discipline": "management",
     "bio": {
-      "en": "Mechatronics, embedded systems and robotics engineer who founded MORVEX to put every engineering discipline of a product under one accountable team. He leads client engagements, system architecture and technical reviews across all MORVEX projects.",
-      "ar": "مهندس ميكاترونكس وأنظمة مدمجة وروبوتات، أسس MORVEX ليجمع كل التخصصات الهندسية للمنتج في فريق واحد مسؤول. يقود التواصل مع العملاء ومعمارية الأنظمة والمراجعات الفنية في كل مشاريع MORVEX."
+      "en": "Mechatronics engineer and full-stack developer who founded MORVEX to put every engineering discipline of a product under one accountable team. He leads client engagements, system architecture and technical reviews, and has led a backend team building SaaS, e-commerce and booking platforms.",
+      "ar": "مهندس ميكاترونكس ومطور Full-Stack، أسس MORVEX ليجمع كل التخصصات الهندسية للمنتج في فريق واحد مسؤول. يقود التواصل مع العملاء ومعمارية الأنظمة والمراجعات الفنية، وقاد فريق Backend بنى منصات SaaS وتجارة إلكترونية وحجوزات."
     },
     "skills": [
       "Mechatronics",
       "Embedded Systems",
-      "Robotics",
-      "System Architecture",
-      "ESP32 / STM32",
-      "PCB Review",
-      "Product Development",
-      "Technical Leadership"
+      "Robotics & Control",
+      "Full-Stack (React / Node.js)",
+      "AI & Computer Vision",
+      "Technical Leadership",
+      "PLC / TIA Portal",
+      "SolidWorks",
+      "MATLAB / Simulink"
     ],
     "highlights": {
       "en": [
@@ -36,7 +37,11 @@
         "يقود معمارية الأنظمة والمراجعات الهندسية في كل مشاريع MORVEX"
       ]
     },
-    "links": {}
+    "links": {
+      "github": "https://github.com/MohamedHappy226",
+      "portfolio": "https://portfolio-new-peach-iota.vercel.app/",
+      "linkedin": "https://www.linkedin.com/in/mohamed-saeed-993064418"
+    }
   },
   {
     "id": "esraa-ali-shawky",
@@ -232,6 +237,51 @@
     "links": {
       "linkedin": "https://www.linkedin.com/in/omar-mohamed-42a342250"
     }
+  },
+  {
+    "id": "ahmed-maher-ibrahim",
+    "name": {
+      "en": "Ahmed Maher Ibrahim",
+      "ar": "أحمد ماهر إبراهيم"
+    },
+    "role": {
+      "en": "Senior Full-Stack Developer",
+      "ar": "مطور Full-Stack أول"
+    },
+    "discipline": "software-web",
+    "bio": {
+      "en": "Ahmed is a senior full-stack developer with more than nine years of programming experience and a mechatronics engineering background. He builds complete web applications, from responsive interfaces to backend services, APIs, databases, cloud deployment and business automation.",
+      "ar": "أحمد مطور Full-Stack أول بخبرة برمجية تزيد على تسع سنوات وخلفية في هندسة الميكاترونكس. يبني تطبيقات ويب متكاملة، من الواجهات المتجاوبة إلى خدمات الـ Backend والـ APIs وقواعد البيانات والنشر السحابي وأتمتة سير عمل الشركات."
+    },
+    "skills": [
+      "Python",
+      "TypeScript / Node.js",
+      "React / Next.js",
+      "Django / FastAPI",
+      "PostgreSQL / MongoDB",
+      "Docker / Kubernetes",
+      "AWS / Azure / GCP",
+      "REST / GraphQL",
+      "Kafka / RabbitMQ",
+      "Business automation"
+    ],
+    "highlights": {
+      "en": [
+        "9+ years of software development across frontend, backend, APIs and databases",
+        "Builds dashboards, management and accounting systems, e-commerce platforms and tracking tools",
+        "Automation: lead systems, data processing, API integrations and always-on scheduled jobs"
+      ],
+      "ar": [
+        "أكثر من 9 سنوات في تطوير البرمجيات: الواجهات والـ Backend والـ APIs وقواعد البيانات",
+        "يبني لوحات تحكم وأنظمة إدارة ومحاسبة ومنصات تجارة إلكترونية وأنظمة تتبع",
+        "أتمتة: أنظمة العملاء المحتملين ومعالجة البيانات وربط الـ APIs والمهام المجدولة التي تعمل باستمرار"
+      ]
+    },
+    "education": {
+      "en": "Mechatronics engineering",
+      "ar": "هندسة الميكاترونكس"
+    },
+    "links": {}
   },
   {
     "id": "rabie-yahia",

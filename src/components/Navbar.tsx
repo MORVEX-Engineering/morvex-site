@@ -1,9 +1,11 @@
 import { useEffect, useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
-import { ArrowUpRight, ChevronDown, Languages, Menu, X } from 'lucide-react';
+import { ArrowUpRight, ChevronDown, Code, Cpu, Languages, Menu, X } from 'lucide-react';
 import { switchLangPath, useLang } from '../i18n';
 import { whatsappUrl } from '../config/site';
 import { services } from '../data/services';
+import { groups, projectsIn } from '../data/projects';
+import type { Group } from '../data/types';
 import { ServiceIcon } from './ServiceIcon';
 import { WhatsAppIcon } from './Icons';
 
@@ -36,6 +38,10 @@ export function Navbar() {
     { to: p('/contact'), label: t.nav.contact },
   ];
   const wa = whatsappUrl(t.common.waHello);
+  const projectGroups: { g: Group; Icon: typeof Cpu }[] = [
+    { g: 'engineering', Icon: Cpu },
+    { g: 'software', Icon: Code },
+  ];
 
   return (
     <>
@@ -64,6 +70,28 @@ export function Navbar() {
                         <small>{tr(s.summary)}</small>
                       </span>
                     </NavLink>
+                  ))}
+                </div>
+              </div>
+            ) : l.to === p('/projects') ? (
+              <div key={l.to} className="nav__drop">
+                <NavLink to={l.to} className={({ isActive }) => (isActive ? 'active' : undefined)} aria-haspopup="true">
+                  {l.label}
+                  <ChevronDown className="nav__chev" />
+                </NavLink>
+                <div className="nav__menu nav__menu--narrow">
+                  {projectGroups.map(({ g, Icon }) => (
+                    <Link key={g} to={`${p('/projects')}#${g}`} className="nav__item">
+                      <span className="icon-box">
+                        <Icon />
+                      </span>
+                      <span>
+                        <b>
+                          {tr(groups[g].title)} · {projectsIn(g).length}
+                        </b>
+                        <small>{tr(groups[g].lead)}</small>
+                      </span>
+                    </Link>
                   ))}
                 </div>
               </div>
@@ -98,6 +126,15 @@ export function Navbar() {
             <NavLink to={l.to} className={({ isActive }) => `m-link${isActive ? ' active' : ''}`} tabIndex={open ? 0 : -1}>
               {l.label}
             </NavLink>
+            {l.to === p('/projects') && (
+              <div className="m-sub">
+                {projectGroups.map(({ g }) => (
+                  <Link key={g} to={`${p('/projects')}#${g}`} tabIndex={open ? 0 : -1}>
+                    {tr(groups[g].title)}
+                  </Link>
+                ))}
+              </div>
+            )}
             {l.to === p('/services') && (
               <div className="m-sub">
                 {services.map((s) => (

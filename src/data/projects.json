@@ -991,5 +991,857 @@
     "images": [],
     "limited": true,
     "featured": false
+  },
+  {
+    "id": "cnc-soldering-machine",
+    "title": {
+      "en": "Automated CNC Soldering & Dispensing Machine",
+      "ar": "ماكينة لحام وتوزيع آلية بتحكم CNC"
+    },
+    "category": "robotics-automation",
+    "industry": {
+      "en": "Electronics manufacturing",
+      "ar": "تصنيع الإلكترونيات"
+    },
+    "client": {
+      "en": "Graduation project, New Cairo Technological University",
+      "ar": "مشروع تخرج، جامعة القاهرة الجديدة التكنولوجية"
+    },
+    "status": "prototype",
+    "year": "2026",
+    "summary": {
+      "en": "A 3-axis CNC machine with a fourth extruder axis that moves a soldering head over a PCB and feeds solder automatically, with positioning and extrusion running in sync.",
+      "ar": "ماكينة CNC ثلاثية المحاور بمحور رابع للتغذية (Extruder)، تحرك رأس اللحام فوق اللوحة الإلكترونية وتغذي القصدير تلقائيًا، مع تزامن كامل بين الحركة والتغذية."
+    },
+    "challenge": {
+      "en": "Hand-soldering the same joints again and again is slow and inconsistent, and small workshops cannot afford industrial soldering robots. The machine had to place the iron precisely over each pad and feed the right amount of solder every time.",
+      "ar": "اللحام اليدوي لنفس النقاط مرة بعد مرة بطيء وجودته غير ثابتة، والورش الصغيرة لا تقدر على شراء روبوتات لحام صناعية. كان المطلوب أن تضع الماكينة الكاوية بدقة فوق كل نقطة وتغذي كمية القصدير المناسبة في كل مرة."
+    },
+    "solution": {
+      "en": "The full mechanical structure was designed in SolidWorks: a rigid frame with linear guides and lead screws on three axes, plus an extruder axis for the solder feed. Stepper motors are driven from an Arduino Nano with a CNC shield, so motion and extrusion stay synchronised.",
+      "ar": "صُمم الهيكل الميكانيكي بالكامل على SolidWorks: إطار متين بمجاري خطية (Linear guides) وأعمدة لولبية على المحاور الثلاثة، مع محور تغذية للقصدير. تُدار محركات Stepper عبر Arduino Nano وCNC Shield، فتظل الحركة والتغذية متزامنتين."
+    },
+    "features": {
+      "en": [
+        "Three motion axes plus a dedicated solder-feed (extruder) axis",
+        "Linear guides and lead screws for repeatable positioning",
+        "Stepper-motor drives on an Arduino Nano with a CNC shield",
+        "Complete SolidWorks model: parts, assemblies and drawings"
+      ],
+      "ar": [
+        "3 محاور حركة بالإضافة إلى محور مخصص لتغذية القصدير",
+        "مجاري خطية وأعمدة لولبية لحركة دقيقة ومتكررة",
+        "تشغيل محركات Stepper عبر Arduino Nano وCNC Shield",
+        "نموذج كامل على SolidWorks: أجزاء وتجميعات ورسومات تنفيذية"
+      ]
+    },
+    "tech": [
+      "SolidWorks",
+      "Arduino Nano",
+      "CNC Shield",
+      "Stepper motors",
+      "Linear guides",
+      "Lead screws"
+    ],
+    "deliverables": {
+      "en": [
+        "SolidWorks parts, assemblies and drawings",
+        "Built machine prototype",
+        "Arduino and CNC-shield motion control"
+      ],
+      "ar": [
+        "أجزاء وتجميعات ورسومات SolidWorks",
+        "نموذج أولي مُصنَّع للماكينة",
+        "تحكم في الحركة عبر Arduino وCNC Shield"
+      ]
+    },
+    "metrics": [
+      {
+        "value": "3 + 1",
+        "label": {
+          "en": "Axes (XYZ + solder feed)",
+          "ar": "محاور (XYZ + تغذية القصدير)"
+        }
+      }
+    ],
+    "images": [
+      "/images/projects/cnc-1",
+      "/images/projects/cnc-2",
+      "/images/projects/cnc-3"
+    ],
+    "links": [
+      {
+        "label": {
+          "en": "Project files (Google Drive)",
+          "ar": "ملفات المشروع (Google Drive)"
+        },
+        "url": "https://drive.google.com/drive/folders/10jUQACMVbql1DyBvWCDTuXT6BONGsCc0?usp=sharing"
+      }
+    ],
+    "featured": true
+  },
+  {
+    "id": "automatic-roller-blind",
+    "title": {
+      "en": "Automatic Roller Blind with Closed-Loop Position Control",
+      "ar": "ستارة رول أوتوماتيكية بتحكم مغلق في الموضع"
+    },
+    "category": "robotics-automation",
+    "industry": {
+      "en": "Smart home & building automation",
+      "ar": "المنازل الذكية وأتمتة المباني"
+    },
+    "client": {
+      "en": "Automatic Control course project (MEC313) by founder Mohamed Saeed",
+      "ar": "مشروع مقرر التحكم الآلي (MEC313) للمؤسس محمد سعيد"
+    },
+    "status": "in-development",
+    "year": "2026",
+    "summary": {
+      "en": "A motorised roller blind that moves to exact positions (0, 50 and 100 %). An encoder measures the real position and a PID controller on an Arduino corrects the motor until the error is zero, instead of running the motor for a fixed time.",
+      "ar": "ستارة رول بموتور تتحرك إلى مواضع محددة بدقة (0 و50 و100%). يقيس Encoder الموضع الفعلي، ويصحح متحكم PID على Arduino حركة الموتور حتى يصبح الخطأ صفرًا، بدلًا من تشغيل الموتور لوقت ثابت."
+    },
+    "challenge": {
+      "en": "Timer-based blinds drift: load, supply voltage and friction change, so the same run time never gives the same position. The blind must also stop without overshooting into its end stops.",
+      "ar": "الستائر التي تعمل بالمؤقت تفقد دقتها، لأن الحمل والجهد والاحتكاك يتغيرون، فنفس زمن التشغيل لا يعطي نفس الموضع. ويجب أيضًا أن تقف الستارة دون أن تتجاوز نهايات حركتها."
+    },
+    "solution": {
+      "en": "A geared DC motor with a quadrature encoder turns the roller through an H-bridge driven by an Arduino UNO. On power-up the blind homes on a limit switch, then counts encoder pulses to reach each position. The motor was modelled as a transfer function, stability was checked with Routh-Hurwitz and the root locus, and the PID was tuned in MATLAB/Simulink. The frame is stainless steel, and a custom H-bridge driver PCB was designed in KiCad.",
+      "ar": "يدير الأسطوانة موتور DC بتروس مزود بـ Encoder رباعي (Quadrature) عبر دائرة H-bridge يتحكم فيها Arduino UNO. عند التشغيل تعود الستارة إلى نقطة الصفر عند مفتاح نهاية (Limit switch)، ثم تعدّ نبضات الـ Encoder للوصول إلى كل موضع. تم تمثيل الموتور بدالة تحويل، والتحقق من الاستقرار بمعيار Routh-Hurwitz والـ Root locus، وضبط الـ PID على MATLAB/Simulink. الهيكل من الستانلس ستيل، وصُممت لوحة PCB مخصصة لدائرة الـ H-bridge على KiCad."
+    },
+    "features": {
+      "en": [
+        "Three preset positions: 0, 50 and 100 %",
+        "Encoder feedback with limit-switch homing",
+        "PID position control tuned in Simulink (Ziegler–Nichols and autotuning)",
+        "Stability analysis with Routh-Hurwitz and the root locus",
+        "Cascade speed and position control studied"
+      ],
+      "ar": [
+        "ثلاثة مواضع محددة: 0 و50 و100%",
+        "تغذية راجعة من الـ Encoder مع العودة لنقطة الصفر عند مفتاح النهاية",
+        "تحكم PID في الموضع مضبوط على Simulink (Ziegler–Nichols والضبط التلقائي)",
+        "تحليل الاستقرار بمعيار Routh-Hurwitz والـ Root locus",
+        "دراسة التحكم المتتالي (Cascade) في السرعة والموضع"
+      ]
+    },
+    "tech": [
+      "Arduino UNO",
+      "GA25-370 geared DC motor",
+      "Quadrature encoder",
+      "H-bridge driver",
+      "PID",
+      "MATLAB / Simulink",
+      "KiCad"
+    ],
+    "deliverables": {
+      "en": [
+        "Mathematical model and Simulink simulation",
+        "Controller design and tuning",
+        "Arduino firmware",
+        "Mechanical CAD and driver PCB design"
+      ],
+      "ar": [
+        "النموذج الرياضي والمحاكاة على Simulink",
+        "تصميم المتحكم وضبطه",
+        "برنامج Arduino",
+        "تصميم ميكانيكي CAD وتصميم لوحة الـ Driver"
+      ]
+    },
+    "metrics": [
+      {
+        "value": "3",
+        "label": {
+          "en": "Preset positions",
+          "ar": "مواضع محددة مسبقًا"
+        }
+      },
+      {
+        "value": "10 ms",
+        "label": {
+          "en": "Control-loop period",
+          "ar": "زمن دورة التحكم"
+        }
+      }
+    ],
+    "images": [
+      "/images/projects/curtain-1",
+      "/images/projects/curtain-2"
+    ],
+    "imageNote": {
+      "en": "Driver PCB render and control block diagram. Calibration and hardware testing are the next step.",
+      "ar": "تصميم لوحة الـ Driver ومخطط التحكم. الخطوة التالية هي المعايرة والاختبار على الهاردوير."
+    }
+  },
+  {
+    "id": "autonomous-robot-car",
+    "title": {
+      "en": "Autonomous Robot Car",
+      "ar": "سيارة روبوت ذاتية الحركة"
+    },
+    "category": "robotics-automation",
+    "industry": {
+      "en": "Robotics R&D and training",
+      "ar": "البحث والتطوير والتدريب في الروبوتات"
+    },
+    "client": {
+      "en": "Engineering project by founder Mohamed Saeed",
+      "ar": "مشروع هندسي للمؤسس محمد سعيد"
+    },
+    "status": "completed",
+    "year": "2025",
+    "summary": {
+      "en": "An Arduino robot-car platform with a motor driver, relay control, a multi-channel IR sensor array and a Bluetooth module, used for autonomous movement and automation tasks.",
+      "ar": "منصة سيارة روبوت مبنية على Arduino، بها دائرة تشغيل للمحركات (Motor driver) وتحكم بالريليه ومصفوفة حساسات أشعة تحت حمراء ووحدة Bluetooth، للحركة الذاتية ومهام الأتمتة."
+    },
+    "challenge": {
+      "en": "A small mobile platform was needed to test motion control, sensing and wireless commands on real hardware, at low cost and with parts that are easy to replace.",
+      "ar": "كان المطلوب منصة متحركة صغيرة لاختبار التحكم في الحركة والاستشعار والأوامر اللاسلكية على هاردوير حقيقي، بتكلفة قليلة وبقطع سهلة الاستبدال."
+    },
+    "solution": {
+      "en": "An Arduino Nano on a custom perfboard drives four geared DC wheels through an L298N dual H-bridge. A relay module switches an extra load, a multi-channel IR sensor array reads the surface ahead, and an HC-05 module accepts Bluetooth commands from a phone.",
+      "ar": "يتحكم Arduino Nano مركّب على لوحة مثقبة مخصصة في أربع عجلات بمحركات DC ذات تروس عبر L298N، ويشغّل موديول ريليه حملًا إضافيًا، بينما تقرأ مصفوفة حساسات IR السطح أمام السيارة، وتستقبل وحدة HC-05 أوامر Bluetooth من الموبايل."
+    },
+    "features": {
+      "en": [
+        "Four-wheel drive through an L298N dual H-bridge",
+        "Multi-channel IR sensor array",
+        "Bluetooth (HC-05) commands from a phone",
+        "Relay output for an extra load"
+      ],
+      "ar": [
+        "دفع بأربع عجلات عبر L298N",
+        "مصفوفة حساسات IR متعددة القنوات",
+        "أوامر Bluetooth (HC-05) من الموبايل",
+        "مخرج ريليه لحمل إضافي"
+      ]
+    },
+    "tech": [
+      "Arduino Nano",
+      "L298N",
+      "HC-05 Bluetooth",
+      "IR sensor array",
+      "Relay module",
+      "C/C++"
+    ],
+    "deliverables": {
+      "en": [
+        "Assembled robot car",
+        "Arduino firmware",
+        "Electronics on a custom perfboard"
+      ],
+      "ar": [
+        "سيارة روبوت مجمّعة",
+        "برنامج Arduino",
+        "إلكترونيات على لوحة مثقبة مخصصة"
+      ]
+    },
+    "metrics": [],
+    "images": [
+      "/images/projects/robotcar-1"
+    ],
+    "links": [
+      {
+        "label": {
+          "en": "Project files (Google Drive)",
+          "ar": "ملفات المشروع (Google Drive)"
+        },
+        "url": "https://drive.google.com/drive/folders/1SIwP9Lb0r3mBJOGGr_5jDptvSghBQjlr?usp=sharing"
+      }
+    ]
+  },
+  {
+    "id": "smart-home-automation",
+    "title": {
+      "en": "Bluetooth Smart Home Automation",
+      "ar": "نظام منزل ذكي بالتحكم عبر Bluetooth"
+    },
+    "category": "embedded-iot",
+    "industry": {
+      "en": "Smart home",
+      "ar": "المنازل الذكية"
+    },
+    "client": {
+      "en": "Engineering project by founder Mohamed Saeed",
+      "ar": "مشروع هندسي للمؤسس محمد سعيد"
+    },
+    "status": "completed",
+    "summary": {
+      "en": "Phone control for household lights and fans: an Arduino receives Bluetooth commands and switches a 4-channel relay board on the 230 V circuit.",
+      "ar": "تحكم من الموبايل في إضاءة ومراوح المنزل: يستقبل Arduino أوامر Bluetooth ويشغّل لوحة ريليه بأربع قنوات على دائرة 230 فولت."
+    },
+    "challenge": {
+      "en": "Existing lights and fans had to become phone-controlled without rewiring the house, while keeping the 230 V side safely separated from the low-voltage electronics.",
+      "ar": "كان المطلوب تحويل الإضاءة والمراوح الموجودة للتحكم من الموبايل دون إعادة تمديد أسلاك المنزل، مع فصل جانب الـ 230 فولت بأمان عن الإلكترونيات منخفضة الجهد."
+    },
+    "solution": {
+      "en": "An HC-05 Bluetooth module passes phone commands to an Arduino, which switches four 5 V relays wired to two bulbs and two ceiling fans. A 230 V AC to 5 V DC adapter powers the controller, and the relays isolate the mains loads from the logic.",
+      "ar": "تنقل وحدة HC-05 أوامر الموبايل إلى Arduino، الذي يشغّل أربعة ريليهات 5 فولت موصلة بلمبتين ومروحتي سقف. يغذي محول من 230 فولت متردد إلى 5 فولت مستمر وحدة التحكم، وتعزل الريليهات أحمال الكهرباء عن دائرة التحكم."
+    },
+    "features": {
+      "en": [
+        "Independent on/off control of four loads (two lights, two fans)",
+        "Bluetooth control from a phone",
+        "Relay isolation between mains and logic",
+        "Complete wiring diagram"
+      ],
+      "ar": [
+        "تشغيل وإطفاء مستقل لأربعة أحمال (لمبتين ومروحتين)",
+        "تحكم عبر Bluetooth من الموبايل",
+        "عزل بالريليه بين الكهرباء ودائرة التحكم",
+        "مخطط توصيل كامل"
+      ]
+    },
+    "tech": [
+      "Arduino",
+      "HC-05 Bluetooth",
+      "4-channel relay",
+      "230 V AC loads",
+      "C/C++"
+    ],
+    "deliverables": {
+      "en": [
+        "Full wiring diagram",
+        "Arduino firmware"
+      ],
+      "ar": [
+        "مخطط توصيل كامل",
+        "برنامج Arduino"
+      ]
+    },
+    "metrics": [
+      {
+        "value": "4",
+        "label": {
+          "en": "Switched loads",
+          "ar": "أحمال يتم التحكم فيها"
+        }
+      }
+    ],
+    "images": [
+      "/images/projects/smarthome-1"
+    ],
+    "links": [
+      {
+        "label": {
+          "en": "Project files (Google Drive)",
+          "ar": "ملفات المشروع (Google Drive)"
+        },
+        "url": "https://drive.google.com/drive/folders/1SIwP9Lb0r3mBJOGGr_5jDptvSghBQjlr?usp=sharing"
+      }
+    ]
+  },
+  {
+    "id": "smart-blind-stick",
+    "title": {
+      "en": "Smart Blind Stick",
+      "ar": "عصا ذكية للمكفوفين"
+    },
+    "category": "medical-rehab",
+    "industry": {
+      "en": "Assistive technology",
+      "ar": "التقنيات المساعدة"
+    },
+    "client": {
+      "en": "Engineering project by founder Mohamed Saeed",
+      "ar": "مشروع هندسي للمؤسس محمد سعيد"
+    },
+    "status": "completed",
+    "summary": {
+      "en": "An assistive cane that detects obstacles with ultrasonic sensors and warns visually impaired users with sound. The circuit was simulated in Proteus before the hardware was built.",
+      "ar": "عصا مساعدة تكتشف العوائق بحساسات الموجات فوق الصوتية وتنبّه المستخدم الكفيف أو ضعيف البصر بالصوت. تمت محاكاة الدائرة على Proteus قبل تنفيذ الهاردوير."
+    },
+    "challenge": {
+      "en": "A white cane only detects what it touches. Users need an earlier warning about obstacles ahead, from a device that stays light, cheap and simple to use.",
+      "ar": "العصا البيضاء العادية لا تكتشف إلا ما تلمسه. يحتاج المستخدم إلى تنبيه مبكر بالعوائق أمامه، من جهاز خفيف ورخيص وسهل الاستخدام."
+    },
+    "solution": {
+      "en": "Ultrasonic distance sensors on the cane feed an Arduino that sounds a buzzer when an obstacle is close. The circuit was first simulated and debugged in Proteus, then built and mounted on the cane.",
+      "ar": "تقيس حساسات المسافة بالموجات فوق الصوتية المثبتة على العصا البُعد عن العوائق، ويشغّل Arduino جرس تنبيه عند اقتراب عائق. تمت محاكاة الدائرة وتصحيحها أولًا على Proteus، ثم نُفذت ورُكّبت على العصا."
+    },
+    "features": {
+      "en": [
+        "Ultrasonic obstacle detection ahead of the cane",
+        "Audible alerts for the user",
+        "Proteus simulation before building the hardware",
+        "Low-cost Arduino electronics"
+      ],
+      "ar": [
+        "اكتشاف العوائق أمام العصا بالموجات فوق الصوتية",
+        "تنبيه صوتي للمستخدم",
+        "محاكاة على Proteus قبل تنفيذ الهاردوير",
+        "إلكترونيات Arduino منخفضة التكلفة"
+      ]
+    },
+    "tech": [
+      "Arduino",
+      "Ultrasonic sensors",
+      "Buzzer",
+      "Proteus"
+    ],
+    "deliverables": {
+      "en": [
+        "Proteus simulation",
+        "Hardware prototype on the cane",
+        "Arduino firmware"
+      ],
+      "ar": [
+        "محاكاة على Proteus",
+        "نموذج هاردوير مركّب على العصا",
+        "برنامج Arduino"
+      ]
+    },
+    "metrics": [],
+    "images": [
+      "/images/projects/blindstick-1",
+      "/images/projects/blindstick-2"
+    ],
+    "links": [
+      {
+        "label": {
+          "en": "Project files (Google Drive)",
+          "ar": "ملفات المشروع (Google Drive)"
+        },
+        "url": "https://drive.google.com/drive/folders/1SIwP9Lb0r3mBJOGGr_5jDptvSghBQjlr?usp=sharing"
+      }
+    ]
+  },
+  {
+    "id": "market-vision-ai",
+    "title": {
+      "en": "Market Vision: AI Supermarket Product Classifier",
+      "ar": "Market Vision: تصنيف منتجات السوبر ماركت بالذكاء الاصطناعي"
+    },
+    "category": "ai-vision",
+    "industry": {
+      "en": "Retail",
+      "ar": "تجارة التجزئة"
+    },
+    "client": {
+      "en": "In-house product demo by founder Mohamed Saeed",
+      "ar": "نموذج داخلي من تطوير المؤسس محمد سعيد"
+    },
+    "status": "live",
+    "year": "2026",
+    "summary": {
+      "en": "A convolutional neural network that recognises supermarket products from one photo across 81 items, naming the exact product, its type and its aisle. The live demo runs entirely in the browser: no server, no upload, about 55 ms per photo.",
+      "ar": "شبكة عصبية التفافية (CNN) تتعرف على منتجات السوبر ماركت من صورة واحدة عبر 81 منتجًا، وتحدد اسم المنتج ونوعه وممره. النسخة الحية تعمل بالكامل داخل المتصفح: بدون سيرفر وبدون رفع للصور، وفي حوالي 55 مللي ثانية للصورة."
+    },
+    "challenge": {
+      "en": "Shelf photos vary in light, angle and background, and many products look alike. The model had to be accurate, yet small enough to run in an ordinary laptop or phone browser.",
+      "ar": "صور الأرفف تختلف في الإضاءة والزاوية والخلفية، وكثير من المنتجات متشابهة. كان المطلوب نموذجًا دقيقًا وفي نفس الوقت صغيرًا بما يكفي ليعمل داخل متصفح لابتوب أو موبايل عادي."
+    },
+    "solution": {
+      "en": "MobileNetV3 was fine-tuned in PyTorch on 5,421 store photos, with two heads on one backbone (81 products and 43 types), using two-phase transfer learning and augmentation. The model is served through a FastAPI inference API with an upload-and-predict web page, and exported to ONNX (4.9 MB) to run in the browser with onnxruntime-web.",
+      "ar": "تم ضبط نموذج MobileNetV3 على PyTorch باستخدام 5,421 صورة من المتاجر، برأسين على نفس الشبكة الأساسية (81 منتجًا و43 نوعًا)، عبر Transfer learning على مرحلتين مع Data augmentation. يُقدَّم النموذج عبر واجهة FastAPI للتنبؤ مع صفحة لرفع الصورة ومعرفة النتيجة، وتم تصديره بصيغة ONNX (4.9 ميجابايت) ليعمل داخل المتصفح باستخدام onnxruntime-web."
+    },
+    "features": {
+      "en": [
+        "81 products and 43 product types from one photo",
+        "Two-phase transfer learning with augmentation",
+        "FastAPI inference API: predict, metrics, classes and health",
+        "In-browser inference with ONNX: no server and no upload"
+      ],
+      "ar": [
+        "التعرف على 81 منتجًا و43 نوعًا من صورة واحدة",
+        "Transfer learning على مرحلتين مع Data augmentation",
+        "واجهة FastAPI للتنبؤ والمقاييس والفئات وحالة الخدمة",
+        "تشغيل النموذج داخل المتصفح بصيغة ONNX: بدون سيرفر وبدون رفع"
+      ]
+    },
+    "tech": [
+      "Python",
+      "PyTorch",
+      "MobileNetV3",
+      "Transfer learning",
+      "FastAPI",
+      "ONNX",
+      "onnxruntime-web"
+    ],
+    "deliverables": {
+      "en": [
+        "Trained model with held-out test metrics",
+        "FastAPI inference API",
+        "Live browser demo",
+        "Source code on GitHub"
+      ],
+      "ar": [
+        "نموذج مُدرَّب مع نتائج اختبار على صور لم يرها",
+        "واجهة FastAPI للتنبؤ",
+        "نسخة حية تعمل في المتصفح",
+        "الكود المصدري على GitHub"
+      ]
+    },
+    "metrics": [
+      {
+        "value": "74.8%",
+        "label": {
+          "en": "Exact-product accuracy",
+          "ar": "دقة تحديد المنتج بالضبط"
+        }
+      },
+      {
+        "value": "96%",
+        "label": {
+          "en": "Top-5 accuracy",
+          "ar": "دقة أفضل 5 توقعات"
+        }
+      },
+      {
+        "value": "81",
+        "label": {
+          "en": "Products recognised",
+          "ar": "منتجًا يتعرف عليها"
+        }
+      },
+      {
+        "value": "~55 ms",
+        "label": {
+          "en": "Per photo, in the browser",
+          "ar": "لكل صورة داخل المتصفح"
+        }
+      }
+    ],
+    "images": [
+      "/images/projects/marketvision-1"
+    ],
+    "links": [
+      {
+        "label": {
+          "en": "Live demo",
+          "ar": "جرّب النسخة الحية"
+        },
+        "url": "https://market-vision-ten.vercel.app/"
+      },
+      {
+        "label": {
+          "en": "Source code (GitHub)",
+          "ar": "الكود المصدري (GitHub)"
+        },
+        "url": "https://github.com/MohamedHappy226/market-vision-ai"
+      }
+    ],
+    "featured": true
+  },
+  {
+    "id": "sprintly-sneaker-store",
+    "title": {
+      "en": "Sprintly: Sneaker E-Commerce Store",
+      "ar": "Sprintly: متجر إلكتروني للأحذية الرياضية"
+    },
+    "category": "software-platforms",
+    "industry": {
+      "en": "E-commerce",
+      "ar": "التجارة الإلكترونية"
+    },
+    "client": {
+      "en": "In-house product demo by founder Mohamed Saeed",
+      "ar": "نموذج داخلي من تطوير المؤسس محمد سعيد"
+    },
+    "status": "live",
+    "year": "2026",
+    "summary": {
+      "en": "A complete sneaker store built end to end: a catalogue with filters, product pages with size and colour options, a persisted cart, user accounts and full order history backed by a relational database.",
+      "ar": "متجر أحذية رياضية متكامل من الواجهة حتى قاعدة البيانات: كتالوج بفلاتر، وصفحات منتجات باختيار المقاس واللون، وسلة محفوظة، وحسابات للمستخدمين، وسجل كامل للطلبات."
+    },
+    "challenge": {
+      "en": "Shoppers expect fast filtering, clear size and colour choices and a cart that survives a page reload, while the store owner needs reliable orders and customer accounts.",
+      "ar": "يتوقع العميل فلترة سريعة واختيارًا واضحًا للمقاس واللون وسلة لا تضيع عند إعادة تحميل الصفحة، بينما يحتاج صاحب المتجر إلى طلبات وحسابات عملاء موثوقة."
+    },
+    "solution": {
+      "en": "Built with Next.js and React and styled with Tailwind CSS. Prisma over a relational database stores products, variants, carts and orders, and Auth.js handles user accounts.",
+      "ar": "تم البناء باستخدام Next.js وReact وتنسيق Tailwind CSS. تحفظ Prisma فوق قاعدة بيانات علائقية المنتجات والمقاسات والألوان والسلة والطلبات، ويدير Auth.js حسابات المستخدمين."
+    },
+    "features": {
+      "en": [
+        "Catalogue with filters",
+        "Size and colour variants for every product",
+        "Persisted cart",
+        "User accounts and order history"
+      ],
+      "ar": [
+        "كتالوج بفلاتر",
+        "مقاسات وألوان لكل منتج",
+        "سلة محفوظة",
+        "حسابات للمستخدمين وسجل للطلبات"
+      ]
+    },
+    "tech": [
+      "Next.js",
+      "React",
+      "Prisma",
+      "Tailwind CSS",
+      "Auth.js"
+    ],
+    "deliverables": {
+      "en": [
+        "Live store demo",
+        "Source code on GitHub"
+      ],
+      "ar": [
+        "نسخة حية من المتجر",
+        "الكود المصدري على GitHub"
+      ]
+    },
+    "metrics": [],
+    "images": [
+      "/images/projects/sprintly-1"
+    ],
+    "links": [
+      {
+        "label": {
+          "en": "Live demo",
+          "ar": "جرّب النسخة الحية"
+        },
+        "url": "https://sprintly-store.vercel.app/"
+      },
+      {
+        "label": {
+          "en": "Source code (GitHub)",
+          "ar": "الكود المصدري (GitHub)"
+        },
+        "url": "https://github.com/MohamedHappy226/sprintly-sneaker-store"
+      }
+    ],
+    "featured": true
+  },
+  {
+    "id": "arabic-rtl-storefronts",
+    "title": {
+      "en": "Arabic Storefronts for the Saudi, Egyptian and Emirati Markets",
+      "ar": "متاجر إلكترونية عربية للسوق السعودي والمصري والإماراتي"
+    },
+    "category": "software-platforms",
+    "industry": {
+      "en": "E-commerce",
+      "ar": "التجارة الإلكترونية"
+    },
+    "client": {
+      "en": "In-house product demo by founder Mohamed Saeed",
+      "ar": "نموذج داخلي من تطوير المؤسس محمد سعيد"
+    },
+    "status": "live",
+    "year": "2026",
+    "summary": {
+      "en": "Three mobile-first Arabic store demos, each with its own brand and market: Nafha (perfume and oud, Saudi Arabia), Volt (electronics and accessories, Egypt) and Nadra (skincare, UAE).",
+      "ar": "ثلاثة نماذج متاجر عربية مصممة للموبايل أولًا، لكل منها هوية وسوق مختلف: نفحة (عطور ودهن عود، السعودية)، وفولت (إلكترونيات وإكسسوارات، مصر)، ونضرة (عناية بالبشرة، الإمارات)."
+    },
+    "challenge": {
+      "en": "Arabic shoppers expect a true right-to-left experience, not a mirrored English template, with a look that fits each market and works first on the phone.",
+      "ar": "يتوقع العميل العربي تجربة RTL حقيقية وليس قالبًا إنجليزيًا معكوسًا، بهوية تناسب كل سوق وتعمل أولًا على الموبايل."
+    },
+    "solution": {
+      "en": "Each store has its own visual identity and a complete shopping flow: product pages with variants and options, filters, a side cart, coupons and a responsive checkout.",
+      "ar": "لكل متجر هوية بصرية خاصة ورحلة شراء كاملة: صفحات منتجات بالخيارات والمقاسات، وفلاتر، وسلة جانبية، وكوبونات خصم، وإتمام شراء متجاوب."
+    },
+    "features": {
+      "en": [
+        "Full Arabic right-to-left layout",
+        "Product variants and options",
+        "Filters, side cart and coupons",
+        "Mobile-first responsive checkout"
+      ],
+      "ar": [
+        "تصميم عربي كامل من اليمين لليسار",
+        "خيارات ومقاسات للمنتجات",
+        "فلاتر وسلة جانبية وكوبونات",
+        "إتمام شراء متجاوب مصمم للموبايل أولًا"
+      ]
+    },
+    "tech": [
+      "Arabic RTL",
+      "Responsive design",
+      "Mobile-first UI",
+      "E-commerce UX"
+    ],
+    "deliverables": {
+      "en": [
+        "Three live store demos"
+      ],
+      "ar": [
+        "ثلاث نسخ حية من المتاجر"
+      ]
+    },
+    "metrics": [
+      {
+        "value": "3",
+        "label": {
+          "en": "Markets: KSA, Egypt, UAE",
+          "ar": "أسواق: السعودية ومصر والإمارات"
+        }
+      }
+    ],
+    "images": [
+      "/images/projects/stores-1",
+      "/images/projects/stores-2",
+      "/images/projects/stores-3"
+    ],
+    "links": [
+      {
+        "label": {
+          "en": "Nafha demo (Saudi Arabia)",
+          "ar": "متجر نفحة (السعودية)"
+        },
+        "url": "https://arabic-stores-demo.vercel.app/nafha/"
+      },
+      {
+        "label": {
+          "en": "Volt demo (Egypt)",
+          "ar": "متجر فولت (مصر)"
+        },
+        "url": "https://arabic-stores-demo.vercel.app/volt/"
+      },
+      {
+        "label": {
+          "en": "Nadra demo (UAE)",
+          "ar": "متجر نضرة (الإمارات)"
+        },
+        "url": "https://arabic-stores-demo.vercel.app/nadra/"
+      }
+    ]
+  },
+  {
+    "id": "restaurant-pos-accounting",
+    "title": {
+      "en": "Restaurant & Café POS and Accounting System",
+      "ar": "نظام كاشير ومحاسبة للمطاعم والكافيهات"
+    },
+    "category": "software-platforms",
+    "industry": {
+      "en": "Food & beverage",
+      "ar": "المطاعم والكافيهات"
+    },
+    "client": {
+      "en": "In-house product demo by founder Mohamed Saeed",
+      "ar": "نموذج داخلي من تطوير المؤسس محمد سعيد"
+    },
+    "status": "completed",
+    "year": "2026",
+    "summary": {
+      "en": "A point-of-sale and accounting system for restaurants and cafés: menu management, dine-in, takeaway and delivery orders, printable invoices with discounts, service and tax, expense tracking, and daily sales and profit reports, in an Arabic right-to-left interface.",
+      "ar": "نظام كاشير ومحاسبة للمطاعم والكافيهات: إدارة المنيو، وطلبات الصالة والتيك أواي والدليفري، وفواتير قابلة للطباعة بالخصومات والخدمة والضريبة، وتتبع المصروفات، وتقارير يومية للمبيعات والأرباح، بواجهة عربية بالكامل."
+    },
+    "challenge": {
+      "en": "Many small restaurants track orders on paper and profit in a notebook, so they never know the real margin of a day.",
+      "ar": "كثير من المطاعم الصغيرة تسجل الطلبات على الورق والأرباح في دفتر، فلا تعرف هامش الربح الحقيقي لليوم."
+    },
+    "solution": {
+      "en": "A Next.js app with Prisma and SQLite keeps the menu, orders, invoices and expenses in one place, then turns them into daily sales and profit reports.",
+      "ar": "تطبيق Next.js مع Prisma وSQLite يجمع المنيو والطلبات والفواتير والمصروفات في مكان واحد، ثم يحولها إلى تقارير يومية للمبيعات والأرباح."
+    },
+    "features": {
+      "en": [
+        "Menu and category management",
+        "Dine-in, takeaway and delivery orders",
+        "Invoices with discounts, service and tax",
+        "Expense tracking and daily profit reports",
+        "Arabic right-to-left interface"
+      ],
+      "ar": [
+        "إدارة المنيو والأقسام",
+        "طلبات الصالة والتيك أواي والدليفري",
+        "فواتير بالخصومات والخدمة والضريبة",
+        "تتبع المصروفات وتقارير الربح اليومية",
+        "واجهة عربية من اليمين لليسار"
+      ]
+    },
+    "tech": [
+      "Next.js",
+      "Prisma",
+      "SQLite",
+      "Tailwind CSS",
+      "Arabic RTL"
+    ],
+    "deliverables": {
+      "en": [
+        "Source code on GitHub"
+      ],
+      "ar": [
+        "الكود المصدري على GitHub"
+      ]
+    },
+    "metrics": [],
+    "images": [
+      "/images/projects/daftar-1"
+    ],
+    "links": [
+      {
+        "label": {
+          "en": "Source code (GitHub)",
+          "ar": "الكود المصدري (GitHub)"
+        },
+        "url": "https://github.com/MohamedHappy226/daftar-restaurant-pos"
+      }
+    ]
+  },
+  {
+    "id": "online-payment-store",
+    "title": {
+      "en": "Online Payment Store with Stripe Checkout",
+      "ar": "متجر إلكتروني بالدفع أونلاين عبر Stripe"
+    },
+    "category": "software-platforms",
+    "industry": {
+      "en": "E-commerce & payments",
+      "ar": "التجارة الإلكترونية والمدفوعات"
+    },
+    "client": {
+      "en": "In-house product demo by founder Mohamed Saeed",
+      "ar": "نموذج داخلي من تطوير المؤسس محمد سعيد"
+    },
+    "status": "completed",
+    "year": "2026",
+    "summary": {
+      "en": "An e-commerce store built around the online payment flow: Stripe Checkout, secure card payments, webhook-driven order confirmation, and an order and invoice history for every customer.",
+      "ar": "متجر إلكتروني مبني حول رحلة الدفع أونلاين: Stripe Checkout ودفع آمن بالبطاقات، وتأكيد الطلبات تلقائيًا عبر Webhooks، وسجل للطلبات والفواتير لكل عميل."
+    },
+    "challenge": {
+      "en": "An order must count as paid only once the payment provider confirms it, even if the customer closes the browser before returning to the store.",
+      "ar": "لا يجب اعتبار الطلب مدفوعًا إلا بعد تأكيد مزود الدفع، حتى لو أغلق العميل المتصفح قبل العودة إلى المتجر."
+    },
+    "solution": {
+      "en": "Checkout runs on Stripe, and a webhook endpoint on the server confirms each order when Stripe reports a successful payment. Orders and invoices are stored in PostgreSQL through Prisma.",
+      "ar": "يتم الدفع عبر Stripe، وتؤكد نقطة Webhook على السيرفر كل طلب عندما يبلغ Stripe بنجاح الدفع. تُحفظ الطلبات والفواتير في PostgreSQL عبر Prisma."
+    },
+    "features": {
+      "en": [
+        "Stripe Checkout with card payments",
+        "Webhook-driven order confirmation",
+        "Order and invoice history for every customer"
+      ],
+      "ar": [
+        "Stripe Checkout للدفع بالبطاقات",
+        "تأكيد الطلبات تلقائيًا عبر Webhooks",
+        "سجل طلبات وفواتير لكل عميل"
+      ]
+    },
+    "tech": [
+      "Next.js",
+      "Stripe",
+      "Webhooks",
+      "Prisma",
+      "PostgreSQL"
+    ],
+    "deliverables": {
+      "en": [
+        "Source code on GitHub"
+      ],
+      "ar": [
+        "الكود المصدري على GitHub"
+      ]
+    },
+    "metrics": [],
+    "images": [
+      "/images/projects/maren-1"
+    ],
+    "links": [
+      {
+        "label": {
+          "en": "Source code (GitHub)",
+          "ar": "الكود المصدري (GitHub)"
+        },
+        "url": "https://github.com/MohamedHappy226/maren-payment-store"
+      }
+    ]
   }
 ]

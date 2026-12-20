@@ -29,8 +29,8 @@ const pages: Record<string, Record<Lang, { title: string; description: string }>
     ar: { title: 'الخدمات الهندسية — الروبوتات والأنظمة المدمجة والذكاء الاصطناعي والبرمجيات والإلكترونيات | MORVEX', description: 'الروبوتات والأتمتة، الأنظمة المدمجة وإنترنت الأشياء، الذكاء الاصطناعي والرؤية الحاسوبية، تطوير البرمجيات، والإلكترونيات والحلول الهندسية — مع تسليم ملفات هندسية كاملة.' },
   },
   projects: {
-    en: { title: 'Projects & Portfolio — Engineering Case Studies | MORVEX', description: 'Case studies of products, prototypes and systems engineered by MORVEX: restaurant paging system, smart BMS, adaptive headlamp ECU, hotel service robot, welding robot and more.' },
-    ar: { title: 'المشاريع وسابقة الأعمال — دراسات حالة هندسية | MORVEX', description: 'دراسات حالة لمنتجات ونماذج أولية وأنظمة صممتها MORVEX: نظام بيجر للمطاعم، نظام إدارة بطاريات ذكي، كشاف سيارة متكيف، روبوت خدمة فندقي، روبوت لحام والمزيد.' },
+    en: { title: 'Projects & Portfolio — Engineering & Software Solutions | MORVEX', description: 'Engineering solutions (paging system, smart BMS, adaptive headlamp, hotel robot, CNC soldering machine) and software solutions (AI product classifier, e-commerce stores, Stripe payments, restaurant POS) built by MORVEX.' },
+    ar: { title: 'المشاريع وسابقة الأعمال — حلول هندسية وبرمجية | MORVEX', description: 'حلول هندسية (نظام بيجر للمطاعم، نظام إدارة بطاريات ذكي، كشاف سيارة متكيف، روبوت فندقي، ماكينة لحام CNC) وحلول برمجية (تصنيف منتجات بالذكاء الاصطناعي، متاجر إلكترونية، دفع Stripe، نظام كاشير للمطاعم) من MORVEX.' },
   },
   team: {
     en: { title: 'Our Team — Embedded, Hardware, Software & Robotics Engineers | MORVEX', description: 'Meet the MORVEX engineers: embedded systems & PCB, industrial automation, robotics & ROS, full-stack, frontend, mobile and biomedical engineering.' },

@@ -1,19 +1,23 @@
 import { useEffect, useMemo, useState } from 'react';
-import { ExternalLink, Search } from 'lucide-react';
+import { Code, Cpu, ExternalLink, Search } from 'lucide-react';
 import { useLang } from '../i18n';
-import { categories, projects } from '../data/projects';
-import type { ArchiveProject, Category } from '../data/types';
+import { categories, groups, projectsIn } from '../data/projects';
+import type { ArchiveProject, Category, Group } from '../data/types';
 import { CtaBand, PageHero, ProjectCard, SectionHead } from '../components/Blocks';
 
 const archiveCats: Record<string, { en: string; ar: string }> = {
-  'software-engineering': { en: 'Software', ar: 'البرمجيات' },
-  'artificial-intelligence': { en: 'AI', ar: 'الذكاء الاصطناعي' },
+  'engineering-solutions': { en: 'Engineering', ar: 'حلول هندسية' },
   'embedded-systems': { en: 'Embedded', ar: 'الأنظمة المدمجة' },
   'robotics-automation': { en: 'Robotics', ar: 'الروبوتات' },
   'iot-smart-systems': { en: 'IoT', ar: 'إنترنت الأشياء' },
   'automation-industrial-systems': { en: 'Industrial automation', ar: 'الأتمتة الصناعية' },
-  'engineering-solutions': { en: 'Engineering', ar: 'حلول هندسية' },
+  'software-engineering': { en: 'Software', ar: 'البرمجيات' },
+  'artificial-intelligence': { en: 'AI', ar: 'الذكاء الاصطناعي' },
 };
+
+const archiveGroup = (c: string): Group => (c === 'software-engineering' || c === 'artificial-intelligence' ? 'software' : 'engineering');
+const GROUPS: Group[] = ['engineering', 'software'];
+const groupIcon: Record<Group, typeof Cpu> = { engineering: Cpu, software: Code };
 
 function Archive() {
   const { t, tr } = useLang();
@@ -38,7 +42,7 @@ function Archive() {
     const needle = q.trim().toLowerCase();
     return items.filter(
       (x) =>
-        (cat === 'all' || x.category === cat) &&
+        (cat === 'all' || (cat.startsWith('g:') ? archiveGroup(x.category) === cat.slice(2) : x.category === cat)) &&
         (!needle || `${x.title} ${x.owner} ${x.description}`.toLowerCase().includes(needle)),
     );
   }, [items, q, cat]);
@@ -64,6 +68,12 @@ function Archive() {
           <button className="filter-btn" aria-pressed={cat === 'all'} onClick={() => setCat('all')}>
             {t.common.all}
           </button>
+          {GROUPS.map((g) => (
+            <button key={g} className="filter-btn filter-btn--group" aria-pressed={cat === `g:${g}`} onClick={() => setCat(`g:${g}`)}>
+              {tr(groups[g].title)}
+            </button>
+          ))}
+          <span className="filters__sep" aria-hidden="true" />
           {Object.entries(archiveCats).map(([k, v]) => (
             <button key={k} className="filter-btn" aria-pressed={cat === k} onClick={() => setCat(k)}>
               {tr(v)}
@@ -106,46 +116,77 @@ function Archive() {
   );
 }
 
-export default function Projects() {
+function GroupSection({ g }: { g: Group }) {
   const { t, tr } = useLang();
+  const items = useMemo(() => projectsIn(g), [g]);
   const [filter, setFilter] = useState<Category | 'all'>('all');
   const used = useMemo(() => {
     const counts = new Map<Category, number>();
-    projects.forEach((pr) => counts.set(pr.category, (counts.get(pr.category) ?? 0) + 1));
+    items.forEach((pr) => counts.set(pr.category, (counts.get(pr.category) ?? 0) + 1));
     return counts;
-  }, []);
-  const list = filter === 'all' ? projects : projects.filter((pr) => pr.category === filter);
+  }, [items]);
+  const list = filter === 'all' ? items : items.filter((pr) => pr.category === filter);
+  const cats = (Object.keys(categories) as Category[]).filter((c) => used.has(c));
 
   return (
-    <>
-      <PageHero eyebrow={t.projects.eyebrow} title={t.projects.title} lead={t.projects.lead} />
-      <section className="section" style={{ paddingTop: 16 }}>
-        <div className="container">
-          <div className="filters" role="group">
+    <section className={`section group-section group-section--${g}`} id={g}>
+      <div className="container">
+        <SectionHead eyebrow={`${items.length} ${t.projects.count}`} title={tr(groups[g].title)} lead={tr(groups[g].lead)} />
+        {cats.length > 1 && (
+          <div className="filters" role="group" aria-label={tr(groups[g].title)}>
             <button className="filter-btn" aria-pressed={filter === 'all'} onClick={() => setFilter('all')}>
               {t.projects.filterAll}
-              <span className="count">{projects.length}</span>
+              <span className="count">{items.length}</span>
             </button>
-            {(Object.keys(categories) as Category[])
-              .filter((c) => used.has(c))
-              .map((c) => (
-                <button key={c} className="filter-btn" aria-pressed={filter === c} onClick={() => setFilter(c)}>
-                  {tr(categories[c])}
-                  <span className="count">{used.get(c)}</span>
-                </button>
-              ))}
+            {cats.map((c) => (
+              <button key={c} className="filter-btn" aria-pressed={filter === c} onClick={() => setFilter(c)}>
+                {tr(categories[c])}
+                <span className="count">{used.get(c)}</span>
+              </button>
+            ))}
           </div>
-          {list.length === 0 ? (
-            <div className="empty">{t.projects.empty}</div>
-          ) : (
-            <div className="grid grid-3">
-              {list.map((pr, i) => (
-                <ProjectCard key={pr.id} project={pr} priority={i < 3} />
-              ))}
-            </div>
-          )}
-        </div>
-      </section>
+        )}
+        {list.length === 0 ? (
+          <div className="empty">{t.projects.empty}</div>
+        ) : (
+          <div className="grid grid-3">
+            {list.map((pr, i) => (
+              <ProjectCard key={pr.id} project={pr} priority={g === 'engineering' && i < 3} />
+            ))}
+          </div>
+        )}
+      </div>
+    </section>
+  );
+}
+
+export default function Projects() {
+  const { t, tr } = useLang();
+  return (
+    <>
+      <PageHero eyebrow={t.projects.eyebrow} title={t.projects.title} lead={t.projects.lead}>
+        <nav className="group-jump" aria-label={t.projects.jumpLabel}>
+          {GROUPS.map((g) => {
+            const Icon = groupIcon[g];
+            return (
+              <a key={g} href={`#${g}`} className={`group-jump__item group-jump__item--${g}`}>
+                <span className="icon-box">
+                  <Icon />
+                </span>
+                <span>
+                  <b>{tr(groups[g].title)}</b>
+                  <small>
+                    {projectsIn(g).length} {t.projects.count}
+                  </small>
+                </span>
+              </a>
+            );
+          })}
+        </nav>
+      </PageHero>
+      {GROUPS.map((g) => (
+        <GroupSection key={g} g={g} />
+      ))}
       <Archive />
       <CtaBand />
     </>

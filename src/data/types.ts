@@ -9,7 +9,10 @@ export type Category =
   | 'energy-power'
   | 'medical-rehab';
 
-export type Status = 'delivered' | 'prototype' | 'design-ready' | 'in-development' | 'proposal' | 'internal-rnd';
+export type Status = 'delivered' | 'live' | 'completed' | 'prototype' | 'design-ready' | 'in-development' | 'proposal' | 'internal-rnd';
+
+/** Top-level split of the portfolio: hardware/engineering work vs software and AI. */
+export type Group = 'engineering' | 'software';
 
 export interface Metric {
   value: string;
@@ -38,6 +41,8 @@ export interface Project {
   imageNote?: L;
   /** confidential engagement: only name, role and summary are shown */
   limited?: boolean;
+  /** public links: live demo, source code, project files */
+  links?: { label: L; url: string }[];
   featured?: boolean;
 }
 
