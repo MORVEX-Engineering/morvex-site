@@ -50,13 +50,13 @@
       "ar": "رنا علاء"
     },
     "role": {
-      "en": "Director & Mechatronics Engineer",
-      "ar": "مديرة ومهندسة ميكاترونكس"
+      "en": "Co-founder & Director",
+      "ar": "شريكة مؤسِّسة ومديرة"
     },
     "discipline": "management",
     "bio": {
-      "en": "Rana is a director of MORVEX alongside the founder and a mechatronics engineer. Her work spans AI, robotics, embedded systems, computer vision, IoT and automation, with one goal: turning ideas into real-world products.",
-      "ar": "رنا مديرة في MORVEX مع المؤسس ومهندسة ميكاترونكس. تمتد خبرتها عبر الذكاء الاصطناعي والروبوتات والأنظمة المدمجة والرؤية الحاسوبية وإنترنت الأشياء والأتمتة، بهدف واحد: تحويل الأفكار إلى منتجات حقيقية."
+      "en": "Rana co-founded MORVEX with Mohamed Saeed in 2026 and directs it with him. A mechatronics engineer, her work spans AI, robotics, embedded systems, computer vision, IoT and automation, with one goal: turning ideas into real-world products.",
+      "ar": "شاركت رنا في تأسيس MORVEX مع محمد سعيد في 2026 وتديرها معه، وهي مهندسة ميكاترونكس. تمتد خبرتها عبر الذكاء الاصطناعي والروبوتات والأنظمة المدمجة والرؤية الحاسوبية وإنترنت الأشياء والأتمتة، بهدف واحد: تحويل الأفكار إلى منتجات حقيقية."
     },
     "skills": [
       "Robotics",
@@ -70,19 +70,19 @@
     ],
     "highlights": {
       "en": [
-        "Directs MORVEX together with the founder",
+        "Co-founder and director of MORVEX",
         "Mechatronics engineer working across AI, robotics, embedded systems and IoT",
         "Designed a four-channel LM324 data-acquisition front end and an Arduino light logger"
       ],
       "ar": [
-        "تدير MORVEX مع المؤسس",
+        "شريكة مؤسِّسة ومديرة في MORVEX",
         "مهندسة ميكاترونكس تعمل في الذكاء الاصطناعي والروبوتات والأنظمة المدمجة وإنترنت الأشياء",
         "صممت نظام جمع بيانات رباعي القنوات بـ LM324 ومسجّل إضاءة على Arduino"
       ]
     },
     "education": {
-      "en": "Mechatronics engineering",
-      "ar": "هندسة الميكاترونكس"
+      "en": "Mechatronics, New Cairo Technological University (4th year)",
+      "ar": "ميكاترونكس، جامعة القاهرة الجديدة التكنولوجية (السنة الرابعة)"
     },
     "links": {
       "github": "https://github.com/ranaalaa2455-oss"
